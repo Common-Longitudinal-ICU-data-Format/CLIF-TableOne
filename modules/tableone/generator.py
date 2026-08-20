@@ -66,10 +66,52 @@ import matplotlib.patheffects
 import polars as pl
 import re
 from modules.sofa.calculator import compute_sofa_polars
+from modules.utils.clif_loader import load_filtered_clif_table
 from modules.utils.datetime_utils import standardize_datetime_columns
 
+# ---------------------------------------------------------------------------
+# Diagnostic checkpoint helper.
+# Emits a print() on enter and exit with elapsed time and RSS delta. Print is
+# used (rather than logging) because callers in this file use print throughout;
+# run_project.py forwards stdout to the workflow logger line-by-line so these
+# land in workflow_execution_*.log even if the process is killed mid-run.
+# Set CLIF_DEBUG_CHKPT=0 to silence.
+import contextlib as _contextlib
+import time as _time
+
+
+@_contextlib.contextmanager
+def _chkpt(label: str):
+    if _os.environ.get('CLIF_DEBUG_CHKPT', '1') == '0':
+        yield
+        return
+    try:
+        import psutil as _psutil
+        _proc = _psutil.Process()
+        rss_in = _proc.memory_info().rss / (1024 ** 2)
+    except Exception:
+        _proc = None
+        rss_in = None
+    rss_str = f" rss={rss_in:,.0f}MiB" if rss_in is not None else ""
+    print(f"[CHKPT {label}] start{rss_str}", flush=True)
+    t0 = _time.perf_counter()
+    try:
+        yield
+    finally:
+        elapsed = _time.perf_counter() - t0
+        if _proc is not None:
+            try:
+                rss_out = _proc.memory_info().rss / (1024 ** 2)
+                delta = rss_out - rss_in if rss_in is not None else 0.0
+                print(f"[CHKPT {label}] done in {elapsed:.1f}s rss={rss_out:,.0f}MiB (Δ{delta:+,.0f})", flush=True)
+                return
+            except Exception:
+                pass
+        print(f"[CHKPT {label}] done in {elapsed:.1f}s", flush=True)
+
 from clifpy.clif_orchestrator import ClifOrchestrator
-from clifpy.utils import apply_outlier_handling
+from clifpy.utils import apply_outlier_handling  # noqa: F401 — kept for any future per-table use
+from modules.utils.outlier_handling import apply_outlier_ranges
 from clifpy.utils.ase import compute_ase
 from clifpy.utils.comorbidity import calculate_cci
 from clifpy.utils.stitching_encounters import stitch_encounters
@@ -1321,7 +1363,17 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         clif.respiratory_support.df = clif.respiratory_support.df.sort_values(
             ['hospitalization_id', 'recorded_dttm']
         )
-        apply_outlier_handling(clif.respiratory_support)
+        # Use the local pandas-based outlier function instead of clifpy's
+        # apply_outlier_handling. clifpy builds a chained pl.when().then()
+        # expression per outlier column and runs it on the full pandas →
+        # polars round-tripped frame, which OOMs on JHU-scale resp_support
+        # (~50M+ rows after pre-filter). The local function applies the same
+        # config (config/outlier_config.yaml :: tables.respiratory_support)
+        # column-by-column with pandas masks — no chained polars buffers.
+        clif.respiratory_support.df, _resp_outlier_stats = apply_outlier_ranges(
+            clif.respiratory_support.df, 'respiratory_support'
+        )
+        del _resp_outlier_stats
 
         # Run waterfall (parallel by default, sequential fallback)
         print(f"\nApplying waterfall to respiratory support ({len(clif.respiratory_support.df):,} rows)...")
@@ -3560,70 +3612,143 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
 
     print(f"Converting {len(preferred_units)} vasopressors to mcg/kg/min...")
 
-    # Pre-load only weight_kg vitals using Polars for efficiency
-    print("Pre-loading weight data for medication conversion...")
-    _vitals_filtered_path = intermediate_dir / 'clif_filtered' / 'vitals_cohort.parquet'
-    if _vitals_filtered_path.exists():
-        vitals_path = str(_vitals_filtered_path)
-        print(f"   Using filtered vitals cache: {vitals_path}")
-    else:
-        vitals_path = os.path.join(clif.data_directory, 'clif_vitals.parquet')
+    # ── Optional diagnostic: bypass vitals entirely with a fixed weight ──
+    # Set CLIF_DEBUG_FIXED_WEIGHT=70 (or any float) to skip the vitals scan
+    # and assign every hospitalization the same weight. Use ONLY for triaging
+    # hangs at large sites — the resulting dose-per-kg values are not
+    # clinically meaningful. The table-one output should be discarded when
+    # this is on.
+    _fixed_weight_env = _os.environ.get('CLIF_DEBUG_FIXED_WEIGHT')
+    _fixed_weight = None
+    if _fixed_weight_env:
+        try:
+            _fixed_weight = float(_fixed_weight_env)
+            print(f"\n{'!'*72}")
+            print(f"!! CLIF_DEBUG_FIXED_WEIGHT={_fixed_weight}kg — bypassing vitals weight scan.")
+            print(f"!! Dose-per-kg values will be synthetic; DISCARD this run's output.")
+            print(f"{'!'*72}\n")
+        except ValueError:
+            print(f"⚠️ CLIF_DEBUG_FIXED_WEIGHT={_fixed_weight_env!r} not parseable as float; ignoring")
+            _fixed_weight = None
 
-    # Use Polars to load only what we need
-    weight_df_pl = (
-        pl.scan_parquet(vitals_path)
-        .filter(
-            (pl.col('hospitalization_id').is_in(final_hosp_ids)) &
-            (pl.col('vital_category') == 'weight_kg')
-        )
-        .collect()
-    )
-
-    # Detect medication timestamp format to match it
-    # Access CLIFpy's loaded medication data to get timezone and time precision
+    # Detect medication timestamp format (used by both paths)
     med_df_sample = pl.from_pandas(clif.medication_admin_continuous.df.head(1))
     admin_dttm_dtype = str(med_df_sample['admin_dttm'].dtype)
-
-    # Extract timezone from dtype string (e.g., "Datetime(time_unit='us', time_zone='America/Chicago')")
     timezone_match = re.search(r"time_zone=['\"]([^'\"]+)['\"]", admin_dttm_dtype)
     med_timezone = timezone_match.group(1) if timezone_match else config['timezone']
-
-    # Extract time unit from dtype string (e.g., 'us', 'ns', 'ms')
     time_unit_match = re.search(r"time_unit=['\"]([^'\"]+)['\"]", admin_dttm_dtype)
     med_time_unit = time_unit_match.group(1) if time_unit_match else 'us'
-
     print(f"Detected medication timestamp format: timezone={med_timezone}, time_unit={med_time_unit}")
 
-    # Apply unified timezone and time unit standardization
-    weight_df_pl = standardize_datetime_columns(
-        weight_df_pl,
-        target_timezone=med_timezone,
-        target_time_unit=med_time_unit,
-        datetime_columns=['recorded_dttm']
-    )
+    if _fixed_weight is not None:
+        # Build a synthetic one-row-per-encounter weight table; skip all vitals I/O.
+        with _chkpt("weight-fixed-bypass"):
+            _weights_deduped = pd.DataFrame({
+                'hospitalization_id': list(final_hosp_ids),
+                'weight_kg': _fixed_weight,
+            })
+            print(f"   Synthetic weights: {len(_weights_deduped):,} hospitalizations @ {_fixed_weight}kg")
+    else:
+        # Pre-load only weight_kg vitals using Polars for efficiency.
+        # Use a dedicated weight-only cache to avoid scanning the full vitals
+        # parquet (can be 200M+ rows at large sites like JHU).
+        print("Pre-loading weight data for medication conversion...")
+        _weight_cache_path = intermediate_dir / 'clif_filtered' / 'vitals_weight_only.parquet'
+        _vitals_filtered_path = intermediate_dir / 'clif_filtered' / 'vitals_cohort.parquet'
 
-    # Convert to Pandas for CLIF compatibility
-    weight_vitals_df = weight_df_pl.to_pandas()
+        # DuckDB-backed helper to avoid the Polars-on-Windows access-violation
+        # that hits scan_parquet + is_in(big_list) + collect on multi-row-group
+        # parquets at large sites (JHU).
+        _weight_cols = ['hospitalization_id', 'recorded_dttm', 'vital_category', 'vital_value']
+        if _weight_cache_path.exists():
+            print(f"   Using weight-only cache: {_weight_cache_path.name}")
+            with _chkpt("weight-scan-from-cache"):
+                weight_df_pl = load_filtered_clif_table(
+                    str(_weight_cache_path),
+                    columns=_weight_cols,
+                    hosp_ids=final_hosp_ids,
+                )
+                print(f"   Loaded {len(weight_df_pl):,} weight rows from cache")
+        else:
+            # Build weight-only cache from best available source
+            if _vitals_filtered_path.exists():
+                vitals_path = str(_vitals_filtered_path)
+                print(f"   Scanning filtered vitals cache for weight_kg...")
+            else:
+                vitals_path = os.path.join(clif.data_directory, 'clif_vitals.parquet')
+                print(f"   Scanning raw vitals parquet for weight_kg...")
 
-    # Add timezone information to match medication data (prevents DuckDB type mismatch)
-    # Handle DST transitions using clifpy's standard approach
-    if 'recorded_dttm' in weight_vitals_df.columns and weight_vitals_df['recorded_dttm'].dt.tz is None:
-        weight_vitals_df['recorded_dttm'] = weight_vitals_df['recorded_dttm'].dt.tz_localize(
-            config['timezone'],
-            ambiguous=True,              # Assume DST for ambiguous times (fall back)
-            nonexistent='shift_forward'  # Shift forward nonexistent times (spring forward)
+            with _chkpt(f"weight-scan-from-source ({_os.path.basename(vitals_path)})"):
+                weight_df_pl = load_filtered_clif_table(
+                    vitals_path,
+                    columns=_weight_cols,
+                    hosp_ids=final_hosp_ids,
+                    category_column='vital_category',
+                    category_values=['weight_kg'],
+                )
+                print(f"   Collected {len(weight_df_pl):,} weight rows")
+
+            # Cache for subsequent year passes and ward run
+            with _chkpt("weight-cache-write"):
+                _weight_cache_path.parent.mkdir(parents=True, exist_ok=True)
+                weight_df_pl.write_parquet(str(_weight_cache_path))
+                print(f"   Cached → {_weight_cache_path.name}")
+
+        # Convert to Pandas and handle timezone there (faster than Polars
+        # replace_time_zone on sites with non-native datetime parquets)
+        with _chkpt("weight-pandas-tz-convert"):
+            weight_vitals_df = weight_df_pl.to_pandas()
+            weight_vitals_df['recorded_dttm'] = pd.to_datetime(weight_vitals_df['recorded_dttm'], utc=True, errors='coerce')
+            try:
+                weight_vitals_df['recorded_dttm'] = weight_vitals_df['recorded_dttm'].dt.tz_convert(med_timezone)
+            except TypeError:
+                weight_vitals_df['recorded_dttm'] = weight_vitals_df['recorded_dttm'].dt.tz_localize(
+                    med_timezone, ambiguous=True, nonexistent='shift_forward'
+                )
+
+        print(f"Loaded {len(weight_vitals_df):,} weight measurements for {weight_df_pl['hospitalization_id'].n_unique()} hospitalizations")
+
+        # ── Local dose conversion (faster than clifpy for large sites) ────
+        # Pre-deduplicate weights to one per hospitalization (most recent)
+        # then simple LEFT JOIN instead of expensive ASOF JOIN on millions of rows.
+        with _chkpt("weight-dedupe"):
+            print("   Pre-deduplicating weights (one per hospitalization)...")
+            _weights_deduped = (
+                weight_vitals_df
+                .sort_values(['hospitalization_id', 'recorded_dttm'])
+                .groupby('hospitalization_id')['vital_value']
+                .last()
+                .reset_index()
+                .rename(columns={'vital_value': 'weight_kg'})
+            )
+            print(f"   {len(weight_vitals_df):,} weight rows → {len(_weights_deduped):,} unique hospitalizations")
+        del weight_df_pl, weight_vitals_df
+
+    # Merge weight onto meds
+    with _chkpt("meds-merge-weight"):
+        meds_raw = clif.medication_admin_continuous.df.copy()
+        print(f"   meds rows: {len(meds_raw):,}")
+        if 'weight_kg' in meds_raw.columns:
+            meds_raw = meds_raw.drop(columns='weight_kg')
+        meds_raw = meds_raw.merge(_weights_deduped, on='hospitalization_id', how='left')
+        _missing_weight = meds_raw['weight_kg'].isna().sum()
+        if _missing_weight:
+            print(f"   ⚠️ {_missing_weight:,} med rows have no matching weight")
+        del _weights_deduped
+
+    # Run clifpy's unit conversion with weight already attached (skips the slow ASOF JOIN)
+    from clifpy.utils.unit_converter import convert_dose_units_by_med_category
+    with _chkpt("clifpy-dose-convert"):
+        print(f"   Running dose unit conversion on {len(meds_raw):,} rows...")
+        _converted_df, _counts_df = convert_dose_units_by_med_category(
+            meds_raw,
+            preferred_units=preferred_units,
+            override=True,
         )
-
-    print(f"Loaded {len(weight_vitals_df):,} weight measurements for {weight_df_pl['hospitalization_id'].n_unique()} hospitalizations")
-
-    # Convert units (uses clifpy orchestrator)
-    clif.convert_dose_units_for_continuous_meds(
-        preferred_units=preferred_units,
-        vitals_df=weight_vitals_df,  # Pass pre-loaded weight data
-        override=True,
-        save_to_table=True,
-        hospitalization_ids=final_hosp_ids
-    )
+        print(f"   Conversion returned {len(_converted_df):,} rows")
+    clif.medication_admin_continuous.df_converted = _converted_df
+    clif.medication_admin_continuous.conversion_counts = _counts_df.to_df() if hasattr(_counts_df, 'to_df') else _counts_df
+    del meds_raw
 
     # Get converted data
     meds_converted = clif.medication_admin_continuous.df_converted.copy()
@@ -3653,8 +3778,9 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         n_failed_rows = int(failed_conversions['count'].sum())
         print(f"\n⚠️ Med-unit conversion issues: {len(failed_conversions)} (med_category, unit) combinations / {n_failed_rows:,} affected rows. See conversion_counts CSV for breakdown.")
 
-    # Clean up weight data to free memory
-    del weight_vitals_df, weight_df_pl
+    # Weight frames were already del'd inside the weight-loading branch above
+    # (after the dedupe checkpoint, or skipped entirely under the fixed-weight
+    # bypass). Just release any lingering references.
     gc.collect()
     print("✓ Cleaned up weight data from memory")
 
@@ -4691,8 +4817,43 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
 
         print(f"SOFA cohort: {len(sofa_cohort_df):,} ICU encounters")
 
-        # Batch SOFA computation to avoid OOM on large cohorts.
-        # Each batch loads labs/vitals internally — batching keeps peak memory bounded.
+        # Pre-load SOFA-relevant data ONCE, then pass to each batch.
+        # This avoids re-scanning massive parquet files per batch.
+        _sofa_hosp_ids = sofa_cohort_df['hospitalization_id'].unique().tolist()
+        _sofa_required_labs = ['creatinine', 'platelet_count', 'po2_arterial', 'bilirubin_total']
+        _sofa_required_vitals = ['map', 'spo2', 'weight_kg']
+
+        print("   Pre-loading SOFA data (labs, vitals)...")
+        with _chkpt("sofa-preload-labs"):
+            try:
+                _sofa_labs = load_filtered_clif_table(
+                    os.path.join(config['tables_path'], f"clif_labs.{config['file_type']}"),
+                    columns=['hospitalization_id', 'lab_result_dttm', 'lab_category', 'lab_value', 'lab_value_numeric'],
+                    hosp_ids=_sofa_hosp_ids,
+                    category_column='lab_category',
+                    category_values=_sofa_required_labs,
+                )
+                print(f"   ✅ Labs pre-loaded: {len(_sofa_labs):,} rows")
+                _sofa_labs_lazy = _sofa_labs.lazy()
+            except Exception as e:
+                print(f"   ⚠️ Labs pre-load failed ({e}), will load per-batch")
+                _sofa_labs_lazy = None
+
+        with _chkpt("sofa-preload-vitals"):
+            try:
+                _sofa_vitals = load_filtered_clif_table(
+                    os.path.join(config['tables_path'], f"clif_vitals.{config['file_type']}"),
+                    columns=['hospitalization_id', 'recorded_dttm', 'vital_category', 'vital_value'],
+                    hosp_ids=_sofa_hosp_ids,
+                    category_column='vital_category',
+                    category_values=_sofa_required_vitals,
+                )
+                print(f"   ✅ Vitals pre-loaded: {len(_sofa_vitals):,} rows")
+                _sofa_vitals_lazy = _sofa_vitals.lazy()
+            except Exception as e:
+                print(f"   ⚠️ Vitals pre-load failed ({e}), will load per-batch")
+                _sofa_vitals_lazy = None
+
         SOFA_BATCH_SIZE = 20_000
         try:
             if len(sofa_cohort_df) > SOFA_BATCH_SIZE:
@@ -4713,7 +4874,9 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                         extremal_type='worst',
                         fill_na_scores_with_zero=True,
                         remove_outliers=True,
-                        timezone=config['timezone']
+                        timezone=config['timezone'],
+                        preloaded_labs=_sofa_labs_lazy,
+                        preloaded_vitals=_sofa_vitals_lazy,
                     ).to_pandas()
                     _sofa_parts.append(_part)
                     del _batch_pl, _part
@@ -4729,6 +4892,8 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                     cohort_df=sofa_cohort_pl,
                     filetype=config['file_type'],
                     id_name='encounter_block',
+                    preloaded_labs=_sofa_labs_lazy,
+                    preloaded_vitals=_sofa_vitals_lazy,
                     extremal_type='worst',
                     fill_na_scores_with_zero=True,
                     remove_outliers=True,
@@ -4744,6 +4909,14 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
             traceback.print_exc()
             print("Proceeding without SOFA scores.")
             sofa_scores = pd.DataFrame(columns=['encounter_block', 'sofa_total'])
+
+        # Free preloaded SOFA data
+        for _v in ('_sofa_labs', '_sofa_vitals', '_sofa_labs_lazy', '_sofa_vitals_lazy'):
+            try:
+                del locals()[_v]
+            except (KeyError, NameError):
+                pass
+        gc.collect()
 
         # Note: death_enc will come from final_tableone_df when we merge later
         # For now, get death_enc temporarily for mortality calculations

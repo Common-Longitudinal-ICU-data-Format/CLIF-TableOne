@@ -1230,7 +1230,12 @@ def compute_sofa_polars(
     fill_na_scores_with_zero: bool = True,
     remove_outliers: bool = True,
     timezone: Optional[str] = None,
-    time_unit: str = 'us'
+    time_unit: str = 'us',
+    preloaded_labs: Optional[pl.LazyFrame] = None,
+    preloaded_vitals: Optional[pl.LazyFrame] = None,
+    preloaded_assessments: Optional[pl.LazyFrame] = None,
+    preloaded_resp: Optional[pl.LazyFrame] = None,
+    preloaded_meds: Optional[pl.LazyFrame] = None,
 ) -> pl.DataFrame:
     """
     Compute SOFA scores using optimized Polars operations.
@@ -1324,21 +1329,77 @@ def compute_sofa_polars(
     hospitalization_ids = cohort_df_local['hospitalization_id'].unique().to_list()
     logger.info(f"Loading data for {len(hospitalization_ids)} unique hospitalization(s)")
 
-    # Load all required tables (using local timezone cohort for consistent filtering)
-    logger.info("Loading labs data...")
-    labs_df = _load_labs(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
+    # Load all required tables — use preloaded data if provided (avoids
+    # re-scanning massive parquet files on every batch/call).
+    # Cohort id columns (excluding the time window columns) — used to align
+    # both preloaded and non-preloaded paths to the same output shape.
+    _cohort_id_cols = [c for c in cohort_df_local.columns if c not in ('start_dttm', 'end_dttm')]
 
-    logger.info("Loading vitals data...")
-    vitals_df = _load_vitals(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
+    if preloaded_labs is not None:
+        logger.info("Using preloaded labs data")
+        labs_df = preloaded_labs.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+        # Match _load_labs's downstream steps (tz/time_unit standardization +
+        # cohort join + time-window filter + column projection) so the
+        # preloaded path returns the same shape as the non-preloaded path.
+        # Without this, sites with non-UTC config tz hit a tz-mismatch at the
+        # downstream pl.concat, and id columns like encounter_block are missing.
+        if timezone:
+            labs_df = standardize_datetime_columns(
+                labs_df,
+                target_timezone=timezone,
+                target_time_unit='ns',
+                datetime_columns=['lab_result_dttm']
+            )
+        labs_df = labs_df.join(
+            cohort_df_local.lazy(), on='hospitalization_id', how='inner'
+        ).filter(
+            (pl.col('lab_result_dttm') >= pl.col('start_dttm')) &
+            (pl.col('lab_result_dttm') <= pl.col('end_dttm'))
+        ).select([*_cohort_id_cols, 'lab_result_dttm', 'lab_category', 'lab_value_numeric'])
+    else:
+        logger.info("Loading labs data...")
+        labs_df = _load_labs(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
 
-    logger.info("Loading patient assessments data...")
-    assessments_df = _load_patient_assessments(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
+    if preloaded_vitals is not None:
+        logger.info("Using preloaded vitals data")
+        vitals_df = preloaded_vitals.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+        if timezone:
+            vitals_df = standardize_datetime_columns(
+                vitals_df,
+                target_timezone=timezone,
+                target_time_unit='ns',
+                datetime_columns=['recorded_dttm']
+            )
+        vitals_df = vitals_df.join(
+            cohort_df_local.lazy(), on='hospitalization_id', how='inner'
+        ).filter(
+            (pl.col('recorded_dttm') >= pl.col('start_dttm')) &
+            (pl.col('recorded_dttm') <= pl.col('end_dttm'))
+        ).select([*_cohort_id_cols, 'recorded_dttm', 'vital_category', 'vital_value'])
+    else:
+        logger.info("Loading vitals data...")
+        vitals_df = _load_vitals(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
 
-    logger.info("Loading respiratory support data...")
-    resp_df = _load_respiratory_support(data_directory, filetype, hospitalization_ids, cohort_df_local, lookback_hours=24, timezone=timezone)
+    if preloaded_assessments is not None:
+        logger.info("Using preloaded assessments data")
+        assessments_df = preloaded_assessments.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+    else:
+        logger.info("Loading patient assessments data...")
+        assessments_df = _load_patient_assessments(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
 
-    logger.info("Loading and converting medication data...")
-    meds_df = _load_and_convert_medications(data_directory, filetype, hospitalization_ids, cohort_df_local, vitals_df, timezone, time_unit)
+    if preloaded_resp is not None:
+        logger.info("Using preloaded respiratory data")
+        resp_df = preloaded_resp.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+    else:
+        logger.info("Loading respiratory support data...")
+        resp_df = _load_respiratory_support(data_directory, filetype, hospitalization_ids, cohort_df_local, lookback_hours=24, timezone=timezone)
+
+    if preloaded_meds is not None:
+        logger.info("Using preloaded medication data")
+        meds_df = preloaded_meds.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+    else:
+        logger.info("Loading and converting medication data...")
+        meds_df = _load_and_convert_medications(data_directory, filetype, hospitalization_ids, cohort_df_local, vitals_df, timezone, time_unit)
 
     # ==================================================================================
     # CRITICAL: Collect each data source BEFORE combining to avoid Windows crash
