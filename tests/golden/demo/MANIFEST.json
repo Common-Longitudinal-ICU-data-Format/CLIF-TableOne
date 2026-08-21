@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-08-21T20:37:06+00:00",
+  "phases": [
+    "validation"
+  ],
+  "commands": {
+    "validation": "run_project.py --validate-only --no-launch-app"
+  },
+  "clif_tableone_sha": "8fb86765d8bba71e3ddb8d816369ce5d6164d616",
+  "clif_tableone_dirty": true,
+  "clifpy_path": "/Users/dema/WD/clifpy/clifpy",
+  "clifpy_sha": "149ea93210561c5962d3c97061322894d47db369",
+  "clifpy_version": "3.0.0",
+  "config_sha256": "22e25f07c41715182f71805752ff5b2213e53816cadbba09e39a00e6428b534f",
+  "versions": {
+    "polars": "1.34.0",
+    "duckdb": "1.4.1",
+    "pandas": "2.3.3",
+    "python": "3.11.13"
+  },
+  "file_counts": {
+    "validation": 77
+  },
+  "note": "M0 baseline: clifpy dqa-implementation-v3-0 (editable), pandas analyzers"
+}

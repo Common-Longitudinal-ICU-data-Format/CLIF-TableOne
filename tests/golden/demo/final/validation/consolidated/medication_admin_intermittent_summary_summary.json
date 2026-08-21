@@ -1,0 +1,342 @@
+{
+  "data_info": {
+    "row_count": 14680,
+    "unique_hospitalizations": 1423,
+    "unique_med_categories": 43,
+    "unique_groups": 10,
+    "column_count": 15,
+    "columns": [
+      "hospitalization_id",
+      "med_order_id",
+      "administering_provider_id",
+      "admin_dttm",
+      "med_name",
+      "med_category",
+      "med_group",
+      "med_route_name",
+      "med_route_category",
+      "med_dose",
+      "med_dose_unit",
+      "rx_norm_code",
+      "mar_action_name",
+      "mar_action_category",
+      "mar_action_group"
+    ],
+    "first_admin_year": 2013,
+    "last_admin_year": 2015,
+    "duration_years": 3,
+    "med_group_distribution": {
+      "analgesia": 1248,
+      "other": 981,
+      "cms_sepsis_qualifying_antibiotics": 556,
+      "anxiolytic": 487,
+      "sedation": 351,
+      "steroid": 249,
+      "anti_hypertensive": 217,
+      "vasopressor": 147,
+      "antipsychotic": 95,
+      "paralytics": 37
+    }
+  },
+  "missingness": {
+    "total_rows": 14680,
+    "total_columns": 15,
+    "total_cells": 220200,
+    "columns_with_missing": [
+      {
+        "column": "administering_provider_id",
+        "missing_count": 14680,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "med_dose_unit",
+        "missing_count": 14680,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "rx_norm_code",
+        "missing_count": 14680,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "mar_action_name",
+        "missing_count": 14680,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "med_dose",
+        "missing_count": 1240,
+        "missing_percent": 8.45,
+        "complete_count": 13440,
+        "complete_percent": 91.55
+      },
+      {
+        "column": "med_group",
+        "missing_count": 407,
+        "missing_percent": 2.77,
+        "complete_count": 14273,
+        "complete_percent": 97.23
+      },
+      {
+        "column": "med_route_name",
+        "missing_count": 11,
+        "missing_percent": 0.07,
+        "complete_count": 14669,
+        "complete_percent": 99.93
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "med_order_id",
+      "admin_dttm",
+      "med_name",
+      "med_category",
+      "med_route_category",
+      "mar_action_category",
+      "mar_action_group"
+    ],
+    "complete_columns_count": 8,
+    "columns_with_missing_count": 7,
+    "missing_cells": 60378,
+    "complete_cells": 159822,
+    "overall_missing_percentage": 27.42,
+    "overall_complete_percentage": 72.58,
+    "complete_rows": 0,
+    "partial_rows": 14680,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "medication_groups": {
+      "total_hospitalizations": 1423,
+      "groups": {
+        "analgesia": {
+          "hospitalization_count": 1248,
+          "administration_count": 5014,
+          "percentage_of_hospitalizations": 87.7,
+          "medications": {
+            "acetaminophen": {
+              "hospitalization_count": 1026,
+              "administration_count": 2027
+            },
+            "morphine": {
+              "hospitalization_count": 510,
+              "administration_count": 1083
+            },
+            "fentanyl": {
+              "hospitalization_count": 419,
+              "administration_count": 986
+            },
+            "hydromorphone": {
+              "hospitalization_count": 261,
+              "administration_count": 564
+            },
+            "oxycodone": {
+              "hospitalization_count": 201,
+              "administration_count": 354
+            }
+          }
+        },
+        "other": {
+          "hospitalization_count": 981,
+          "administration_count": 4070,
+          "percentage_of_hospitalizations": 68.94,
+          "medications": {
+            "potassium_repletion": {
+              "hospitalization_count": 644,
+              "administration_count": 2134
+            },
+            "magnesium_repletion": {
+              "hospitalization_count": 485,
+              "administration_count": 1130
+            },
+            "diphenhydramine": {
+              "hospitalization_count": 232,
+              "administration_count": 409
+            },
+            "naloxone": {
+              "hospitalization_count": 202,
+              "administration_count": 292
+            },
+            "promethazine": {
+              "hospitalization_count": 78,
+              "administration_count": 105
+            }
+          }
+        },
+        "cms_sepsis_qualifying_antibiotics": {
+          "hospitalization_count": 556,
+          "administration_count": 1749,
+          "percentage_of_hospitalizations": 39.07,
+          "medications": {
+            "vancomycin": {
+              "hospitalization_count": 279,
+              "administration_count": 597
+            },
+            "levofloxacin": {
+              "hospitalization_count": 173,
+              "administration_count": 273
+            },
+            "piperacillin_tazobactam": {
+              "hospitalization_count": 161,
+              "administration_count": 272
+            },
+            "ceftriaxone": {
+              "hospitalization_count": 88,
+              "administration_count": 190
+            },
+            "cefazolin": {
+              "hospitalization_count": 79,
+              "administration_count": 143
+            },
+            "metronidazole": {
+              "hospitalization_count": 54,
+              "administration_count": 81
+            },
+            "azithromycin": {
+              "hospitalization_count": 54,
+              "administration_count": 78
+            },
+            "cefepime": {
+              "hospitalization_count": 29,
+              "administration_count": 63
+            },
+            "meropenem": {
+              "hospitalization_count": 17,
+              "administration_count": 43
+            },
+            "ciprofloxacin": {
+              "hospitalization_count": 5,
+              "administration_count": 7
+            },
+            "clindamycin": {
+              "hospitalization_count": 2,
+              "administration_count": 2
+            }
+          }
+        },
+        "anxiolytic": {
+          "hospitalization_count": 487,
+          "administration_count": 1144,
+          "percentage_of_hospitalizations": 34.22,
+          "medications": {
+            "lorazepam": {
+              "hospitalization_count": 457,
+              "administration_count": 1063
+            },
+            "diazepam": {
+              "hospitalization_count": 44,
+              "administration_count": 81
+            }
+          }
+        },
+        "sedation": {
+          "hospitalization_count": 351,
+          "administration_count": 923,
+          "percentage_of_hospitalizations": 24.67,
+          "medications": {
+            "midazolam": {
+              "hospitalization_count": 286,
+              "administration_count": 560
+            },
+            "propofol": {
+              "hospitalization_count": 176,
+              "administration_count": 353
+            },
+            "etomidate": {
+              "hospitalization_count": 10,
+              "administration_count": 10
+            }
+          }
+        },
+        "steroid": {
+          "hospitalization_count": 249,
+          "administration_count": 606,
+          "percentage_of_hospitalizations": 17.5,
+          "medications": {
+            "methylprednisolone": {
+              "hospitalization_count": 121,
+              "administration_count": 288
+            },
+            "prednisone": {
+              "hospitalization_count": 112,
+              "administration_count": 201
+            },
+            "dexamethasone": {
+              "hospitalization_count": 62,
+              "administration_count": 82
+            },
+            "hydrocortisone": {
+              "hospitalization_count": 20,
+              "administration_count": 35
+            }
+          }
+        },
+        "anti_hypertensive": {
+          "hospitalization_count": 217,
+          "administration_count": 300,
+          "percentage_of_hospitalizations": 15.25,
+          "medications": {
+            "lisinopril": {
+              "hospitalization_count": 217,
+              "administration_count": 300
+            }
+          }
+        },
+        "vasopressor": {
+          "hospitalization_count": 147,
+          "administration_count": 209,
+          "percentage_of_hospitalizations": 10.33,
+          "medications": {
+            "epinephrine": {
+              "hospitalization_count": 147,
+              "administration_count": 209
+            }
+          }
+        },
+        "antipsychotic": {
+          "hospitalization_count": 95,
+          "administration_count": 181,
+          "percentage_of_hospitalizations": 6.68,
+          "medications": {
+            "haloperidol": {
+              "hospitalization_count": 78,
+              "administration_count": 151
+            },
+            "quetiapine": {
+              "hospitalization_count": 21,
+              "administration_count": 30
+            }
+          }
+        },
+        "paralytics": {
+          "hospitalization_count": 37,
+          "administration_count": 77,
+          "percentage_of_hospitalizations": 2.6,
+          "medications": {
+            "rocuronium": {
+              "hospitalization_count": 28,
+              "administration_count": 45
+            },
+            "succinylcholine": {
+              "hospitalization_count": 14,
+              "administration_count": 19
+            },
+            "cisatracurium": {
+              "hospitalization_count": 3,
+              "administration_count": 13
+            }
+          }
+        }
+      }
+    }
+  }
+}

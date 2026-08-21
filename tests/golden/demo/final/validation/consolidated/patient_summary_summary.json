@@ -1,0 +1,184 @@
+{
+  "data_info": {
+    "row_count": 1841,
+    "unique_patients": 1841,
+    "columns": [
+      "patient_id",
+      "race_name",
+      "race_category",
+      "ethnicity_name",
+      "ethnicity_category",
+      "sex_name",
+      "sex_category",
+      "birth_date",
+      "death_dttm",
+      "language_name",
+      "language_category",
+      "language_interpreter"
+    ],
+    "has_death_records": "0",
+    "column_count": 12
+  },
+  "missingness": {
+    "total_rows": 1841,
+    "total_columns": 12,
+    "total_cells": 22092,
+    "columns_with_missing": [
+      {
+        "column": "birth_date",
+        "missing_count": 1841,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "death_dttm",
+        "missing_count": 1841,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "language_name",
+        "missing_count": 1841,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "language_category",
+        "missing_count": 1841,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "language_interpreter",
+        "missing_count": 1841,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "race_name",
+        "missing_count": 29,
+        "missing_percent": 1.58,
+        "complete_count": 1812,
+        "complete_percent": 98.42
+      },
+      {
+        "column": "ethnicity_name",
+        "missing_count": 29,
+        "missing_percent": 1.58,
+        "complete_count": 1812,
+        "complete_percent": 98.42
+      },
+      {
+        "column": "sex_name",
+        "missing_count": 3,
+        "missing_percent": 0.16,
+        "complete_count": 1838,
+        "complete_percent": 99.84
+      }
+    ],
+    "complete_columns": [
+      "patient_id",
+      "race_category",
+      "ethnicity_category",
+      "sex_category"
+    ],
+    "complete_columns_count": 4,
+    "columns_with_missing_count": 8,
+    "missing_cells": 9266,
+    "complete_cells": 12826,
+    "overall_missing_percentage": 41.94,
+    "overall_complete_percentage": 58.06,
+    "complete_rows": 0,
+    "partial_rows": 1841,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "sex_category": {
+      "values": [
+        "male",
+        "female",
+        "unknown"
+      ],
+      "counts": [
+        1083,
+        755,
+        3
+      ],
+      "percentages": [
+        58.83,
+        41.01,
+        0.16
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 3,
+      "total_rows": 1841
+    },
+    "race_category": {
+      "values": [
+        "white",
+        "black_or_african_american",
+        "unknown",
+        "other",
+        "asian",
+        "american_indian_or_alaska_native"
+      ],
+      "counts": [
+        1460,
+        160,
+        97,
+        91,
+        24,
+        9
+      ],
+      "percentages": [
+        79.3,
+        8.69,
+        5.27,
+        4.94,
+        1.3,
+        0.49
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 6,
+      "total_rows": 1841
+    },
+    "ethnicity_category": {
+      "values": [
+        "non_hispanic",
+        "hispanic",
+        "unknown"
+      ],
+      "counts": [
+        1721,
+        91,
+        29
+      ],
+      "percentages": [
+        93.48,
+        4.94,
+        1.58
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 3,
+      "total_rows": 1841
+    },
+    "language_category": {
+      "values": [],
+      "counts": [],
+      "percentages": [],
+      "missing_count": 1841,
+      "missing_percentage": 100.0,
+      "unique_values": 0,
+      "total_rows": 1841
+    }
+  }
+}

@@ -1,0 +1,15 @@
+organism_category,n
+acinetobacter_baumannii,1
+candida_albicans,4
+clostridioides_difficile,1
+escherichia_coli,2
+gram_negative_rod,8
+gram_positive_cocci,9
+gram_positive_rod,2
+klebsiella_pneumoniae,1
+mixed_flora,6
+no_growth,50
+pseudomonas_aeruginosa,3
+staphylococcus_aureus,7
+streptococcus_pneumoniae,1
+yeast,6

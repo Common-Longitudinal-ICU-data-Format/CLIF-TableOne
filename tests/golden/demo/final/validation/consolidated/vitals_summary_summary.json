@@ -1,0 +1,86 @@
+{
+  "data_info": {
+    "row_count": 5263077,
+    "column_count": 7,
+    "unique_hospitalizations": 2167,
+    "first_recording_year": 2013,
+    "last_recording_year": 2015,
+    "unique_vital_types": 10
+  },
+  "missingness": {
+    "total_rows": 5263077,
+    "total_columns": 7,
+    "total_cells": 36841539,
+    "columns_with_missing": [
+      {
+        "column": "measured_dttm",
+        "missing_count": 5263077,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "recorded_dttm",
+      "vital_name",
+      "vital_category",
+      "vital_value",
+      "meas_site_name"
+    ],
+    "complete_columns_count": 6,
+    "columns_with_missing_count": 1,
+    "missing_cells": 5263077,
+    "complete_cells": 31578462,
+    "overall_missing_percentage": 14.29,
+    "overall_complete_percentage": 85.71,
+    "complete_rows": 0,
+    "partial_rows": 5263077,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "vital_category": {
+      "values": [
+        "heart_rate",
+        "spo2",
+        "respiratory_rate",
+        "map",
+        "sbp",
+        "dbp",
+        "temp_c",
+        "intracranial_pressure",
+        "height_cm",
+        "weight_kg"
+      ],
+      "counts": [
+        1627894,
+        1441700,
+        1381351,
+        228400,
+        226475,
+        226471,
+        112820,
+        13193,
+        2451,
+        2322
+      ],
+      "percentages": [
+        30.93,
+        27.39,
+        26.25,
+        4.34,
+        4.3,
+        4.3,
+        2.14,
+        0.25,
+        0.05,
+        0.04
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 10,
+      "total_rows": 5263077
+    }
+  }
+}

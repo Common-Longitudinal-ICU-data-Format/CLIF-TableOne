@@ -20,19 +20,38 @@ from .position_analysis import PositionAnalyzer
 from .respiratory_support_analysis import RespiratorySupportAnalyzer
 from .vitals_analysis import VitalsAnalyzer
 from .generic_analysis import GenericTableAnalyzer, make_generic_analyzer
+from clifpy.clif_orchestrator import TABLE_CLASSES
 
-# New CLIF 3.0 tables that get schema-driven validation via GenericTableAnalyzer
-# (they have a clifpy table class + 3.0 schema but no bespoke analytics here).
-NEW_3_0_TABLES = [
-    'airway', 'clinical_notes_facts', 'clinical_trial', 'drain', 'ed_encounter',
-    'input', 'intermittent_dialysis', 'invasive_hemodynamics', 'key_icu_orders',
-    'line', 'medication_orders', 'model_registry', 'output', 'patient_attributes',
-    'patient_diagnosis', 'place_based_index', 'provider', 'radiology', 'scores',
-    'therapy_details', 'transfusion', 'validated_diagnosis',
-]
-
-# name -> analyzer class for the generic 3.0 tables
-GENERIC_TABLE_ANALYZERS = {name: make_generic_analyzer(name) for name in NEW_3_0_TABLES}
+# Single registry: clifpy table name -> analyzer class. Tables with bespoke
+# analytics are listed explicitly; every other table clifpy registers gets
+# schema-driven validation via GenericTableAnalyzer, so new 3.0 tables (e.g.
+# renal_replacement_therapy) are validated as soon as clifpy ships them.
+# 'ecmo_mcs' is clifpy's 2.1 name, superseded by 'mcs' in 3.0.
+TABLE_ANALYZERS = {
+    'patient': PatientAnalyzer,
+    'hospitalization': HospitalizationAnalyzer,
+    'adt': ADTAnalyzer,
+    'code_status': CodeStatusAnalyzer,
+    'crrt_therapy': CRRTTherapyAnalyzer,
+    'mcs': MCSAnalyzer,
+    'hospital_diagnosis': HospitalDiagnosisAnalyzer,
+    'labs': LabsAnalyzer,
+    'medication_admin_continuous': MedicationAdminContinuousAnalyzer,
+    'medication_admin_intermittent': MedicationAdminIntermittentAnalyzer,
+    'microbiology_culture': MicrobiologyCultureAnalyzer,
+    'microbiology_nonculture': MicrobiologyNoncultureAnalyzer,
+    'microbiology_susceptibility': MicrobiologySusceptibilityAnalyzer,
+    'patient_assessments': PatientAssessmentsAnalyzer,
+    'patient_procedures': PatientProceduresAnalyzer,
+    'position': PositionAnalyzer,
+    'respiratory_support': RespiratorySupportAnalyzer,
+    'vitals': VitalsAnalyzer,
+}
+TABLE_ANALYZERS.update({
+    name: make_generic_analyzer(name)
+    for name in sorted(TABLE_CLASSES)
+    if name not in TABLE_ANALYZERS and name != 'ecmo_mcs'
+})
 
 __all__ = [
     'BaseTableAnalyzer',
@@ -56,6 +75,5 @@ __all__ = [
     'VitalsAnalyzer',
     'GenericTableAnalyzer',
     'make_generic_analyzer',
-    'NEW_3_0_TABLES',
-    'GENERIC_TABLE_ANALYZERS',
+    'TABLE_ANALYZERS',
 ]

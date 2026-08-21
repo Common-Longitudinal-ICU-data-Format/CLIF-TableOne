@@ -168,12 +168,8 @@ Examples:
     # Determine which tables to analyze
     tables = []
     if args.all:
-        from modules.tables import NEW_3_0_TABLES
-        tables = ['patient', 'hospitalization', 'adt', 'code_status', 'crrt_therapy', 'mcs',
-                  'hospital_diagnosis', 'labs', 'medication_admin_continuous', 'medication_admin_intermittent',
-                  'microbiology_culture',  'microbiology_susceptibility',
-                  'patient_assessments', 'patient_procedures', 'position', 'respiratory_support', 'vitals']
-        tables += list(NEW_3_0_TABLES)
+        from modules.tables import TABLE_ANALYZERS
+        tables = list(TABLE_ANALYZERS)
     else:
         if args.patient:
             tables.append('patient')

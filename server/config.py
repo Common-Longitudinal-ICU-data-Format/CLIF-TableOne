@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from modules.utils.output_paths import OUTPUT_ROOT
 
 
 def load_config(config_path: str = "config/config.json") -> dict:
@@ -33,4 +34,4 @@ def get_output_dir(config: dict) -> str:
     Returns:
         Output directory path string.
     """
-    return config.get("output_dir", "output")
+    return (config.get('output_dir') or str(OUTPUT_ROOT))

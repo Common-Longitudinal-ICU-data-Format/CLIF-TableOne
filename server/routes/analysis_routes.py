@@ -8,36 +8,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from server import session
 from server.services import cache_service
-from modules.tables import (
-    PatientAnalyzer, HospitalizationAnalyzer, ADTAnalyzer, CodeStatusAnalyzer,
-    CRRTTherapyAnalyzer, HospitalDiagnosisAnalyzer, LabsAnalyzer,
-    MedicationAdminContinuousAnalyzer, MedicationAdminIntermittentAnalyzer,
-    MicrobiologyCultureAnalyzer, 
-    MicrobiologySusceptibilityAnalyzer, PatientAssessmentsAnalyzer,
-    PatientProceduresAnalyzer, PositionAnalyzer, RespiratorySupportAnalyzer,
-    VitalsAnalyzer,
-)
+from modules.utils.output_paths import OUTPUT_ROOT
+from modules.tables import TABLE_ANALYZERS
 
 router = APIRouter(prefix="/api", tags=["analysis"])
-
-TABLE_ANALYZERS = {
-    'patient': PatientAnalyzer,
-    'hospitalization': HospitalizationAnalyzer,
-    'adt': ADTAnalyzer,
-    'code_status': CodeStatusAnalyzer,
-    'crrt_therapy': CRRTTherapyAnalyzer,
-    'hospital_diagnosis': HospitalDiagnosisAnalyzer,
-    'labs': LabsAnalyzer,
-    'medication_admin_continuous': MedicationAdminContinuousAnalyzer,
-    'medication_admin_intermittent': MedicationAdminIntermittentAnalyzer,
-    'microbiology_culture': MicrobiologyCultureAnalyzer,
-    'microbiology_susceptibility': MicrobiologySusceptibilityAnalyzer,
-    'patient_assessments': PatientAssessmentsAnalyzer,
-    'patient_procedures': PatientProceduresAnalyzer,
-    'position': PositionAnalyzer,
-    'respiratory_support': RespiratorySupportAnalyzer,
-    'vitals': VitalsAnalyzer,
-}
 
 ALL_TABLES = list(TABLE_ANALYZERS.keys())
 
@@ -61,7 +35,7 @@ def _build_analyzer(table_name: str, config: dict):
     data_dir = config.get('tables_path', './data')
     filetype = config.get('filetype') or config.get('file_type', 'parquet')
     timezone = config.get('timezone', 'UTC')
-    output_dir = config.get('output_dir', 'output')
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     return analyzer_class(data_dir, filetype, timezone, output_dir)
 
 
@@ -297,7 +271,7 @@ def _run_bulk_analysis(task_id: str, config: dict,
     # ---- Combined report ----
     try:
         from modules.reports.combined_report_generator import generate_combined_report
-        output_dir = config.get('output_dir', 'output')
+        output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
         generate_combined_report(
             output_dir, tables_to_run,
             config.get('site_name'), config.get('timezone', 'UTC'),

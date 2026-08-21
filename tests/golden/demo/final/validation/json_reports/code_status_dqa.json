@@ -1,0 +1,666 @@
+{
+  "table_name": "code_status",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'code_status' present with 2967 rows and 4 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 2967,
+        "column_count": 4
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': present",
+          "details": {
+            "column": "patient_id"
+          }
+        },
+        {
+          "message": "Column 'start_dttm': present",
+          "details": {
+            "column": "start_dttm"
+          }
+        },
+        {
+          "message": "Column 'code_status_category': present",
+          "details": {
+            "column": "code_status_category"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 3,
+        "total_present": 3,
+        "total_missing": 0
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "patient_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'start_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "start_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'code_status_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "code_status_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'code_status_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "code_status_category",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 4,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 4,
+      "atomic_passed": 4
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'start_dttm': datetime format valid",
+          "details": {
+            "column": "start_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 1
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'code_status_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "code_status_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "patient_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'start_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "start_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'code_status_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "code_status_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 2967,
+        "required_columns_checked": 3,
+        "missingness_stats": [
+          {
+            "column": "patient_id",
+            "null_count": 0,
+            "total_rows": 2967,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "start_dttm",
+            "null_count": 0,
+            "total_rows": 2967,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "code_status_category",
+            "null_count": 0,
+            "total_rows": 2967,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 5 mCIDE values: dnar, udnr, dnr_or_dni, dnar_or_dni, presume_full",
+          "details": {
+            "column": "code_status_category",
+            "missing_values": [
+              "dnar",
+              "udnr",
+              "dnr_or_dni",
+              "dnar_or_dni",
+              "presume_full"
+            ],
+            "coverage_percent": 50.0
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'code_status_category': 5/10 mCIDE values present",
+          "details": {
+            "column": "code_status_category",
+            "found_values": 5,
+            "expected_values": 10,
+            "coverage_percent": 50.0,
+            "atomic_count": 5
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "coverage_by_column": {
+          "code_status_category": {
+            "expected_values": 10,
+            "found_values": 5,
+            "missing_values": [
+              "dnar",
+              "udnr",
+              "dnr_or_dni",
+              "dnar_or_dni",
+              "presume_full"
+            ],
+            "coverage_percent": 50.0
+          }
+        }
+      },
+      "atomic_total": 10,
+      "atomic_passed": 5
+    },
+    "patient_id": {
+      "check_type": "relational_integrity",
+      "table_name": "code_status<->patient",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "93/1841 patient_id values in patient not found in code_status (94.9% coverage)",
+          "details": {
+            "orphan_count": 93,
+            "coverage_percent": 94.95,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 94.95,
+        "forward_orphan_ids": 93,
+        "forward_reference_unique_ids": 1841,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 1748
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "code_status_category: and absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "code_status_category",
+            "value": "and",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 16,
+              "2015": 27
+            }
+          }
+        },
+        {
+          "message": "code_status_category: dnr absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "code_status_category",
+            "value": "dnr",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 25,
+              "2015": 44
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "code_status_category: dni_only present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "code_status_category",
+            "value": "dni_only",
+            "yearly_counts": {
+              "2013": 1,
+              "2014": 29,
+              "2015": 43
+            }
+          }
+        },
+        {
+          "message": "code_status_category: full present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "code_status_category",
+            "value": "full",
+            "yearly_counts": {
+              "2013": 5,
+              "2014": 814,
+              "2015": 875
+            }
+          }
+        },
+        {
+          "message": "code_status_category: other present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "code_status_category",
+            "value": "other",
+            "yearly_counts": {
+              "2013": 1,
+              "2014": 141,
+              "2015": 180
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "yearly_distributions": {
+          "code_status_category": {
+            "2013": {
+              "dni_only": 1,
+              "full": 5,
+              "other": 1
+            },
+            "2014": {
+              "and": 16,
+              "dni_only": 29,
+              "dnr": 25,
+              "full": 814,
+              "other": 141
+            },
+            "2015": {
+              "and": 27,
+              "dni_only": 43,
+              "dnr": 44,
+              "full": 875,
+              "other": 180
+            }
+          }
+        },
+        "missing_in_years": {
+          "code_status_category": {
+            "dnr": [
+              2013
+            ],
+            "and": [
+              2013
+            ]
+          }
+        },
+        "monthly_trends": {
+          "code_status_category": [
+            {
+              "month_year": "2013-12",
+              "code_status_category": "dni_only",
+              "n": 1
+            },
+            {
+              "month_year": "2013-12",
+              "code_status_category": "full",
+              "n": 5
+            },
+            {
+              "month_year": "2013-12",
+              "code_status_category": "other",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "code_status_category": "and",
+              "n": 15
+            },
+            {
+              "month_year": "2014-01",
+              "code_status_category": "dni_only",
+              "n": 28
+            },
+            {
+              "month_year": "2014-01",
+              "code_status_category": "dnr",
+              "n": 25
+            },
+            {
+              "month_year": "2014-01",
+              "code_status_category": "full",
+              "n": 810
+            },
+            {
+              "month_year": "2014-01",
+              "code_status_category": "other",
+              "n": 138
+            },
+            {
+              "month_year": "2014-02",
+              "code_status_category": "and",
+              "n": 1
+            },
+            {
+              "month_year": "2014-02",
+              "code_status_category": "dni_only",
+              "n": 1
+            },
+            {
+              "month_year": "2014-02",
+              "code_status_category": "full",
+              "n": 3
+            },
+            {
+              "month_year": "2014-02",
+              "code_status_category": "other",
+              "n": 4
+            },
+            {
+              "month_year": "2014-12",
+              "code_status_category": "full",
+              "n": 4
+            },
+            {
+              "month_year": "2015-01",
+              "code_status_category": "and",
+              "n": 27
+            },
+            {
+              "month_year": "2015-01",
+              "code_status_category": "dni_only",
+              "n": 43
+            },
+            {
+              "month_year": "2015-01",
+              "code_status_category": "dnr",
+              "n": 44
+            },
+            {
+              "month_year": "2015-01",
+              "code_status_category": "full",
+              "n": 873
+            },
+            {
+              "month_year": "2015-01",
+              "code_status_category": "other",
+              "n": 180
+            },
+            {
+              "month_year": "2015-02",
+              "code_status_category": "full",
+              "n": 3
+            },
+            {
+              "month_year": "2015-02",
+              "code_status_category": "other",
+              "n": 1
+            },
+            {
+              "month_year": "2015-06",
+              "code_status_category": "full",
+              "n": 1
+            }
+          ]
+        }
+      },
+      "atomic_total": 5,
+      "atomic_passed": 5
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "code_status",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No composite keys defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "table_stats": [
+    {
+      "column": "patient_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1748,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "start_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2351,
+      "min": "2013-12-26 16:56",
+      "max": "2015-06-24 14:59"
+    },
+    {
+      "column": "code_status_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 10,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "code_status_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 5,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 2967
+}

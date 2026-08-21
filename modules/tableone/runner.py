@@ -89,10 +89,12 @@ class TableOneRunner:
             )
             parquet_name = 'final_tableone_df.parquet'
 
-        # Compute paths relative to project_root for the existence check below.
-        # resolve() both sides to handle Windows mapped drives vs UNC paths.
+        from modules.utils.output_paths import INTERMEDIATE
+
+        # Absolute, resolved paths for the existence check below (output root may
+        # live outside the project tree when CLIF_OUTPUT_ROOT is set).
         def _rel(p):
-            return str(p.resolve().relative_to(self.project_root.resolve()))
+            return p.resolve()
 
         expected_files = [
             _rel(_t1_dir() / 'table_one_overall.csv'),
@@ -101,7 +103,7 @@ class TableOneRunner:
             _rel(_fig_dir() / 'cohort_intersect_upset_plot.png'),
             _rel(_fig_dir() / 'venn_all_4_groups.png'),
             _rel(_t1_dir() / 'comorbidities_per_1000_hospitalizations.csv'),
-            f'output/intermediate/{parquet_name}',
+            _rel(INTERMEDIATE / parquet_name),
         ]
         # medications_summary_stats.csv is only generated in critical-illness mode
         # (the medication-from-ICU plot block is skipped in ward mode per Decision 3).
@@ -114,7 +116,7 @@ class TableOneRunner:
         existing_files = []
 
         for file_path in expected_files:
-            full_path = self.project_root / file_path
+            full_path = file_path
             if full_path.exists():
                 size_mb = full_path.stat().st_size / 1024 / 1024
                 existing_files.append((str(full_path), size_mb))
@@ -206,7 +208,7 @@ class TableOneRunner:
                 if not src.exists():
                     return
                 written = apply_suppression_to_tree(src, dst, rules)
-                print(f"   {label}: {len(written)} CSV(s) → {dst.resolve().relative_to(self.project_root.resolve())}")
+                print(f"   {label}: {len(written)} CSV(s) → {dst.resolve()}")
                 total += len(written)
 
             if self.cohort_mode == 'ward':

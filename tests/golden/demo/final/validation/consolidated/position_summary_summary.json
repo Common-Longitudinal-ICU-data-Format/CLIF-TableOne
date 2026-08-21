@@ -1,0 +1,24 @@
+{
+  "data_info": {
+    "row_count": 0,
+    "column_count": 4,
+    "unique_hospitalizations": 0,
+    "unique_position_types": 0
+  },
+  "missingness": {
+    "error": "No data available",
+    "total_rows": 0,
+    "total_columns": 0
+  },
+  "distributions": {
+    "position_category": {
+      "values": [],
+      "counts": [],
+      "percentages": [],
+      "missing_count": 0,
+      "missing_percentage": 0,
+      "unique_values": 0,
+      "total_rows": 0
+    }
+  }
+}

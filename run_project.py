@@ -737,7 +737,8 @@ class ProjectRunner:
                     log.warning(f"Source vitals not found: {vitals_src}")
 
             # Intermediate caches that the med-conversion step relies on
-            cache_dir = Path('output/intermediate/clif_filtered')
+            from modules.utils.output_paths import INTERMEDIATE
+            cache_dir = INTERMEDIATE / 'clif_filtered'
             for fname in ('vitals_cohort.parquet', 'vitals_weight_only.parquet'):
                 fpath = cache_dir / fname
                 if fpath.exists():
@@ -1377,15 +1378,9 @@ Examples:
 
     # Validation options
     validation_group = parser.add_argument_group('Validation Options')
-    from modules.tables import NEW_3_0_TABLES as _NEW_3_0_TABLES
+    from modules.tables import TABLE_ANALYZERS as _TABLE_ANALYZERS
     validation_group.add_argument('--tables', nargs='+',
-                                  choices=['patient', 'hospitalization', 'adt', 'code_status',
-                                          'crrt_therapy', 'mcs', 'hospital_diagnosis', 'labs',
-                                          'medication_admin_continuous', 'medication_admin_intermittent',
-                                          'microbiology_culture',
-                                          'microbiology_susceptibility', 'patient_assessments',
-                                          'patient_procedures', 'position', 'respiratory_support', 'vitals']
-                                          + list(_NEW_3_0_TABLES),
+                                  choices=list(_TABLE_ANALYZERS),
                                   help='Specific tables to validate')
     validation_group.add_argument('--no-summary', action='store_true',
                                   help='Skip summary statistics generation (only run validation)')

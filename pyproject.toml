@@ -26,14 +26,25 @@ dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.30.0",
     "python-multipart>=0.0.9",
-    "tableone>=0.9.5",
     "tqdm>=4.67.1",
     "upsetplot>=0.9.0",
     "venny4py>=1.0.3",
 ]
 
 [tool.uv.sources]
-# CLIF 3.0 support: the published clifpy 0.5.0 ships 3.0 schemas but only 2.1-era
-# table classes. The 3.0 development branch adds table classes for mcs and all new
-# 3.0 tables. Pinned via git; uv.lock captures the exact commit for reproducibility.
-clifpy = { git = "https://github.com/Common-Longitudinal-ICU-data-Format/clifpy.git", branch = "feat/clif-3.0-schema-versioning" }
+# TEMPORARY (polars migration, 2026-08): clifpy's polars-only validator/table layer and
+# `load_data(return_format='polars_lazy')` live on the `dqa-implementation-v3-0` branch,
+# which is still moving. Point at the sibling checkout while we develop against it.
+# Before sharing with sites, switch back to a git ref, e.g.
+#   clifpy = { git = "https://github.com/Common-Longitudinal-ICU-data-Format/clifpy.git", branch = "dqa-implementation-v3-0" }
+# (previous pin: branch "feat/clif-3.0-schema-versioning" @ ff7adc1 — see tag `pre-polars-pin`).
+clifpy = { path = "../clifpy", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "golden: compares pipeline outputs against captured golden files (slow; needs demo data)",
+    "slow: runs the full pipeline",
+]
+addopts = "-m 'not golden'"

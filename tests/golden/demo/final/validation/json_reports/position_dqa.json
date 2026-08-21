@@ -1,0 +1,408 @@
+{
+  "table_name": "position",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Table 'position' has 0 rows",
+          "details": {
+            "row_count": 0
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "row_count": 0,
+        "column_count": 4
+      },
+      "atomic_total": 1,
+      "atomic_passed": 0
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': present",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        },
+        {
+          "message": "Column 'position_category': present",
+          "details": {
+            "column": "position_category"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 3,
+        "total_present": 3,
+        "total_missing": 0
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "recorded_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'position_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "position_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'position_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "position_category",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 4,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 4,
+      "atomic_passed": 4
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'recorded_dttm': datetime format valid",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 1
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'position_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "position_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "DataFrame is empty",
+          "details": {}
+        }
+      ],
+      "warnings": [],
+      "info": [],
+      "metrics": {},
+      "atomic_total": 3,
+      "atomic_passed": 0
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 2 mCIDE values: prone, not_prone",
+          "details": {
+            "column": "position_category",
+            "missing_values": [
+              "prone",
+              "not_prone"
+            ],
+            "coverage_percent": 0.0
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "category_columns_checked": 1,
+        "coverage_by_column": {
+          "position_category": {
+            "expected_values": 2,
+            "found_values": 0,
+            "missing_values": [
+              "prone",
+              "not_prone"
+            ],
+            "coverage_percent": 0.0
+          }
+        }
+      },
+      "atomic_total": 2,
+      "atomic_passed": 0
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "position<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "2174/2174 hospitalization_id values in hospitalization not found in position (0.0% coverage)",
+          "details": {
+            "orphan_count": 2174,
+            "coverage_percent": 0.0,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 0.0,
+        "forward_orphan_ids": 2174,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No temporal data for position_category",
+          "details": {
+            "column": "position_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "yearly_distributions": {},
+        "missing_in_years": {},
+        "monthly_trends": {}
+      },
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "position",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No duplicate composite keys found",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "recorded_dttm"
+        ],
+        "total_records": 0,
+        "unique_records": 0,
+        "duplicate_records": 0,
+        "duplicate_percent": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "position",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'recorded_dttm': all records within admission-to-discharge window",
+          "details": {
+            "column": "recorded_dttm",
+            "total_joined": 0
+          }
+        }
+      ],
+      "metrics": {
+        "time_columns_checked": [
+          "recorded_dttm"
+        ],
+        "violations_by_column": {
+          "recorded_dttm": {
+            "total_joined": 0,
+            "before_admission": 0,
+            "after_discharge": 0,
+            "violation_count": 0,
+            "violation_percent": 0
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [],
+  "total_rows": 0
+}

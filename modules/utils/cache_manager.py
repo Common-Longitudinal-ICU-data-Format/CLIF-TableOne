@@ -11,6 +11,7 @@ from datetime import datetime
 import logging
 import os
 import json
+from modules.utils.output_paths import OUTPUT_ROOT
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,7 @@ logger = logging.getLogger(__name__)
 def _get_output_dir(config: dict) -> str:
     """Get the output directory from config."""
     if config:
-        return os.path.join(config.get('output_dir', 'output'), 'final')
+        return os.path.join((config.get('output_dir') or str(OUTPUT_ROOT)), 'final')
     return os.path.join('output', 'final')
 
 

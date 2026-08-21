@@ -1,0 +1,204 @@
+{
+  "data_info": {
+    "row_count": 2174,
+    "unique_hospitalizations": 2174,
+    "unique_patients": 1841,
+    "columns": [
+      "patient_id",
+      "hospitalization_id",
+      "hospitalization_joined_id",
+      "admission_dttm",
+      "discharge_dttm",
+      "age_at_admission",
+      "admission_type_name",
+      "admission_type_category",
+      "discharge_name",
+      "discharge_category",
+      "zipcode_nine_digit",
+      "zipcode_five_digit",
+      "census_block_code",
+      "census_block_group_code",
+      "census_tract",
+      "state_code",
+      "county_code",
+      "fips_version"
+    ],
+    "column_count": 18,
+    "first_admission_year": 2014,
+    "last_admission_year": 2015
+  },
+  "missingness": {
+    "total_rows": 2174,
+    "total_columns": 18,
+    "total_cells": 39132,
+    "columns_with_missing": [
+      {
+        "column": "hospitalization_joined_id",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "zipcode_nine_digit",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "zipcode_five_digit",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "census_block_code",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "census_block_group_code",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "census_tract",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "state_code",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "county_code",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "fips_version",
+        "missing_count": 2174,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "admission_type_name",
+        "missing_count": 523,
+        "missing_percent": 24.06,
+        "complete_count": 1651,
+        "complete_percent": 75.94
+      },
+      {
+        "column": "discharge_name",
+        "missing_count": 29,
+        "missing_percent": 1.33,
+        "complete_count": 2145,
+        "complete_percent": 98.67
+      },
+      {
+        "column": "age_at_admission",
+        "missing_count": 4,
+        "missing_percent": 0.18,
+        "complete_count": 2170,
+        "complete_percent": 99.82
+      }
+    ],
+    "complete_columns": [
+      "patient_id",
+      "hospitalization_id",
+      "admission_dttm",
+      "discharge_dttm",
+      "admission_type_category",
+      "discharge_category"
+    ],
+    "complete_columns_count": 6,
+    "columns_with_missing_count": 12,
+    "missing_cells": 20122,
+    "complete_cells": 19010,
+    "overall_missing_percentage": 51.42,
+    "overall_complete_percentage": 48.58,
+    "complete_rows": 0,
+    "partial_rows": 2174,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "discharge_category": {
+      "values": [
+        "home",
+        "snf",
+        "expired",
+        "other",
+        "acute_care_hosp",
+        "acute_ip_rehab",
+        "missing"
+      ],
+      "counts": [
+        1289,
+        291,
+        182,
+        175,
+        129,
+        79,
+        29
+      ],
+      "percentages": [
+        59.29,
+        13.39,
+        8.37,
+        8.05,
+        5.93,
+        3.63,
+        1.33
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 7,
+      "total_rows": 2174
+    },
+    "admission_type_category": {
+      "values": [
+        "ed",
+        "other",
+        "direct",
+        "elective",
+        "facility",
+        "osh"
+      ],
+      "counts": [
+        1039,
+        523,
+        342,
+        219,
+        32,
+        19
+      ],
+      "percentages": [
+        47.79,
+        24.06,
+        15.73,
+        10.07,
+        1.47,
+        0.87
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 6,
+      "total_rows": 2174
+    }
+  }
+}

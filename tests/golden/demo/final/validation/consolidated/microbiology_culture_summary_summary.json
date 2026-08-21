@@ -1,0 +1,60 @@
+{
+  "data_info": {
+    "row_count": 191,
+    "column_count": 15,
+    "unique_hospitalizations": 62
+  },
+  "missingness": {
+    "total_rows": 191,
+    "total_columns": 15,
+    "total_cells": 2865,
+    "columns_with_missing": [
+      {
+        "column": "lab_loinc_code",
+        "missing_count": 191,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "organism_category",
+        "missing_count": 32,
+        "missing_percent": 16.75,
+        "complete_count": 159,
+        "complete_percent": 83.25
+      },
+      {
+        "column": "organism_group",
+        "missing_count": 32,
+        "missing_percent": 16.75,
+        "complete_count": 159,
+        "complete_percent": 83.25
+      }
+    ],
+    "complete_columns": [
+      "patient_id",
+      "hospitalization_id",
+      "order_id",
+      "organism_id",
+      "order_dttm",
+      "collect_dttm",
+      "result_dttm",
+      "fluid_name",
+      "fluid_category",
+      "method_name",
+      "method_category",
+      "organism_name"
+    ],
+    "complete_columns_count": 12,
+    "columns_with_missing_count": 3,
+    "missing_cells": 255,
+    "complete_cells": 2610,
+    "overall_missing_percentage": 8.9,
+    "overall_complete_percentage": 91.1,
+    "complete_rows": 0,
+    "partial_rows": 191,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {}
+}

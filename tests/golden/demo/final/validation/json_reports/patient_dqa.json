@@ -1,0 +1,830 @@
+{
+  "table_name": "patient",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'patient' present with 1841 rows and 12 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 1841,
+        "column_count": 12
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': present",
+          "details": {
+            "column": "patient_id"
+          }
+        },
+        {
+          "message": "Column 'race_category': present",
+          "details": {
+            "column": "race_category"
+          }
+        },
+        {
+          "message": "Column 'ethnicity_category': present",
+          "details": {
+            "column": "ethnicity_category"
+          }
+        },
+        {
+          "message": "Column 'sex_category': present",
+          "details": {
+            "column": "sex_category"
+          }
+        },
+        {
+          "message": "Column 'birth_date': present",
+          "details": {
+            "column": "birth_date"
+          }
+        },
+        {
+          "message": "Column 'death_dttm': present",
+          "details": {
+            "column": "death_dttm"
+          }
+        },
+        {
+          "message": "Column 'language_category': present",
+          "details": {
+            "column": "language_category"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 7,
+        "total_present": 7,
+        "total_missing": 0
+      },
+      "atomic_total": 7,
+      "atomic_passed": 7
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "patient_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'race_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "race_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'race_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "race_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'ethnicity_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "ethnicity_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'ethnicity_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "ethnicity_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'sex_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "sex_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'sex_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "sex_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'birth_date': dtype matches schema (DATE)",
+          "details": {
+            "column": "birth_date",
+            "expected": "DATE"
+          }
+        },
+        {
+          "message": "Column 'death_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "death_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'language_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "language_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'language_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "language_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'language_interpreter': dtype matches schema (INT)",
+          "details": {
+            "column": "language_interpreter",
+            "expected": "INT"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 12,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 12,
+      "atomic_passed": 12
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'birth_date' should be DATETIME but is Int32",
+          "details": {
+            "column": "birth_date",
+            "actual_type": "Int32"
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Column 'death_dttm': datetime format valid",
+          "details": {
+            "column": "death_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 2
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'race_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "race_category"
+          }
+        },
+        {
+          "message": "Column 'ethnicity_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "ethnicity_category"
+          }
+        },
+        {
+          "message": "Column 'sex_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "sex_category"
+          }
+        },
+        {
+          "message": "Column 'language_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "language_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 4,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 4,
+      "atomic_passed": 4
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'birth_date' has 100.0% missing values",
+          "details": {
+            "column": "birth_date",
+            "percent_missing": 100.0,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'language_category' has 100.0% missing values",
+          "details": {
+            "column": "language_category",
+            "percent_missing": 100.0,
+            "severity": "error"
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "patient_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'race_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "race_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'ethnicity_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "ethnicity_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'sex_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "sex_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 1841,
+        "required_columns_checked": 6,
+        "missingness_stats": [
+          {
+            "column": "birth_date",
+            "null_count": 1841,
+            "total_rows": 1841,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "language_category",
+            "null_count": 1841,
+            "total_rows": 1841,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "patient_id",
+            "null_count": 0,
+            "total_rows": 1841,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "race_category",
+            "null_count": 0,
+            "total_rows": 1841,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "ethnicity_category",
+            "null_count": 0,
+            "total_rows": 1841,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "sex_category",
+            "null_count": 0,
+            "total_rows": 1841,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 7,
+      "atomic_passed": 5
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 2 mCIDE values: native_hawaiian_or_other_pacific_islander, middle_eastern_or_north_african",
+          "details": {
+            "column": "race_category",
+            "missing_values": [
+              "native_hawaiian_or_other_pacific_islander",
+              "middle_eastern_or_north_african"
+            ],
+            "coverage_percent": 75.0
+          }
+        },
+        {
+          "message": "Missing 45 mCIDE values: english, spanish, french, haitian_creole, italian, portuguese, german, yiddish_pennsylvania_dutch_or_other_west_germanic_languages, greek, russian, polish, serbo_croatian, ukrainian_or_other_slavic_languages, armenian, persian, gujarati, hindi, urdu, punjabi, bengali, nepali_marathi_or_other_indic_languages, other_european_indo_european_languages, other_asian_indo_european_languages, telugu, tamil, malayalam_kannada_or_other_dravidian_languages, chinese, japanese, korean, vietnamese, khmer, thai_lao_or_other_tai_kadai_languages, other_languages_of_asia, tagalog, ilocano_samoan_hawaiian_or_other_austronesian_languages, arabic, hebrew, amharic_somali_or_other_afro_asiatic_languages, yoruba_twi_igbo_or_other_languages_of_western_africa, swahili_or_other_languages_of_central_eastern_and_southern_africa, navajo, other_native_languages_of_north_america, other_and_unspecified_languages, sign_language, unknown",
+          "details": {
+            "column": "language_category",
+            "missing_values": [
+              "english",
+              "spanish",
+              "french",
+              "haitian_creole",
+              "italian",
+              "portuguese",
+              "german",
+              "yiddish_pennsylvania_dutch_or_other_west_germanic_languages",
+              "greek",
+              "russian",
+              "polish",
+              "serbo_croatian",
+              "ukrainian_or_other_slavic_languages",
+              "armenian",
+              "persian",
+              "gujarati",
+              "hindi",
+              "urdu",
+              "punjabi",
+              "bengali",
+              "nepali_marathi_or_other_indic_languages",
+              "other_european_indo_european_languages",
+              "other_asian_indo_european_languages",
+              "telugu",
+              "tamil",
+              "malayalam_kannada_or_other_dravidian_languages",
+              "chinese",
+              "japanese",
+              "korean",
+              "vietnamese",
+              "khmer",
+              "thai_lao_or_other_tai_kadai_languages",
+              "other_languages_of_asia",
+              "tagalog",
+              "ilocano_samoan_hawaiian_or_other_austronesian_languages",
+              "arabic",
+              "hebrew",
+              "amharic_somali_or_other_afro_asiatic_languages",
+              "yoruba_twi_igbo_or_other_languages_of_western_africa",
+              "swahili_or_other_languages_of_central_eastern_and_southern_africa",
+              "navajo",
+              "other_native_languages_of_north_america",
+              "other_and_unspecified_languages",
+              "sign_language",
+              "unknown"
+            ],
+            "coverage_percent": 0.0
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'race_category': 6/8 mCIDE values present",
+          "details": {
+            "column": "race_category",
+            "found_values": 6,
+            "expected_values": 8,
+            "coverage_percent": 75.0,
+            "atomic_count": 6
+          }
+        },
+        {
+          "message": "Column 'ethnicity_category': 3/3 mCIDE values present",
+          "details": {
+            "column": "ethnicity_category",
+            "found_values": 3,
+            "expected_values": 3,
+            "coverage_percent": 100.0,
+            "atomic_count": 3
+          }
+        },
+        {
+          "message": "Column 'sex_category': 3/3 mCIDE values present",
+          "details": {
+            "column": "sex_category",
+            "found_values": 3,
+            "expected_values": 3,
+            "coverage_percent": 100.0,
+            "atomic_count": 3
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 4,
+        "coverage_by_column": {
+          "race_category": {
+            "expected_values": 8,
+            "found_values": 6,
+            "missing_values": [
+              "native_hawaiian_or_other_pacific_islander",
+              "middle_eastern_or_north_african"
+            ],
+            "coverage_percent": 75.0
+          },
+          "ethnicity_category": {
+            "expected_values": 3,
+            "found_values": 3,
+            "missing_values": [],
+            "coverage_percent": 100.0
+          },
+          "sex_category": {
+            "expected_values": 3,
+            "found_values": 3,
+            "missing_values": [],
+            "coverage_percent": 100.0
+          },
+          "language_category": {
+            "expected_values": 45,
+            "found_values": 0,
+            "missing_values": [
+              "english",
+              "spanish",
+              "french",
+              "haitian_creole",
+              "italian",
+              "portuguese",
+              "german",
+              "yiddish_pennsylvania_dutch_or_other_west_germanic_languages",
+              "greek",
+              "russian",
+              "polish",
+              "serbo_croatian",
+              "ukrainian_or_other_slavic_languages",
+              "armenian",
+              "persian",
+              "gujarati",
+              "hindi",
+              "urdu",
+              "punjabi",
+              "bengali",
+              "nepali_marathi_or_other_indic_languages",
+              "other_european_indo_european_languages",
+              "other_asian_indo_european_languages",
+              "telugu",
+              "tamil",
+              "malayalam_kannada_or_other_dravidian_languages",
+              "chinese",
+              "japanese",
+              "korean",
+              "vietnamese",
+              "khmer",
+              "thai_lao_or_other_tai_kadai_languages",
+              "other_languages_of_asia",
+              "tagalog",
+              "ilocano_samoan_hawaiian_or_other_austronesian_languages",
+              "arabic",
+              "hebrew",
+              "amharic_somali_or_other_afro_asiatic_languages",
+              "yoruba_twi_igbo_or_other_languages_of_western_africa",
+              "swahili_or_other_languages_of_central_eastern_and_southern_africa",
+              "navajo",
+              "other_native_languages_of_north_america",
+              "other_and_unspecified_languages",
+              "sign_language",
+              "unknown"
+            ],
+            "coverage_percent": 0.0
+          }
+        }
+      },
+      "atomic_total": 59,
+      "atomic_passed": 12
+    },
+    "discharge_category_death_dttm": {
+      "check_type": "cross_table_conditional_completeness",
+      "table_name": "hospitalization->patient",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "181/181 patients discharged as ['Expired'] in hospitalization are missing death_dttm in patient (100.0% missing)",
+          "details": {
+            "column": "death_dttm",
+            "missing_count": 181,
+            "total_matching": 181,
+            "percent_missing": 100.0,
+            "sample_ids": [
+              "002-1007",
+              "002-10079",
+              "002-1115",
+              "002-11177",
+              "002-11232",
+              "002-12363",
+              "003-10267",
+              "003-10438",
+              "003-10799",
+              "003-14288"
+            ],
+            "source_condition": "discharge_category in ['Expired']"
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "total_matching_source": 181,
+        "missing_in_target": 181,
+        "coverage_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No suitable datetime column found for temporal consistency check",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "patient",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No duplicate composite keys found",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "composite_keys": [
+          "patient_id"
+        ],
+        "total_records": 1841,
+        "unique_records": 1841,
+        "duplicate_records": 0,
+        "duplicate_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "patient_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1841,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "race_name",
+      "dtype": "VARCHAR",
+      "null_count": 29,
+      "null_pct": 1.6,
+      "unique": 6,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "race_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 6,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "ethnicity_name",
+      "dtype": "VARCHAR",
+      "null_count": 29,
+      "null_pct": 1.6,
+      "unique": 6,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "ethnicity_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 3,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "sex_name",
+      "dtype": "VARCHAR",
+      "null_count": 3,
+      "null_pct": 0.2,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "sex_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 3,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "birth_date",
+      "dtype": "INTEGER",
+      "null_count": 1841,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "death_dttm",
+      "dtype": "DATETIME",
+      "null_count": 1841,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "language_name",
+      "dtype": "INTEGER",
+      "null_count": 1841,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "language_category",
+      "dtype": "INTEGER",
+      "null_count": 1841,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "language_interpreter",
+      "dtype": "INTEGER",
+      "null_count": 1841,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 1841
+}

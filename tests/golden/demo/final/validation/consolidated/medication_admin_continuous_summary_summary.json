@@ -1,0 +1,370 @@
+{
+  "data_info": {
+    "row_count": 36347,
+    "unique_hospitalizations": 689,
+    "unique_med_categories": 41,
+    "unique_groups": 10,
+    "column_count": 17,
+    "columns": [
+      "hospitalization_id",
+      "med_order_id",
+      "administering_provider_id",
+      "admin_dttm",
+      "med_name",
+      "med_category",
+      "med_group",
+      "med_route_name",
+      "med_route_category",
+      "med_dose",
+      "med_dose_unit",
+      "rx_norm_code",
+      "volume_infusion_rate",
+      "volume_infusion_rate_unit",
+      "mar_action_name",
+      "mar_action_category",
+      "mar_action_group"
+    ],
+    "first_admin_year": 2013,
+    "last_admin_year": 2015,
+    "duration_years": 3,
+    "med_group_distribution": {
+      "vasoactives": 246,
+      "cardiac": 241,
+      "sedation": 226,
+      "endocrine": 137,
+      "anticoagulation": 94,
+      "gastrointestinal": 53,
+      "fluids_electrolytes": 41,
+      "others": 19,
+      "diuretics": 19,
+      "paralytics": 3
+    }
+  },
+  "missingness": {
+    "total_rows": 36347,
+    "total_columns": 17,
+    "total_cells": 617899,
+    "columns_with_missing": [
+      {
+        "column": "med_order_id",
+        "missing_count": 36347,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "administering_provider_id",
+        "missing_count": 36347,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "rx_norm_code",
+        "missing_count": 36347,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "volume_infusion_rate_unit",
+        "missing_count": 36347,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "mar_action_name",
+        "missing_count": 36347,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "med_dose_unit",
+        "missing_count": 21956,
+        "missing_percent": 60.41,
+        "complete_count": 14391,
+        "complete_percent": 39.59
+      },
+      {
+        "column": "volume_infusion_rate",
+        "missing_count": 21004,
+        "missing_percent": 57.79,
+        "complete_count": 15343,
+        "complete_percent": 42.21
+      },
+      {
+        "column": "med_dose",
+        "missing_count": 158,
+        "missing_percent": 0.43,
+        "complete_count": 36189,
+        "complete_percent": 99.57
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "admin_dttm",
+      "med_name",
+      "med_category",
+      "med_group",
+      "med_route_name",
+      "med_route_category",
+      "mar_action_category",
+      "mar_action_group"
+    ],
+    "complete_columns_count": 9,
+    "columns_with_missing_count": 8,
+    "missing_cells": 224853,
+    "complete_cells": 393046,
+    "overall_missing_percentage": 36.39,
+    "overall_complete_percentage": 63.61,
+    "complete_rows": 0,
+    "partial_rows": 36347,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "medication_groups": {
+      "total_hospitalizations": 689,
+      "groups": {
+        "vasoactives": {
+          "hospitalization_count": 246,
+          "administration_count": 8453,
+          "percentage_of_hospitalizations": 35.7,
+          "medications": {
+            "norepinephrine": {
+              "hospitalization_count": 183,
+              "administration_count": 5076
+            },
+            "phenylephrine": {
+              "hospitalization_count": 68,
+              "administration_count": 916
+            },
+            "dopamine": {
+              "hospitalization_count": 41,
+              "administration_count": 541
+            },
+            "vasopressin": {
+              "hospitalization_count": 34,
+              "administration_count": 717
+            },
+            "epinephrine": {
+              "hospitalization_count": 27,
+              "administration_count": 199
+            },
+            "dobutamine": {
+              "hospitalization_count": 21,
+              "administration_count": 636
+            },
+            "milrinone": {
+              "hospitalization_count": 15,
+              "administration_count": 351
+            },
+            "isoproterenol": {
+              "hospitalization_count": 2,
+              "administration_count": 17
+            }
+          }
+        },
+        "cardiac": {
+          "hospitalization_count": 241,
+          "administration_count": 4211,
+          "percentage_of_hospitalizations": 34.98,
+          "medications": {
+            "amiodarone": {
+              "hospitalization_count": 86,
+              "administration_count": 1725
+            },
+            "diltiazem": {
+              "hospitalization_count": 80,
+              "administration_count": 1165
+            },
+            "nitroglycerin": {
+              "hospitalization_count": 50,
+              "administration_count": 379
+            },
+            "nicardipine": {
+              "hospitalization_count": 39,
+              "administration_count": 649
+            },
+            "nitroprusside": {
+              "hospitalization_count": 11,
+              "administration_count": 82
+            },
+            "labetalol": {
+              "hospitalization_count": 5,
+              "administration_count": 64
+            },
+            "esmolol": {
+              "hospitalization_count": 5,
+              "administration_count": 104
+            },
+            "lidocaine": {
+              "hospitalization_count": 4,
+              "administration_count": 43
+            }
+          }
+        },
+        "sedation": {
+          "hospitalization_count": 226,
+          "administration_count": 15356,
+          "percentage_of_hospitalizations": 32.8,
+          "medications": {
+            "propofol": {
+              "hospitalization_count": 158,
+              "administration_count": 5414
+            },
+            "fentanyl": {
+              "hospitalization_count": 89,
+              "administration_count": 5539
+            },
+            "dexmedetomidine": {
+              "hospitalization_count": 53,
+              "administration_count": 1548
+            },
+            "midazolam": {
+              "hospitalization_count": 45,
+              "administration_count": 1991
+            },
+            "morphine": {
+              "hospitalization_count": 15,
+              "administration_count": 84
+            },
+            "lorazepam": {
+              "hospitalization_count": 8,
+              "administration_count": 419
+            },
+            "hydromorphone": {
+              "hospitalization_count": 4,
+              "administration_count": 361
+            }
+          }
+        },
+        "endocrine": {
+          "hospitalization_count": 137,
+          "administration_count": 2240,
+          "percentage_of_hospitalizations": 19.88,
+          "medications": {
+            "insulin": {
+              "hospitalization_count": 137,
+              "administration_count": 2240
+            }
+          }
+        },
+        "anticoagulation": {
+          "hospitalization_count": 94,
+          "administration_count": 2569,
+          "percentage_of_hospitalizations": 13.64,
+          "medications": {
+            "heparin": {
+              "hospitalization_count": 83,
+              "administration_count": 2497
+            },
+            "eptifibatide": {
+              "hospitalization_count": 11,
+              "administration_count": 72
+            }
+          }
+        },
+        "gastrointestinal": {
+          "hospitalization_count": 53,
+          "administration_count": 1527,
+          "percentage_of_hospitalizations": 7.69,
+          "medications": {
+            "pantoprazole": {
+              "hospitalization_count": 45,
+              "administration_count": 1302
+            },
+            "octreotide": {
+              "hospitalization_count": 16,
+              "administration_count": 225
+            }
+          }
+        },
+        "fluids_electrolytes": {
+          "hospitalization_count": 41,
+          "administration_count": 1260,
+          "percentage_of_hospitalizations": 5.95,
+          "medications": {
+            "sodium_chloride": {
+              "hospitalization_count": 26,
+              "administration_count": 781
+            },
+            "lactated_ringers_solution": {
+              "hospitalization_count": 11,
+              "administration_count": 286
+            },
+            "tpn": {
+              "hospitalization_count": 7,
+              "administration_count": 128
+            },
+            "dextrose_other": {
+              "hospitalization_count": 5,
+              "administration_count": 50
+            },
+            "dextrose_5_water": {
+              "hospitalization_count": 1,
+              "administration_count": 10
+            },
+            "sodium_bicarbonate": {
+              "hospitalization_count": 1,
+              "administration_count": 5
+            }
+          }
+        },
+        "others": {
+          "hospitalization_count": 19,
+          "administration_count": 87,
+          "percentage_of_hospitalizations": 2.76,
+          "medications": {
+            "aminocaproic_acid": {
+              "hospitalization_count": 9,
+              "administration_count": 47
+            },
+            "magnesium_sulfate": {
+              "hospitalization_count": 7,
+              "administration_count": 13
+            },
+            "alteplase": {
+              "hospitalization_count": 3,
+              "administration_count": 27
+            }
+          }
+        },
+        "diuretics": {
+          "hospitalization_count": 19,
+          "administration_count": 301,
+          "percentage_of_hospitalizations": 2.76,
+          "medications": {
+            "furosemide": {
+              "hospitalization_count": 10,
+              "administration_count": 132
+            },
+            "bumetanide": {
+              "hospitalization_count": 9,
+              "administration_count": 169
+            }
+          }
+        },
+        "paralytics": {
+          "hospitalization_count": 3,
+          "administration_count": 343,
+          "percentage_of_hospitalizations": 0.44,
+          "medications": {
+            "cisatracurium": {
+              "hospitalization_count": 2,
+              "administration_count": 293
+            },
+            "vecuronium": {
+              "hospitalization_count": 1,
+              "administration_count": 50
+            }
+          }
+        }
+      }
+    },
+    "dose_statistics": "         Medication        Unit  Count  Min  ...  Median      Q1      Q3    StdDev\n0        amiodarone      mg/min    585  0.0  ...    0.50    0.50    0.51      1.64\n1        bumetanide       mg/hr     59  0.0  ...    1.00    0.65    1.00      0.33\n2     cisatracurium  mcg/kg/min    287  0.0  ...    5.50    5.00    6.00      1.27\n3   dexmedetomidine   mcg/kg/hr    657  0.0  ...    0.50    0.19    0.70      0.39\n4         diltiazem       mg/hr    609  0.0  ...    5.00    3.00   10.00      4.89\n5        dobutamine  mcg/kg/min    316  0.0  ...    5.00    4.00    5.00      1.95\n6          dopamine  mcg/kg/min    213  0.0  ...    5.00    3.00    5.00      4.10\n7       epinephrine     mcg/min    111  0.0  ...    0.00    0.00    1.00      3.21\n8      eptifibatide  mcg/kg/min     20  0.0  ...    6.04    0.00   10.00      4.77\n9           esmolol  mcg/kg/min     75  0.0  ...  213.40  150.00  300.00     99.16\n10         fentanyl      mcg/hr   2893  0.0  ...  100.00   60.00  150.00     58.94\n11         fentanyl   mcg/kg/hr      8  0.0  ...    0.91    0.00    2.15      1.83\n12       furosemide       mg/hr     98  0.0  ...    1.50    1.00   10.00      6.47\n13    hydromorphone       mg/hr     62  0.5  ...    0.50    0.50    0.50      0.00\n14        labetalol      mg/min     29  2.0  ...    5.00    4.50    6.00      1.06\n15        lidocaine      mg/min     20  1.0  ...    2.00    1.75    2.00      0.44\n16        lorazepam       mg/hr    293  0.0  ...    1.50    1.00    2.00      0.82\n17        midazolam       mg/hr   1217  0.0  ...    5.00    3.00   14.00      5.47\n18        milrinone  mcg/kg/min    114  0.0  ...    0.38    0.38    0.48      0.11\n19         morphine       mg/hr     60  0.0  ...    2.00    1.00    2.00      1.91\n20      nicardipine       mg/hr    359  0.0  ...    4.00    2.00    7.50      4.16\n21    nitroglycerin     mcg/min    177  0.0  ...    6.00    2.00   15.00     14.65\n22    nitroprusside  mcg/kg/min     19  0.0  ...    0.75    0.00    1.70      0.94\n23   norepinephrine  mcg/kg/min    190  0.0  ...    0.10    0.06    0.13      0.07\n24   norepinephrine     mcg/min   2360  0.0  ...    5.00    2.00   10.00     56.42\n25       octreotide      mcg/hr     97  0.0  ...   25.00    0.00   50.00  71417.18\n26     pantoprazole       mg/hr    497  0.0  ...    8.00    8.00    8.00     11.95\n27    phenylephrine  mcg/kg/min     88  0.0  ...    0.00    0.00    0.00      0.57\n28    phenylephrine     mcg/min    252  0.0  ...   80.00   30.00  100.00     49.08\n29         propofol  mcg/kg/min   2528  0.0  ...   25.00   10.00   40.00     17.71\n30         propofol   mg/kg/min     37  0.0  ...   20.00    0.01   20.00     14.97\n31       vecuronium  mcg/kg/min     50  0.5  ...    1.00    0.80    1.00      0.21\n\n[32 rows x 10 columns]",
+    "plot_path": "/private/var/folders/5m/3b6ytkt51l3d2849dkmpys5r0000gp/T/clif-golden-run-7opejwdn/validation/final/validation/consolidated/medication_dose_distributions.png"
+  }
+}

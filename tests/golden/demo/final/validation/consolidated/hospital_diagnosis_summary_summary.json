@@ -1,0 +1,181 @@
+{
+  "data_info": {
+    "row_count": 7192,
+    "column_count": 5,
+    "columns": [
+      "hospitalization_id",
+      "diagnosis_code",
+      "diagnosis_code_format",
+      "diagnosis_primary",
+      "poa_present"
+    ],
+    "unique_hospitalizations": 2017,
+    "unique_diagnosis_codes": 434,
+    "avg_diagnoses_per_hosp": 3.5656916212196332,
+    "median_diagnoses_per_hosp": 3.0,
+    "max_diagnoses_per_hosp": 29,
+    "diagnosis_formats": {
+      "ICD10CM": 6032,
+      "ICD9CM": 245
+    },
+    "icd10cm_count": 6032,
+    "icd9cm_count": 245,
+    "icd10cm_percentage": 83.87096774193549,
+    "icd9cm_percentage": 3.406562847608454
+  },
+  "missingness": {
+    "total_rows": 7192,
+    "total_columns": 5,
+    "total_cells": 35960,
+    "columns_with_missing": [
+      {
+        "column": "poa_present",
+        "missing_count": 7192,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "diagnosis_code",
+        "missing_count": 915,
+        "missing_percent": 12.72,
+        "complete_count": 6277,
+        "complete_percent": 87.28
+      },
+      {
+        "column": "diagnosis_code_format",
+        "missing_count": 915,
+        "missing_percent": 12.72,
+        "complete_count": 6277,
+        "complete_percent": 87.28
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "diagnosis_primary"
+    ],
+    "complete_columns_count": 2,
+    "columns_with_missing_count": 3,
+    "missing_cells": 9022,
+    "complete_cells": 26938,
+    "overall_missing_percentage": 25.09,
+    "overall_complete_percentage": 74.91,
+    "complete_rows": 0,
+    "partial_rows": 7192,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "diagnosis_format": {
+      "formats": [
+        {
+          "format": "ICD10CM",
+          "diagnosis_count": 6032,
+          "diagnosis_percentage": 83.87096774193549,
+          "hospitalization_count": 1820,
+          "hospitalization_percentage": 90.233019335647
+        },
+        {
+          "format": "ICD9CM",
+          "diagnosis_count": 245,
+          "diagnosis_percentage": 3.406562847608454,
+          "hospitalization_count": 218,
+          "hospitalization_percentage": 10.808130887456619
+        }
+      ],
+      "total_diagnoses": 7192,
+      "total_hospitalizations": 2017
+    },
+    "top_diagnosis_codes": {
+      "codes": [
+        "I10",
+        "J96.00",
+        "J18.9",
+        "I48.0",
+        "N17.9",
+        "I50.9",
+        "A41.9",
+        "R41.82",
+        "K92.2",
+        "518.82",
+        "J44.9",
+        "I95.9",
+        "E10.1",
+        "R73.9",
+        "J96.91",
+        "J44.1",
+        "R65.21",
+        "E78.5",
+        "I21.4",
+        "N18.9"
+      ],
+      "counts": [
+        307,
+        257,
+        229,
+        204,
+        201,
+        168,
+        165,
+        139,
+        134,
+        127,
+        124,
+        113,
+        108,
+        90,
+        90,
+        86,
+        73,
+        72,
+        67,
+        67
+      ],
+      "percentages": [
+        15.220624690133864,
+        12.741695587506197,
+        11.353495290034706,
+        10.114030738720873,
+        9.965294992563214,
+        8.329201784828955,
+        8.180466038671295,
+        6.891422905304909,
+        6.643529995042141,
+        6.296479920674268,
+        6.147744174516609,
+        5.602379771938523,
+        5.354486861675756,
+        4.4620723847297965,
+        4.4620723847297965,
+        4.263758056519584,
+        3.619236489836391,
+        3.5696579077838373,
+        3.3217649975210706,
+        3.3217649975210706
+      ],
+      "total_records": [
+        307,
+        257,
+        229,
+        204,
+        201,
+        168,
+        165,
+        139,
+        134,
+        127,
+        124,
+        113,
+        108,
+        90,
+        90,
+        86,
+        73,
+        72,
+        67,
+        67
+      ],
+      "total_hospitalizations": 2017
+    }
+  }
+}

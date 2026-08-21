@@ -17,12 +17,8 @@ Why DuckDB instead of polars
 - Some Windows users have reported polars hitting OOM faster than DuckDB on
   the same parquet files; DuckDB has been the more consistent path for them.
 
-Backend choice
---------------
-clifpy's validator picks polars when polars is importable. We force it to
-``duckdb`` here so validation runs without ever materializing a second
-``pl.from_pandas`` copy of the dataframe. Set ``CLIF_BACKEND=polars`` in the
-environment to opt back into polars on machines with plenty of RAM.
+Note: the former ``CLIF_BACKEND`` override of clifpy's validator backend was
+removed — clifpy 3.0 is polars-only and no longer has a backend switch.
 """
 from __future__ import annotations
 
@@ -33,18 +29,6 @@ from types import SimpleNamespace
 from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
-
-# Set the clifpy validator backend before any validator code runs.
-# Doing this at import time means every downstream `from clifpy.utils.validator
-# import ...` sees the duckdb backend.
-_BACKEND_OVERRIDE = os.environ.get('CLIF_BACKEND', 'duckdb').lower()
-try:
-    import clifpy.utils.validator as _cv
-    if _BACKEND_OVERRIDE in ('duckdb', 'polars'):
-        _cv._ACTIVE_BACKEND = _BACKEND_OVERRIDE
-        logger.info("clifpy validator backend forced to %s", _BACKEND_OVERRIDE)
-except Exception as _e:  # pragma: no cover
-    logger.warning("Could not force clifpy backend: %s", _e)
 
 
 def _get_available_ram() -> int:

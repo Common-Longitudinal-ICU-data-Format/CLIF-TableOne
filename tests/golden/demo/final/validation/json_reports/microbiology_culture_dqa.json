@@ -1,0 +1,3536 @@
+{
+  "table_name": "microbiology_culture",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'microbiology_culture' present with 191 rows and 15 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 191,
+        "column_count": 15
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': present",
+          "details": {
+            "column": "patient_id"
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'order_id': present",
+          "details": {
+            "column": "order_id"
+          }
+        },
+        {
+          "message": "Column 'organism_id': present",
+          "details": {
+            "column": "organism_id"
+          }
+        },
+        {
+          "message": "Column 'order_dttm': present",
+          "details": {
+            "column": "order_dttm"
+          }
+        },
+        {
+          "message": "Column 'collect_dttm': present",
+          "details": {
+            "column": "collect_dttm"
+          }
+        },
+        {
+          "message": "Column 'result_dttm': present",
+          "details": {
+            "column": "result_dttm"
+          }
+        },
+        {
+          "message": "Column 'fluid_category': present",
+          "details": {
+            "column": "fluid_category"
+          }
+        },
+        {
+          "message": "Column 'method_category': present",
+          "details": {
+            "column": "method_category"
+          }
+        },
+        {
+          "message": "Column 'organism_category': present",
+          "details": {
+            "column": "organism_category"
+          }
+        },
+        {
+          "message": "Column 'organism_group': present",
+          "details": {
+            "column": "organism_group"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 11,
+        "total_present": 11,
+        "total_missing": 0
+      },
+      "atomic_total": 11,
+      "atomic_passed": 11
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "patient_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'order_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "order_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'organism_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "organism_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'order_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "order_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'collect_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "collect_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'result_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "result_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'fluid_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "fluid_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'fluid_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "fluid_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'method_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "method_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'method_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "method_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'organism_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "organism_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'organism_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "organism_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'organism_group': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "organism_group",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'lab_loinc_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "lab_loinc_code",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 15,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 15,
+      "atomic_passed": 15
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'order_dttm': datetime format valid",
+          "details": {
+            "column": "order_dttm"
+          }
+        },
+        {
+          "message": "Column 'collect_dttm': datetime format valid",
+          "details": {
+            "column": "collect_dttm"
+          }
+        },
+        {
+          "message": "Column 'result_dttm': datetime format valid",
+          "details": {
+            "column": "result_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 3
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "1 invalid categorical values",
+          "details": {
+            "column": "organism_category",
+            "top_invalid": [
+              {
+                "value": "mixed_flora",
+                "count": 7
+              }
+            ],
+            "permissible_values": [
+              "abiotrophia_defectiva",
+              "achromobacter_sp",
+              "achromobacter_xylosoxidans",
+              "acidaminococcus_sp",
+              "acinetobacter_baumannii",
+              "acinetobacter_johnsonii",
+              "acinetobacter_junii",
+              "acinetobacter_lwoffii",
+              "acinetobacter_pittii",
+              "acinetobacter_radioresistens",
+              "acinetobacter_sp",
+              "acinetobacter_ursingii",
+              "acremonium_sp",
+              "actinomyces_europaeus",
+              "actinomyces_meyeri",
+              "actinomyces_naeslundii",
+              "actinomyces_neuii",
+              "actinomyces_odontolyticus",
+              "actinomyces_radingae",
+              "actinomyces_sp",
+              "actinomyces_turicensis",
+              "actinomyces_viscosus",
+              "actinotignum_schaalii",
+              "actinotignum_sp",
+              "aerococcus_christensenii",
+              "aerococcus_sanguinicola",
+              "aerococcus_sp",
+              "aerococcus_urinae",
+              "aerococcus_viridans",
+              "aeromonas_caviae",
+              "aeromonas_hydrophila",
+              "aeromonas_sobria",
+              "aeromonas_sp",
+              "aggregatibacter_actinomycetemcomitans",
+              "aggregatibacter_aphrophilus",
+              "aggregatibacter_segnis",
+              "agrobacterium_radiobacter",
+              "alcaligenes_faecalis",
+              "alcaligenes_xylosoxidans",
+              "alistipes_finegoldii",
+              "alistipes_onderdonkii",
+              "alloiococcus_otitis",
+              "alloiococcus_sp",
+              "alternaria_alternata",
+              "alternaria_sp",
+              "anaerobic_sp",
+              "anaerococcus_sp",
+              "arcanobacterium_haemolyticum",
+              "arthrobacter_cumminsii",
+              "arthrobacter_sp",
+              "arthrographis_sp",
+              "aspergillus_flavus",
+              "aspergillus_fumigatus",
+              "aspergillus_nidulans",
+              "aspergillus_niger",
+              "aspergillus_ochraceus",
+              "aspergillus_sp",
+              "aspergillus_sydowii",
+              "aspergillus_terreus",
+              "aspergillus_versicolor",
+              "atopobium_parvulum",
+              "atopobium_sp",
+              "atopobium_vaginae",
+              "aureobasidium_sp",
+              "bacillus_cereus",
+              "bacillus_licheniformis",
+              "bacillus_megaterium",
+              "bacillus_simplex",
+              "bacillus_sp",
+              "bacillus_subtilis",
+              "bacteria_other",
+              "bacteroides_caccae",
+              "bacteroides_capillosus",
+              "bacteroides_eggerthii",
+              "bacteroides_faecis",
+              "bacteroides_fragilis",
+              "bacteroides_ovatus",
+              "bacteroides_pyogenes",
+              "bacteroides_sp",
+              "bacteroides_stercoris",
+              "bacteroides_thetaiotaomicron",
+              "bacteroides_uniformis",
+              "bacteroides_vulgatus",
+              "bacteroides_xylanisolvens",
+              "bifidobacterium_sp",
+              "bilophila_wadsworthia",
+              "blastomyces_dermatitidis",
+              "blastomyces_sp",
+              "bordetella_bronchiseptica",
+              "bordetella_hinzii",
+              "bordetella_sp",
+              "bordetella_trematum",
+              "brevibacillus_sp",
+              "brevibacterium_casei",
+              "brevibacterium_luteolum",
+              "brevibacterium_sp",
+              "brevundimonas_diminuta",
+              "brevundimonas_sp",
+              "brevundimonas_vesicularis",
+              "brucella_intermedia",
+              "burkholderia_cepacia",
+              "burkholderia_gladioli",
+              "burkholderia_sp",
+              "campylobacter_coli",
+              "campylobacter_jejuni",
+              "campylobacter_sp",
+              "campylobacter_ureolyticus",
+              "candida_albicans",
+              "candida_auris",
+              "candida_colliculosa",
+              "candida_dubliniensis",
+              "candida_famata",
+              "candida_fermentati",
+              "candida_glabrata",
+              "candida_guilliermondii",
+              "candida_haemulonii",
+              "candida_intermedia",
+              "candida_kefyr",
+              "candida_krusei",
+              "candida_lambica",
+              "candida_lipolytica",
+              "candida_lusitaniae",
+              "candida_nivariensis",
+              "candida_orthopsilosis",
+              "candida_parapsilosis",
+              "candida_pararugosa",
+              "candida_pelliculosa",
+              "candida_pulcherrima",
+              "candida_rugosa",
+              "candida_sp",
+              "candida_tropicalis",
+              "candida_utilis",
+              "capnocytophaga_gingivalis",
+              "capnocytophaga_sp",
+              "cardiobacterium_hominis",
+              "cardiobacterium_sp",
+              "cellulosimicrobium_cellulans",
+              "chaetomium_sp",
+              "chryseobacterium_indologenes",
+              "chryseobacterium_sp",
+              "citrobacter_amalonaticus",
+              "citrobacter_farmeri",
+              "citrobacter_freundii",
+              "citrobacter_koseri",
+              "citrobacter_sp",
+              "cladosporium_sp",
+              "clostridioides_difficile",
+              "clostridium_bifermentans",
+              "clostridium_butyricum",
+              "clostridium_cadaveris",
+              "clostridium_clostridioforme",
+              "clostridium_innocuum",
+              "clostridium_paraputrificum",
+              "clostridium_perfringens",
+              "clostridium_ramosum",
+              "clostridium_septicum",
+              "clostridium_sordellii",
+              "clostridium_sp",
+              "clostridium_sporogenes",
+              "clostridium_tertium",
+              "cokeromyces_recurvatus",
+              "collinsella_aerofaciens",
+              "comamonas_testosteroni",
+              "corynebacterium_accolens",
+              "corynebacterium_afermentans",
+              "corynebacterium_amycolatum",
+              "corynebacterium_aurimucosum",
+              "corynebacterium_bovis",
+              "corynebacterium_coyleae",
+              "corynebacterium_diptheriae",
+              "corynebacterium_durum",
+              "corynebacterium_freneyi",
+              "corynebacterium_glucuronolyticum",
+              "corynebacterium_imitans",
+              "corynebacterium_jeikeium",
+              "corynebacterium_macginleyi",
+              "corynebacterium_propinquum",
+              "corynebacterium_pseudodiphtheriticum",
+              "corynebacterium_simulans",
+              "corynebacterium_sp",
+              "corynebacterium_striatum",
+              "corynebacterium_tuberculostearicum",
+              "corynebacterium_urealyticum",
+              "cronobacter_malonaticus",
+              "cronobacter_sakazakii",
+              "cronobacter_sp",
+              "cryptococcus_albidus",
+              "cryptococcus_neoformans",
+              "cunninghamella_sp",
+              "cupriavidus_pauculus",
+              "curtobacterium_sp",
+              "curvularia_sp",
+              "cutibacterium_acnes",
+              "cutibacterium_avidum",
+              "delftia_acidovorans",
+              "dematiaceous_sp",
+              "dermabacter_hominis",
+              "dermacoccus_nishinomiyaensis",
+              "desulfovibrio_sp",
+              "dialister_pneumosintes",
+              "dialister_sp",
+              "dietzia_cinnamea",
+              "dietzia_sp",
+              "dolosigranulum_pigrum",
+              "edwardsiella_tarda",
+              "eggerthella_lenta",
+              "eggerthella_lentum",
+              "eggerthella_sp",
+              "eggerthia_catenaformis",
+              "eikenella_corrodens",
+              "elizabethkingia_anophelis",
+              "elizabethkingia_meningoseptica",
+              "elizabethkingia_sp",
+              "enterobacter_aerogenes",
+              "enterobacter_amnigenus",
+              "enterobacter_cancerogenus",
+              "enterobacter_cloacae",
+              "enterobacter_sp",
+              "enterococcus_avium",
+              "enterococcus_casseliflavus",
+              "enterococcus_durans",
+              "enterococcus_faecalis",
+              "enterococcus_faecium",
+              "enterococcus_gallinarum",
+              "enterococcus_hirae",
+              "enterococcus_raffinosus",
+              "enterococcus_saccharolyticus",
+              "enterococcus_sp",
+              "epicoccum_sp",
+              "erysipelothrix_rhusiopathiae",
+              "escherichia_coli",
+              "escherichia_hermannii",
+              "escherichia_sp",
+              "eubacterium_callanderi",
+              "eubacterium_sp",
+              "ewingella_americana",
+              "exiguobacterium_acetylicum",
+              "exophiala_dermatitidis",
+              "facklamia_hominis",
+              "facklamia_sp",
+              "finegoldia_magna",
+              "francisella_tularensis",
+              "fungus_other",
+              "fusarium_proliferatum",
+              "fusarium_solani",
+              "fusarium_sp",
+              "fusobacterium_gonidiaformans",
+              "fusobacterium_necrophorum",
+              "fusobacterium_nucleatum",
+              "fusobacterium_sp",
+              "gardnerella_vaginalis",
+              "gemella_morbillorum",
+              "gemella_sp",
+              "geotrichum_sp",
+              "globicatella_sanguinis",
+              "gordonia_bronchialis",
+              "gordonia_sp",
+              "gram_negative_diplococci",
+              "gram_negative_rod",
+              "gram_positive_cocci",
+              "gram_positive_rod",
+              "granulicatella_adiacens",
+              "granulicatella_elegans",
+              "haemophilus_haemolyticus",
+              "haemophilus_influenzae",
+              "haemophilus_parainfluenzae",
+              "haemophilus_sp",
+              "hafnia_alvei",
+              "hafnia_sp",
+              "histoplasma_capsulatum",
+              "kingella_denitrificans",
+              "klebsiella_aerogenes",
+              "klebsiella_oxytoca",
+              "klebsiella_pneumoniae",
+              "klebsiella_sp",
+              "klebsiella_variicola",
+              "kloeckera_sp",
+              "kluyvera_sp",
+              "kocuria_palustris",
+              "kocuria_sp",
+              "kodamaea_ohmeri",
+              "lactobacillus_acidophilus",
+              "lactobacillus_fermentum",
+              "lactobacillus_sp",
+              "lactococcus_sp",
+              "leclercia_adecarboxylata",
+              "legionella_bozemanae",
+              "legionella_dumoffii",
+              "legionella_feeleii",
+              "legionella_pneumophila",
+              "legionella_sp",
+              "lelliottia_amigena",
+              "leptotrichia_buccalis",
+              "leuconostoc_sp",
+              "lichtheimia_sp",
+              "listeria_monocytogenes",
+              "lysinibacillus_fusiformis",
+              "lysinibacillus_sp",
+              "malassezia_furfur",
+              "malassezia_pachydermatis",
+              "microbacterium_flavescens",
+              "microbacterium_sp",
+              "micrococcus_luteus",
+              "micrococcus_sp",
+              "microsporum_gypseum",
+              "microsporum_sp",
+              "moraxella_catarrhalis",
+              "moraxella_nonliquefaciens",
+              "moraxella_osloensis",
+              "moraxella_sp",
+              "morganella_morganii",
+              "morganella_sp",
+              "mucor_circinelloides",
+              "mucor_sp",
+              "mycobacterium_abscessus",
+              "mycobacterium_avium",
+              "mycobacterium_chelonae",
+              "mycobacterium_farcinogenes",
+              "mycobacterium_fortuitum",
+              "mycobacterium_gordonae",
+              "mycobacterium_kansasii",
+              "mycobacterium_kubicae",
+              "mycobacterium_lentiflavum",
+              "mycobacterium_llatzerense",
+              "mycobacterium_malmoense",
+              "mycobacterium_marinum",
+              "mycobacterium_mucogenicum",
+              "mycobacterium_neoaurum",
+              "mycobacterium_paraffinicum",
+              "mycobacterium_scrofulaceum",
+              "mycobacterium_szulgai",
+              "mycobacterium_tuberculosis",
+              "mycobacterium_xenopi",
+              "mycoplasma_hominis",
+              "mycoplasma_sp",
+              "myroides_sp",
+              "neisseria_gonorrhoeae",
+              "neisseria_meningitidis",
+              "neisseria_mucosa",
+              "neisseria_sp",
+              "neisseria_subflava",
+              "no_growth",
+              "nocardia_abscessus",
+              "nocardia_brasiliensis",
+              "nocardia_cyriacigeorgica",
+              "nocardia_farcinica",
+              "nocardia_nova",
+              "nocardia_sp",
+              "nocardia_thailandica",
+              "nocardia_veterana",
+              "nocardia_wallacei",
+              "ochraconis_sp",
+              "ochrobactrum_anthropi",
+              "ochrobactrum_intermedium",
+              "ochrobactrum_sp",
+              "odoribacter_splanchnicus",
+              "oligella_ureolytica",
+              "oligella_urethralis",
+              "paecilomyces_lilacinus",
+              "paecilomyces_sp",
+              "paenibacillus_sp",
+              "pandoraea_sp",
+              "pantoea_agglomerans",
+              "pantoea_sp",
+              "parabacteroides_distasonis",
+              "parabacteroides_merdae",
+              "parvimonas_micra",
+              "pasteurella_canis",
+              "pasteurella_multocida",
+              "pasteurella_sp",
+              "pediococcus_acidilactici",
+              "penicillium_sp",
+              "peptoniphilus_assacharolyticus",
+              "peptoniphilus_harei",
+              "peptoniphilus_sp",
+              "peptostreptococcus_anaerobius",
+              "peptostreptococcus_sp",
+              "pithomyces_sp",
+              "plasmodium_falciparum",
+              "plasmodium_sp",
+              "plesiomonas_shigelloides",
+              "pluralibacter_gergoviae",
+              "porphyromonas_asaccharolytica",
+              "porphyromonas_sp",
+              "prevotella_bivia",
+              "prevotella_buccae",
+              "prevotella_denticola",
+              "prevotella_disiens",
+              "prevotella_intermedia",
+              "prevotella_melaninogenica",
+              "prevotella_nigrescens",
+              "prevotella_oralis",
+              "prevotella_oris",
+              "prevotella_sp",
+              "propionibacterium_acnes",
+              "propionibacterium_avidum",
+              "propionibacterium_granulosum",
+              "propionibacterium_sp",
+              "proteus_mirabilis",
+              "proteus_penneri",
+              "proteus_sp",
+              "proteus_vulgaris",
+              "providencia_alcalifaciens",
+              "providencia_rettgeri",
+              "providencia_sp",
+              "providencia_stuartii",
+              "pseudallescheria_boydii",
+              "pseudoglutamicibacter_cumminsii",
+              "pseudomonas_aeruginosa",
+              "pseudomonas_alcaligenes",
+              "pseudomonas_fluorescens",
+              "pseudomonas_luteola",
+              "pseudomonas_mendocina",
+              "pseudomonas_oryzihabitans",
+              "pseudomonas_putida",
+              "pseudomonas_sp",
+              "pseudomonas_stutzeri",
+              "psychrobacter_phenylpyruvicus",
+              "psychrobacter_sp",
+              "purpureocillium_lilacinum",
+              "rahnella_aquatilis",
+              "rahnella_sp",
+              "ralstonia_mannitolilytica",
+              "ralstonia_pickettii",
+              "ralstonia_sp",
+              "raoultella_ornithinolytica",
+              "raoultella_planticola",
+              "raoultella_sp",
+              "rhinocladiella_sp",
+              "rhizobium_radiobacter",
+              "rhizobium_sp",
+              "rhizomucor_pusillus",
+              "rhizomucor_sp",
+              "rhizopus_sp",
+              "rhodococcus_sp",
+              "rhodotorula_mucilaginosa",
+              "rhodotorula_sp",
+              "roseomonas_sp",
+              "rothia_dentocariosa",
+              "rothia_mucilaginosa",
+              "rothia_sp",
+              "saccharomyces_cerevisiae",
+              "saccharomyces_sp",
+              "salmonella_enterica",
+              "salmonella_enteritidis",
+              "salmonella_paratyphi",
+              "salmonella_sp",
+              "saprochaete_capitata",
+              "saprochaete_sp",
+              "scedosporium_apiospermum",
+              "scopulariopsis_brevicaulis",
+              "scopulariopsis_sp",
+              "serratia_fonticola",
+              "serratia_liquefaciens",
+              "serratia_marcescens",
+              "serratia_odorifera",
+              "serratia_rubidaea",
+              "serratia_sp",
+              "shewanella_putrefaciens",
+              "shewanella_sp",
+              "shigella_sonnei",
+              "slackia_exigua",
+              "sphingomonas_paucimobilis",
+              "sphingomonas_sp",
+              "sporobolomyces_salmonicolor",
+              "staphylococcus_aureus",
+              "staphylococcus_auricularis",
+              "staphylococcus_capitis",
+              "staphylococcus_caprae",
+              "staphylococcus_carnosus",
+              "staphylococcus_coagneg",
+              "staphylococcus_cohnii",
+              "staphylococcus_epidermidis",
+              "staphylococcus_haemolyticus",
+              "staphylococcus_hominis",
+              "staphylococcus_lugdunensis",
+              "staphylococcus_pasteuri",
+              "staphylococcus_pettenkoferi",
+              "staphylococcus_pseudintermedius",
+              "staphylococcus_saccharolyticus",
+              "staphylococcus_saprophyticus",
+              "staphylococcus_schleiferi",
+              "staphylococcus_sciuri",
+              "staphylococcus_simulans",
+              "staphylococcus_sp",
+              "staphylococcus_warneri",
+              "staphylococcus_xylosus",
+              "stenotrophomonas_maltophilia",
+              "stenotrophomonas_rhizophila",
+              "stenotrophomonas_sp",
+              "streptococcus_agalactiae",
+              "streptococcus_alphahemolytic",
+              "streptococcus_anginosus",
+              "streptococcus_bovis",
+              "streptococcus_canis",
+              "streptococcus_constellatus",
+              "streptococcus_cristatus",
+              "streptococcus_dysgalactiae",
+              "streptococcus_equinus",
+              "streptococcus_gallolyticus",
+              "streptococcus_gordonii",
+              "streptococcus_infantarius",
+              "streptococcus_intermedius",
+              "streptococcus_mitis",
+              "streptococcus_mutans",
+              "streptococcus_nonhemolytic",
+              "streptococcus_parasanguinis",
+              "streptococcus_pneumoniae",
+              "streptococcus_pseudoporcinus",
+              "streptococcus_pyogenes",
+              "streptococcus_salivarius",
+              "streptococcus_sanguinis",
+              "streptococcus_sp",
+              "streptococcus_viridans",
+              "streptomyces_griseus",
+              "streptomyces_sp",
+              "sutterella_sp",
+              "syncephalastrum_sp",
+              "teichospora_sp",
+              "tissierella_praeacuta",
+              "trichoderma_sp",
+              "trichophyton_rubrum",
+              "trichophyton_tonsurans",
+              "trichosporon_asahii",
+              "trichosporon_sp",
+              "trueperella_bernardiae",
+              "trueperella_sp",
+              "tuberculosis_nos_afb_kochbacillus",
+              "turicella_otitidis",
+              "vagococcus_fluvialis",
+              "veillonella_sp",
+              "verticillium_sp",
+              "vibrio_sp",
+              "virus_other",
+              "weeksella_sp",
+              "weeksella_virosa",
+              "weissella_confusa",
+              "weissella_sp",
+              "xanthomonas_sp",
+              "yeast",
+              "zygomycete_sp"
+            ]
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Column 'fluid_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "fluid_category"
+          }
+        },
+        {
+          "message": "Column 'method_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "method_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "columns_with_invalid_values": 1
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'organism_category' has 16.75% missing values",
+          "details": {
+            "column": "organism_category",
+            "percent_missing": 16.75,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'organism_group' has 16.75% missing values",
+          "details": {
+            "column": "organism_group",
+            "percent_missing": 16.75,
+            "severity": "error"
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "patient_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'order_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "order_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'organism_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "organism_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'order_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "order_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'collect_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "collect_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'result_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "result_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'fluid_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "fluid_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'method_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "method_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 191,
+        "required_columns_checked": 11,
+        "missingness_stats": [
+          {
+            "column": "organism_category",
+            "null_count": 32,
+            "total_rows": 191,
+            "percent_missing": 16.75
+          },
+          {
+            "column": "organism_group",
+            "null_count": 32,
+            "total_rows": 191,
+            "percent_missing": 16.75
+          },
+          {
+            "column": "patient_id",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "order_id",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "organism_id",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "order_dttm",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "collect_dttm",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "result_dttm",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "fluid_category",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "method_category",
+            "null_count": 0,
+            "total_rows": 191,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 11,
+      "atomic_passed": 9
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 33 mCIDE values: bone_cortex, bone_marrow, brain, cardiac, catheter_tip, central_nervous_system, ears, esophagus, eyes, fallopians_uterus_cervix, gallbladder_billary_pancreas, genital_area, joints, kidneys_renal_pelvis_ureters_bladder, large_intestine, larynx, lips, liver, lymph_nodes, muscle, oropharynx_tongue_oralcavity, peritoneum, prostate, sinuses, skin_disseminated_multiple_sites, skin_rash_pustules_abscesses, small_intestine, spinal_cord, spleen, stomach, testes, vagina, woundsite",
+          "details": {
+            "column": "fluid_category",
+            "missing_values": [
+              "bone_cortex",
+              "bone_marrow",
+              "brain",
+              "cardiac",
+              "catheter_tip",
+              "central_nervous_system",
+              "ears",
+              "esophagus",
+              "eyes",
+              "fallopians_uterus_cervix",
+              "gallbladder_billary_pancreas",
+              "genital_area",
+              "joints",
+              "kidneys_renal_pelvis_ureters_bladder",
+              "large_intestine",
+              "larynx",
+              "lips",
+              "liver",
+              "lymph_nodes",
+              "muscle",
+              "oropharynx_tongue_oralcavity",
+              "peritoneum",
+              "prostate",
+              "sinuses",
+              "skin_disseminated_multiple_sites",
+              "skin_rash_pustules_abscesses",
+              "small_intestine",
+              "spinal_cord",
+              "spleen",
+              "stomach",
+              "testes",
+              "vagina",
+              "woundsite"
+            ],
+            "coverage_percent": 25.0
+          }
+        },
+        {
+          "message": "Missing 1 mCIDE values: smear",
+          "details": {
+            "column": "method_category",
+            "missing_values": [
+              "smear"
+            ],
+            "coverage_percent": 66.67
+          }
+        },
+        {
+          "message": "Missing 528 mCIDE values: abiotrophia_defectiva, achromobacter_sp, achromobacter_xylosoxidans, acidaminococcus_sp, acinetobacter_johnsonii, acinetobacter_junii, acinetobacter_lwoffii, acinetobacter_pittii, acinetobacter_radioresistens, acinetobacter_sp, acinetobacter_ursingii, acremonium_sp, actinomyces_europaeus, actinomyces_meyeri, actinomyces_naeslundii, actinomyces_neuii, actinomyces_odontolyticus, actinomyces_radingae, actinomyces_sp, actinomyces_turicensis, actinomyces_viscosus, actinotignum_schaalii, actinotignum_sp, aerococcus_christensenii, aerococcus_sanguinicola, aerococcus_sp, aerococcus_urinae, aerococcus_viridans, aeromonas_caviae, aeromonas_hydrophila, aeromonas_sobria, aeromonas_sp, aggregatibacter_actinomycetemcomitans, aggregatibacter_aphrophilus, aggregatibacter_segnis, agrobacterium_radiobacter, alcaligenes_faecalis, alcaligenes_xylosoxidans, alistipes_finegoldii, alistipes_onderdonkii, alloiococcus_otitis, alloiococcus_sp, alternaria_alternata, alternaria_sp, anaerobic_sp, anaerococcus_sp, arcanobacterium_haemolyticum, arthrobacter_cumminsii, arthrobacter_sp, arthrographis_sp, aspergillus_flavus, aspergillus_fumigatus, aspergillus_nidulans, aspergillus_niger, aspergillus_ochraceus, aspergillus_sp, aspergillus_sydowii, aspergillus_terreus, aspergillus_versicolor, atopobium_parvulum, atopobium_sp, atopobium_vaginae, aureobasidium_sp, bacillus_cereus, bacillus_licheniformis, bacillus_megaterium, bacillus_simplex, bacillus_sp, bacillus_subtilis, bacteria_other, bacteroides_caccae, bacteroides_capillosus, bacteroides_eggerthii, bacteroides_faecis, bacteroides_fragilis, bacteroides_ovatus, bacteroides_pyogenes, bacteroides_sp, bacteroides_stercoris, bacteroides_thetaiotaomicron, bacteroides_uniformis, bacteroides_vulgatus, bacteroides_xylanisolvens, bifidobacterium_sp, bilophila_wadsworthia, blastomyces_dermatitidis, blastomyces_sp, bordetella_bronchiseptica, bordetella_hinzii, bordetella_sp, bordetella_trematum, brevibacillus_sp, brevibacterium_casei, brevibacterium_luteolum, brevibacterium_sp, brevundimonas_diminuta, brevundimonas_sp, brevundimonas_vesicularis, brucella_intermedia, burkholderia_cepacia, burkholderia_gladioli, burkholderia_sp, campylobacter_coli, campylobacter_jejuni, campylobacter_sp, campylobacter_ureolyticus, candida_auris, candida_colliculosa, candida_dubliniensis, candida_famata, candida_fermentati, candida_glabrata, candida_guilliermondii, candida_haemulonii, candida_intermedia, candida_kefyr, candida_krusei, candida_lambica, candida_lipolytica, candida_lusitaniae, candida_nivariensis, candida_orthopsilosis, candida_parapsilosis, candida_pararugosa, candida_pelliculosa, candida_pulcherrima, candida_rugosa, candida_sp, candida_tropicalis, candida_utilis, capnocytophaga_gingivalis, capnocytophaga_sp, cardiobacterium_hominis, cardiobacterium_sp, cellulosimicrobium_cellulans, chaetomium_sp, chryseobacterium_indologenes, chryseobacterium_sp, citrobacter_amalonaticus, citrobacter_farmeri, citrobacter_freundii, citrobacter_koseri, citrobacter_sp, cladosporium_sp, clostridium_bifermentans, clostridium_butyricum, clostridium_cadaveris, clostridium_clostridioforme, clostridium_innocuum, clostridium_paraputrificum, clostridium_perfringens, clostridium_ramosum, clostridium_septicum, clostridium_sordellii, clostridium_sp, clostridium_sporogenes, clostridium_tertium, cokeromyces_recurvatus, collinsella_aerofaciens, comamonas_testosteroni, corynebacterium_accolens, corynebacterium_afermentans, corynebacterium_amycolatum, corynebacterium_aurimucosum, corynebacterium_bovis, corynebacterium_coyleae, corynebacterium_diptheriae, corynebacterium_durum, corynebacterium_freneyi, corynebacterium_glucuronolyticum, corynebacterium_imitans, corynebacterium_jeikeium, corynebacterium_macginleyi, corynebacterium_propinquum, corynebacterium_pseudodiphtheriticum, corynebacterium_simulans, corynebacterium_sp, corynebacterium_striatum, corynebacterium_tuberculostearicum, corynebacterium_urealyticum, cronobacter_malonaticus, cronobacter_sakazakii, cronobacter_sp, cryptococcus_albidus, cryptococcus_neoformans, cunninghamella_sp, cupriavidus_pauculus, curtobacterium_sp, curvularia_sp, cutibacterium_acnes, cutibacterium_avidum, delftia_acidovorans, dematiaceous_sp, dermabacter_hominis, dermacoccus_nishinomiyaensis, desulfovibrio_sp, dialister_pneumosintes, dialister_sp, dietzia_cinnamea, dietzia_sp, dolosigranulum_pigrum, edwardsiella_tarda, eggerthella_lenta, eggerthella_lentum, eggerthella_sp, eggerthia_catenaformis, eikenella_corrodens, elizabethkingia_anophelis, elizabethkingia_meningoseptica, elizabethkingia_sp, enterobacter_aerogenes, enterobacter_amnigenus, enterobacter_cancerogenus, enterobacter_cloacae, enterobacter_sp, enterococcus_avium, enterococcus_casseliflavus, enterococcus_durans, enterococcus_faecalis, enterococcus_faecium, enterococcus_gallinarum, enterococcus_hirae, enterococcus_raffinosus, enterococcus_saccharolyticus, enterococcus_sp, epicoccum_sp, erysipelothrix_rhusiopathiae, escherichia_hermannii, escherichia_sp, eubacterium_callanderi, eubacterium_sp, ewingella_americana, exiguobacterium_acetylicum, exophiala_dermatitidis, facklamia_hominis, facklamia_sp, finegoldia_magna, francisella_tularensis, fungus_other, fusarium_proliferatum, fusarium_solani, fusarium_sp, fusobacterium_gonidiaformans, fusobacterium_necrophorum, fusobacterium_nucleatum, fusobacterium_sp, gardnerella_vaginalis, gemella_morbillorum, gemella_sp, geotrichum_sp, globicatella_sanguinis, gordonia_bronchialis, gordonia_sp, gram_negative_diplococci, granulicatella_adiacens, granulicatella_elegans, haemophilus_haemolyticus, haemophilus_influenzae, haemophilus_parainfluenzae, haemophilus_sp, hafnia_alvei, hafnia_sp, histoplasma_capsulatum, kingella_denitrificans, klebsiella_aerogenes, klebsiella_oxytoca, klebsiella_sp, klebsiella_variicola, kloeckera_sp, kluyvera_sp, kocuria_palustris, kocuria_sp, kodamaea_ohmeri, lactobacillus_acidophilus, lactobacillus_fermentum, lactobacillus_sp, lactococcus_sp, leclercia_adecarboxylata, legionella_bozemanae, legionella_dumoffii, legionella_feeleii, legionella_pneumophila, legionella_sp, lelliottia_amigena, leptotrichia_buccalis, leuconostoc_sp, lichtheimia_sp, listeria_monocytogenes, lysinibacillus_fusiformis, lysinibacillus_sp, malassezia_furfur, malassezia_pachydermatis, microbacterium_flavescens, microbacterium_sp, micrococcus_luteus, micrococcus_sp, microsporum_gypseum, microsporum_sp, moraxella_catarrhalis, moraxella_nonliquefaciens, moraxella_osloensis, moraxella_sp, morganella_morganii, morganella_sp, mucor_circinelloides, mucor_sp, mycobacterium_abscessus, mycobacterium_avium, mycobacterium_chelonae, mycobacterium_farcinogenes, mycobacterium_fortuitum, mycobacterium_gordonae, mycobacterium_kansasii, mycobacterium_kubicae, mycobacterium_lentiflavum, mycobacterium_llatzerense, mycobacterium_malmoense, mycobacterium_marinum, mycobacterium_mucogenicum, mycobacterium_neoaurum, mycobacterium_paraffinicum, mycobacterium_scrofulaceum, mycobacterium_szulgai, mycobacterium_tuberculosis, mycobacterium_xenopi, mycoplasma_hominis, mycoplasma_sp, myroides_sp, neisseria_gonorrhoeae, neisseria_meningitidis, neisseria_mucosa, neisseria_sp, neisseria_subflava, nocardia_abscessus, nocardia_brasiliensis, nocardia_cyriacigeorgica, nocardia_farcinica, nocardia_nova, nocardia_sp, nocardia_thailandica, nocardia_veterana, nocardia_wallacei, ochraconis_sp, ochrobactrum_anthropi, ochrobactrum_intermedium, ochrobactrum_sp, odoribacter_splanchnicus, oligella_ureolytica, oligella_urethralis, paecilomyces_lilacinus, paecilomyces_sp, paenibacillus_sp, pandoraea_sp, pantoea_agglomerans, pantoea_sp, parabacteroides_distasonis, parabacteroides_merdae, parvimonas_micra, pasteurella_canis, pasteurella_multocida, pasteurella_sp, pediococcus_acidilactici, penicillium_sp, peptoniphilus_assacharolyticus, peptoniphilus_harei, peptoniphilus_sp, peptostreptococcus_anaerobius, peptostreptococcus_sp, pithomyces_sp, plasmodium_falciparum, plasmodium_sp, plesiomonas_shigelloides, pluralibacter_gergoviae, porphyromonas_asaccharolytica, porphyromonas_sp, prevotella_bivia, prevotella_buccae, prevotella_denticola, prevotella_disiens, prevotella_intermedia, prevotella_melaninogenica, prevotella_nigrescens, prevotella_oralis, prevotella_oris, prevotella_sp, propionibacterium_acnes, propionibacterium_avidum, propionibacterium_granulosum, propionibacterium_sp, proteus_mirabilis, proteus_penneri, proteus_sp, proteus_vulgaris, providencia_alcalifaciens, providencia_rettgeri, providencia_sp, providencia_stuartii, pseudallescheria_boydii, pseudoglutamicibacter_cumminsii, pseudomonas_alcaligenes, pseudomonas_fluorescens, pseudomonas_luteola, pseudomonas_mendocina, pseudomonas_oryzihabitans, pseudomonas_putida, pseudomonas_sp, pseudomonas_stutzeri, psychrobacter_phenylpyruvicus, psychrobacter_sp, purpureocillium_lilacinum, rahnella_aquatilis, rahnella_sp, ralstonia_mannitolilytica, ralstonia_pickettii, ralstonia_sp, raoultella_ornithinolytica, raoultella_planticola, raoultella_sp, rhinocladiella_sp, rhizobium_radiobacter, rhizobium_sp, rhizomucor_pusillus, rhizomucor_sp, rhizopus_sp, rhodococcus_sp, rhodotorula_mucilaginosa, rhodotorula_sp, roseomonas_sp, rothia_dentocariosa, rothia_mucilaginosa, rothia_sp, saccharomyces_cerevisiae, saccharomyces_sp, salmonella_enterica, salmonella_enteritidis, salmonella_paratyphi, salmonella_sp, saprochaete_capitata, saprochaete_sp, scedosporium_apiospermum, scopulariopsis_brevicaulis, scopulariopsis_sp, serratia_fonticola, serratia_liquefaciens, serratia_marcescens, serratia_odorifera, serratia_rubidaea, serratia_sp, shewanella_putrefaciens, shewanella_sp, shigella_sonnei, slackia_exigua, sphingomonas_paucimobilis, sphingomonas_sp, sporobolomyces_salmonicolor, staphylococcus_auricularis, staphylococcus_capitis, staphylococcus_caprae, staphylococcus_carnosus, staphylococcus_coagneg, staphylococcus_cohnii, staphylococcus_epidermidis, staphylococcus_haemolyticus, staphylococcus_hominis, staphylococcus_lugdunensis, staphylococcus_pasteuri, staphylococcus_pettenkoferi, staphylococcus_pseudintermedius, staphylococcus_saccharolyticus, staphylococcus_saprophyticus, staphylococcus_schleiferi, staphylococcus_sciuri, staphylococcus_simulans, staphylococcus_sp, staphylococcus_warneri, staphylococcus_xylosus, stenotrophomonas_maltophilia, stenotrophomonas_rhizophila, stenotrophomonas_sp, streptococcus_agalactiae, streptococcus_alphahemolytic, streptococcus_anginosus, streptococcus_bovis, streptococcus_canis, streptococcus_constellatus, streptococcus_cristatus, streptococcus_dysgalactiae, streptococcus_equinus, streptococcus_gallolyticus, streptococcus_gordonii, streptococcus_infantarius, streptococcus_intermedius, streptococcus_mitis, streptococcus_mutans, streptococcus_nonhemolytic, streptococcus_parasanguinis, streptococcus_pseudoporcinus, streptococcus_pyogenes, streptococcus_salivarius, streptococcus_sanguinis, streptococcus_sp, streptococcus_viridans, streptomyces_griseus, streptomyces_sp, sutterella_sp, syncephalastrum_sp, teichospora_sp, tissierella_praeacuta, trichoderma_sp, trichophyton_rubrum, trichophyton_tonsurans, trichosporon_asahii, trichosporon_sp, trueperella_bernardiae, trueperella_sp, tuberculosis_nos_afb_kochbacillus, turicella_otitidis, vagococcus_fluvialis, veillonella_sp, verticillium_sp, vibrio_sp, virus_other, weeksella_sp, weeksella_virosa, weissella_confusa, weissella_sp, xanthomonas_sp, zygomycete_sp",
+          "details": {
+            "column": "organism_category",
+            "missing_values": [
+              "abiotrophia_defectiva",
+              "achromobacter_sp",
+              "achromobacter_xylosoxidans",
+              "acidaminococcus_sp",
+              "acinetobacter_johnsonii",
+              "acinetobacter_junii",
+              "acinetobacter_lwoffii",
+              "acinetobacter_pittii",
+              "acinetobacter_radioresistens",
+              "acinetobacter_sp",
+              "acinetobacter_ursingii",
+              "acremonium_sp",
+              "actinomyces_europaeus",
+              "actinomyces_meyeri",
+              "actinomyces_naeslundii",
+              "actinomyces_neuii",
+              "actinomyces_odontolyticus",
+              "actinomyces_radingae",
+              "actinomyces_sp",
+              "actinomyces_turicensis",
+              "actinomyces_viscosus",
+              "actinotignum_schaalii",
+              "actinotignum_sp",
+              "aerococcus_christensenii",
+              "aerococcus_sanguinicola",
+              "aerococcus_sp",
+              "aerococcus_urinae",
+              "aerococcus_viridans",
+              "aeromonas_caviae",
+              "aeromonas_hydrophila",
+              "aeromonas_sobria",
+              "aeromonas_sp",
+              "aggregatibacter_actinomycetemcomitans",
+              "aggregatibacter_aphrophilus",
+              "aggregatibacter_segnis",
+              "agrobacterium_radiobacter",
+              "alcaligenes_faecalis",
+              "alcaligenes_xylosoxidans",
+              "alistipes_finegoldii",
+              "alistipes_onderdonkii",
+              "alloiococcus_otitis",
+              "alloiococcus_sp",
+              "alternaria_alternata",
+              "alternaria_sp",
+              "anaerobic_sp",
+              "anaerococcus_sp",
+              "arcanobacterium_haemolyticum",
+              "arthrobacter_cumminsii",
+              "arthrobacter_sp",
+              "arthrographis_sp",
+              "aspergillus_flavus",
+              "aspergillus_fumigatus",
+              "aspergillus_nidulans",
+              "aspergillus_niger",
+              "aspergillus_ochraceus",
+              "aspergillus_sp",
+              "aspergillus_sydowii",
+              "aspergillus_terreus",
+              "aspergillus_versicolor",
+              "atopobium_parvulum",
+              "atopobium_sp",
+              "atopobium_vaginae",
+              "aureobasidium_sp",
+              "bacillus_cereus",
+              "bacillus_licheniformis",
+              "bacillus_megaterium",
+              "bacillus_simplex",
+              "bacillus_sp",
+              "bacillus_subtilis",
+              "bacteria_other",
+              "bacteroides_caccae",
+              "bacteroides_capillosus",
+              "bacteroides_eggerthii",
+              "bacteroides_faecis",
+              "bacteroides_fragilis",
+              "bacteroides_ovatus",
+              "bacteroides_pyogenes",
+              "bacteroides_sp",
+              "bacteroides_stercoris",
+              "bacteroides_thetaiotaomicron",
+              "bacteroides_uniformis",
+              "bacteroides_vulgatus",
+              "bacteroides_xylanisolvens",
+              "bifidobacterium_sp",
+              "bilophila_wadsworthia",
+              "blastomyces_dermatitidis",
+              "blastomyces_sp",
+              "bordetella_bronchiseptica",
+              "bordetella_hinzii",
+              "bordetella_sp",
+              "bordetella_trematum",
+              "brevibacillus_sp",
+              "brevibacterium_casei",
+              "brevibacterium_luteolum",
+              "brevibacterium_sp",
+              "brevundimonas_diminuta",
+              "brevundimonas_sp",
+              "brevundimonas_vesicularis",
+              "brucella_intermedia",
+              "burkholderia_cepacia",
+              "burkholderia_gladioli",
+              "burkholderia_sp",
+              "campylobacter_coli",
+              "campylobacter_jejuni",
+              "campylobacter_sp",
+              "campylobacter_ureolyticus",
+              "candida_auris",
+              "candida_colliculosa",
+              "candida_dubliniensis",
+              "candida_famata",
+              "candida_fermentati",
+              "candida_glabrata",
+              "candida_guilliermondii",
+              "candida_haemulonii",
+              "candida_intermedia",
+              "candida_kefyr",
+              "candida_krusei",
+              "candida_lambica",
+              "candida_lipolytica",
+              "candida_lusitaniae",
+              "candida_nivariensis",
+              "candida_orthopsilosis",
+              "candida_parapsilosis",
+              "candida_pararugosa",
+              "candida_pelliculosa",
+              "candida_pulcherrima",
+              "candida_rugosa",
+              "candida_sp",
+              "candida_tropicalis",
+              "candida_utilis",
+              "capnocytophaga_gingivalis",
+              "capnocytophaga_sp",
+              "cardiobacterium_hominis",
+              "cardiobacterium_sp",
+              "cellulosimicrobium_cellulans",
+              "chaetomium_sp",
+              "chryseobacterium_indologenes",
+              "chryseobacterium_sp",
+              "citrobacter_amalonaticus",
+              "citrobacter_farmeri",
+              "citrobacter_freundii",
+              "citrobacter_koseri",
+              "citrobacter_sp",
+              "cladosporium_sp",
+              "clostridium_bifermentans",
+              "clostridium_butyricum",
+              "clostridium_cadaveris",
+              "clostridium_clostridioforme",
+              "clostridium_innocuum",
+              "clostridium_paraputrificum",
+              "clostridium_perfringens",
+              "clostridium_ramosum",
+              "clostridium_septicum",
+              "clostridium_sordellii",
+              "clostridium_sp",
+              "clostridium_sporogenes",
+              "clostridium_tertium",
+              "cokeromyces_recurvatus",
+              "collinsella_aerofaciens",
+              "comamonas_testosteroni",
+              "corynebacterium_accolens",
+              "corynebacterium_afermentans",
+              "corynebacterium_amycolatum",
+              "corynebacterium_aurimucosum",
+              "corynebacterium_bovis",
+              "corynebacterium_coyleae",
+              "corynebacterium_diptheriae",
+              "corynebacterium_durum",
+              "corynebacterium_freneyi",
+              "corynebacterium_glucuronolyticum",
+              "corynebacterium_imitans",
+              "corynebacterium_jeikeium",
+              "corynebacterium_macginleyi",
+              "corynebacterium_propinquum",
+              "corynebacterium_pseudodiphtheriticum",
+              "corynebacterium_simulans",
+              "corynebacterium_sp",
+              "corynebacterium_striatum",
+              "corynebacterium_tuberculostearicum",
+              "corynebacterium_urealyticum",
+              "cronobacter_malonaticus",
+              "cronobacter_sakazakii",
+              "cronobacter_sp",
+              "cryptococcus_albidus",
+              "cryptococcus_neoformans",
+              "cunninghamella_sp",
+              "cupriavidus_pauculus",
+              "curtobacterium_sp",
+              "curvularia_sp",
+              "cutibacterium_acnes",
+              "cutibacterium_avidum",
+              "delftia_acidovorans",
+              "dematiaceous_sp",
+              "dermabacter_hominis",
+              "dermacoccus_nishinomiyaensis",
+              "desulfovibrio_sp",
+              "dialister_pneumosintes",
+              "dialister_sp",
+              "dietzia_cinnamea",
+              "dietzia_sp",
+              "dolosigranulum_pigrum",
+              "edwardsiella_tarda",
+              "eggerthella_lenta",
+              "eggerthella_lentum",
+              "eggerthella_sp",
+              "eggerthia_catenaformis",
+              "eikenella_corrodens",
+              "elizabethkingia_anophelis",
+              "elizabethkingia_meningoseptica",
+              "elizabethkingia_sp",
+              "enterobacter_aerogenes",
+              "enterobacter_amnigenus",
+              "enterobacter_cancerogenus",
+              "enterobacter_cloacae",
+              "enterobacter_sp",
+              "enterococcus_avium",
+              "enterococcus_casseliflavus",
+              "enterococcus_durans",
+              "enterococcus_faecalis",
+              "enterococcus_faecium",
+              "enterococcus_gallinarum",
+              "enterococcus_hirae",
+              "enterococcus_raffinosus",
+              "enterococcus_saccharolyticus",
+              "enterococcus_sp",
+              "epicoccum_sp",
+              "erysipelothrix_rhusiopathiae",
+              "escherichia_hermannii",
+              "escherichia_sp",
+              "eubacterium_callanderi",
+              "eubacterium_sp",
+              "ewingella_americana",
+              "exiguobacterium_acetylicum",
+              "exophiala_dermatitidis",
+              "facklamia_hominis",
+              "facklamia_sp",
+              "finegoldia_magna",
+              "francisella_tularensis",
+              "fungus_other",
+              "fusarium_proliferatum",
+              "fusarium_solani",
+              "fusarium_sp",
+              "fusobacterium_gonidiaformans",
+              "fusobacterium_necrophorum",
+              "fusobacterium_nucleatum",
+              "fusobacterium_sp",
+              "gardnerella_vaginalis",
+              "gemella_morbillorum",
+              "gemella_sp",
+              "geotrichum_sp",
+              "globicatella_sanguinis",
+              "gordonia_bronchialis",
+              "gordonia_sp",
+              "gram_negative_diplococci",
+              "granulicatella_adiacens",
+              "granulicatella_elegans",
+              "haemophilus_haemolyticus",
+              "haemophilus_influenzae",
+              "haemophilus_parainfluenzae",
+              "haemophilus_sp",
+              "hafnia_alvei",
+              "hafnia_sp",
+              "histoplasma_capsulatum",
+              "kingella_denitrificans",
+              "klebsiella_aerogenes",
+              "klebsiella_oxytoca",
+              "klebsiella_sp",
+              "klebsiella_variicola",
+              "kloeckera_sp",
+              "kluyvera_sp",
+              "kocuria_palustris",
+              "kocuria_sp",
+              "kodamaea_ohmeri",
+              "lactobacillus_acidophilus",
+              "lactobacillus_fermentum",
+              "lactobacillus_sp",
+              "lactococcus_sp",
+              "leclercia_adecarboxylata",
+              "legionella_bozemanae",
+              "legionella_dumoffii",
+              "legionella_feeleii",
+              "legionella_pneumophila",
+              "legionella_sp",
+              "lelliottia_amigena",
+              "leptotrichia_buccalis",
+              "leuconostoc_sp",
+              "lichtheimia_sp",
+              "listeria_monocytogenes",
+              "lysinibacillus_fusiformis",
+              "lysinibacillus_sp",
+              "malassezia_furfur",
+              "malassezia_pachydermatis",
+              "microbacterium_flavescens",
+              "microbacterium_sp",
+              "micrococcus_luteus",
+              "micrococcus_sp",
+              "microsporum_gypseum",
+              "microsporum_sp",
+              "moraxella_catarrhalis",
+              "moraxella_nonliquefaciens",
+              "moraxella_osloensis",
+              "moraxella_sp",
+              "morganella_morganii",
+              "morganella_sp",
+              "mucor_circinelloides",
+              "mucor_sp",
+              "mycobacterium_abscessus",
+              "mycobacterium_avium",
+              "mycobacterium_chelonae",
+              "mycobacterium_farcinogenes",
+              "mycobacterium_fortuitum",
+              "mycobacterium_gordonae",
+              "mycobacterium_kansasii",
+              "mycobacterium_kubicae",
+              "mycobacterium_lentiflavum",
+              "mycobacterium_llatzerense",
+              "mycobacterium_malmoense",
+              "mycobacterium_marinum",
+              "mycobacterium_mucogenicum",
+              "mycobacterium_neoaurum",
+              "mycobacterium_paraffinicum",
+              "mycobacterium_scrofulaceum",
+              "mycobacterium_szulgai",
+              "mycobacterium_tuberculosis",
+              "mycobacterium_xenopi",
+              "mycoplasma_hominis",
+              "mycoplasma_sp",
+              "myroides_sp",
+              "neisseria_gonorrhoeae",
+              "neisseria_meningitidis",
+              "neisseria_mucosa",
+              "neisseria_sp",
+              "neisseria_subflava",
+              "nocardia_abscessus",
+              "nocardia_brasiliensis",
+              "nocardia_cyriacigeorgica",
+              "nocardia_farcinica",
+              "nocardia_nova",
+              "nocardia_sp",
+              "nocardia_thailandica",
+              "nocardia_veterana",
+              "nocardia_wallacei",
+              "ochraconis_sp",
+              "ochrobactrum_anthropi",
+              "ochrobactrum_intermedium",
+              "ochrobactrum_sp",
+              "odoribacter_splanchnicus",
+              "oligella_ureolytica",
+              "oligella_urethralis",
+              "paecilomyces_lilacinus",
+              "paecilomyces_sp",
+              "paenibacillus_sp",
+              "pandoraea_sp",
+              "pantoea_agglomerans",
+              "pantoea_sp",
+              "parabacteroides_distasonis",
+              "parabacteroides_merdae",
+              "parvimonas_micra",
+              "pasteurella_canis",
+              "pasteurella_multocida",
+              "pasteurella_sp",
+              "pediococcus_acidilactici",
+              "penicillium_sp",
+              "peptoniphilus_assacharolyticus",
+              "peptoniphilus_harei",
+              "peptoniphilus_sp",
+              "peptostreptococcus_anaerobius",
+              "peptostreptococcus_sp",
+              "pithomyces_sp",
+              "plasmodium_falciparum",
+              "plasmodium_sp",
+              "plesiomonas_shigelloides",
+              "pluralibacter_gergoviae",
+              "porphyromonas_asaccharolytica",
+              "porphyromonas_sp",
+              "prevotella_bivia",
+              "prevotella_buccae",
+              "prevotella_denticola",
+              "prevotella_disiens",
+              "prevotella_intermedia",
+              "prevotella_melaninogenica",
+              "prevotella_nigrescens",
+              "prevotella_oralis",
+              "prevotella_oris",
+              "prevotella_sp",
+              "propionibacterium_acnes",
+              "propionibacterium_avidum",
+              "propionibacterium_granulosum",
+              "propionibacterium_sp",
+              "proteus_mirabilis",
+              "proteus_penneri",
+              "proteus_sp",
+              "proteus_vulgaris",
+              "providencia_alcalifaciens",
+              "providencia_rettgeri",
+              "providencia_sp",
+              "providencia_stuartii",
+              "pseudallescheria_boydii",
+              "pseudoglutamicibacter_cumminsii",
+              "pseudomonas_alcaligenes",
+              "pseudomonas_fluorescens",
+              "pseudomonas_luteola",
+              "pseudomonas_mendocina",
+              "pseudomonas_oryzihabitans",
+              "pseudomonas_putida",
+              "pseudomonas_sp",
+              "pseudomonas_stutzeri",
+              "psychrobacter_phenylpyruvicus",
+              "psychrobacter_sp",
+              "purpureocillium_lilacinum",
+              "rahnella_aquatilis",
+              "rahnella_sp",
+              "ralstonia_mannitolilytica",
+              "ralstonia_pickettii",
+              "ralstonia_sp",
+              "raoultella_ornithinolytica",
+              "raoultella_planticola",
+              "raoultella_sp",
+              "rhinocladiella_sp",
+              "rhizobium_radiobacter",
+              "rhizobium_sp",
+              "rhizomucor_pusillus",
+              "rhizomucor_sp",
+              "rhizopus_sp",
+              "rhodococcus_sp",
+              "rhodotorula_mucilaginosa",
+              "rhodotorula_sp",
+              "roseomonas_sp",
+              "rothia_dentocariosa",
+              "rothia_mucilaginosa",
+              "rothia_sp",
+              "saccharomyces_cerevisiae",
+              "saccharomyces_sp",
+              "salmonella_enterica",
+              "salmonella_enteritidis",
+              "salmonella_paratyphi",
+              "salmonella_sp",
+              "saprochaete_capitata",
+              "saprochaete_sp",
+              "scedosporium_apiospermum",
+              "scopulariopsis_brevicaulis",
+              "scopulariopsis_sp",
+              "serratia_fonticola",
+              "serratia_liquefaciens",
+              "serratia_marcescens",
+              "serratia_odorifera",
+              "serratia_rubidaea",
+              "serratia_sp",
+              "shewanella_putrefaciens",
+              "shewanella_sp",
+              "shigella_sonnei",
+              "slackia_exigua",
+              "sphingomonas_paucimobilis",
+              "sphingomonas_sp",
+              "sporobolomyces_salmonicolor",
+              "staphylococcus_auricularis",
+              "staphylococcus_capitis",
+              "staphylococcus_caprae",
+              "staphylococcus_carnosus",
+              "staphylococcus_coagneg",
+              "staphylococcus_cohnii",
+              "staphylococcus_epidermidis",
+              "staphylococcus_haemolyticus",
+              "staphylococcus_hominis",
+              "staphylococcus_lugdunensis",
+              "staphylococcus_pasteuri",
+              "staphylococcus_pettenkoferi",
+              "staphylococcus_pseudintermedius",
+              "staphylococcus_saccharolyticus",
+              "staphylococcus_saprophyticus",
+              "staphylococcus_schleiferi",
+              "staphylococcus_sciuri",
+              "staphylococcus_simulans",
+              "staphylococcus_sp",
+              "staphylococcus_warneri",
+              "staphylococcus_xylosus",
+              "stenotrophomonas_maltophilia",
+              "stenotrophomonas_rhizophila",
+              "stenotrophomonas_sp",
+              "streptococcus_agalactiae",
+              "streptococcus_alphahemolytic",
+              "streptococcus_anginosus",
+              "streptococcus_bovis",
+              "streptococcus_canis",
+              "streptococcus_constellatus",
+              "streptococcus_cristatus",
+              "streptococcus_dysgalactiae",
+              "streptococcus_equinus",
+              "streptococcus_gallolyticus",
+              "streptococcus_gordonii",
+              "streptococcus_infantarius",
+              "streptococcus_intermedius",
+              "streptococcus_mitis",
+              "streptococcus_mutans",
+              "streptococcus_nonhemolytic",
+              "streptococcus_parasanguinis",
+              "streptococcus_pseudoporcinus",
+              "streptococcus_pyogenes",
+              "streptococcus_salivarius",
+              "streptococcus_sanguinis",
+              "streptococcus_sp",
+              "streptococcus_viridans",
+              "streptomyces_griseus",
+              "streptomyces_sp",
+              "sutterella_sp",
+              "syncephalastrum_sp",
+              "teichospora_sp",
+              "tissierella_praeacuta",
+              "trichoderma_sp",
+              "trichophyton_rubrum",
+              "trichophyton_tonsurans",
+              "trichosporon_asahii",
+              "trichosporon_sp",
+              "trueperella_bernardiae",
+              "trueperella_sp",
+              "tuberculosis_nos_afb_kochbacillus",
+              "turicella_otitidis",
+              "vagococcus_fluvialis",
+              "veillonella_sp",
+              "verticillium_sp",
+              "vibrio_sp",
+              "virus_other",
+              "weeksella_sp",
+              "weeksella_virosa",
+              "weissella_confusa",
+              "weissella_sp",
+              "xanthomonas_sp",
+              "zygomycete_sp"
+            ],
+            "coverage_percent": 2.4
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'fluid_category': 11/44 mCIDE values present",
+          "details": {
+            "column": "fluid_category",
+            "found_values": 11,
+            "expected_values": 44,
+            "coverage_percent": 25.0,
+            "atomic_count": 11
+          }
+        },
+        {
+          "message": "Column 'method_category': 2/3 mCIDE values present",
+          "details": {
+            "column": "method_category",
+            "found_values": 2,
+            "expected_values": 3,
+            "coverage_percent": 66.67,
+            "atomic_count": 2
+          }
+        },
+        {
+          "message": "Column 'organism_category': 13/541 mCIDE values present",
+          "details": {
+            "column": "organism_category",
+            "found_values": 13,
+            "expected_values": 541,
+            "coverage_percent": 2.4,
+            "atomic_count": 13
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "coverage_by_column": {
+          "fluid_category": {
+            "expected_values": 44,
+            "found_values": 11,
+            "missing_values": [
+              "bone_cortex",
+              "bone_marrow",
+              "brain",
+              "cardiac",
+              "catheter_tip",
+              "central_nervous_system",
+              "ears",
+              "esophagus",
+              "eyes",
+              "fallopians_uterus_cervix",
+              "gallbladder_billary_pancreas",
+              "genital_area",
+              "joints",
+              "kidneys_renal_pelvis_ureters_bladder",
+              "large_intestine",
+              "larynx",
+              "lips",
+              "liver",
+              "lymph_nodes",
+              "muscle",
+              "oropharynx_tongue_oralcavity",
+              "peritoneum",
+              "prostate",
+              "sinuses",
+              "skin_disseminated_multiple_sites",
+              "skin_rash_pustules_abscesses",
+              "small_intestine",
+              "spinal_cord",
+              "spleen",
+              "stomach",
+              "testes",
+              "vagina",
+              "woundsite"
+            ],
+            "coverage_percent": 25.0
+          },
+          "method_category": {
+            "expected_values": 3,
+            "found_values": 2,
+            "missing_values": [
+              "smear"
+            ],
+            "coverage_percent": 66.67
+          },
+          "organism_category": {
+            "expected_values": 541,
+            "found_values": 13,
+            "missing_values": [
+              "abiotrophia_defectiva",
+              "achromobacter_sp",
+              "achromobacter_xylosoxidans",
+              "acidaminococcus_sp",
+              "acinetobacter_johnsonii",
+              "acinetobacter_junii",
+              "acinetobacter_lwoffii",
+              "acinetobacter_pittii",
+              "acinetobacter_radioresistens",
+              "acinetobacter_sp",
+              "acinetobacter_ursingii",
+              "acremonium_sp",
+              "actinomyces_europaeus",
+              "actinomyces_meyeri",
+              "actinomyces_naeslundii",
+              "actinomyces_neuii",
+              "actinomyces_odontolyticus",
+              "actinomyces_radingae",
+              "actinomyces_sp",
+              "actinomyces_turicensis",
+              "actinomyces_viscosus",
+              "actinotignum_schaalii",
+              "actinotignum_sp",
+              "aerococcus_christensenii",
+              "aerococcus_sanguinicola",
+              "aerococcus_sp",
+              "aerococcus_urinae",
+              "aerococcus_viridans",
+              "aeromonas_caviae",
+              "aeromonas_hydrophila",
+              "aeromonas_sobria",
+              "aeromonas_sp",
+              "aggregatibacter_actinomycetemcomitans",
+              "aggregatibacter_aphrophilus",
+              "aggregatibacter_segnis",
+              "agrobacterium_radiobacter",
+              "alcaligenes_faecalis",
+              "alcaligenes_xylosoxidans",
+              "alistipes_finegoldii",
+              "alistipes_onderdonkii",
+              "alloiococcus_otitis",
+              "alloiococcus_sp",
+              "alternaria_alternata",
+              "alternaria_sp",
+              "anaerobic_sp",
+              "anaerococcus_sp",
+              "arcanobacterium_haemolyticum",
+              "arthrobacter_cumminsii",
+              "arthrobacter_sp",
+              "arthrographis_sp",
+              "aspergillus_flavus",
+              "aspergillus_fumigatus",
+              "aspergillus_nidulans",
+              "aspergillus_niger",
+              "aspergillus_ochraceus",
+              "aspergillus_sp",
+              "aspergillus_sydowii",
+              "aspergillus_terreus",
+              "aspergillus_versicolor",
+              "atopobium_parvulum",
+              "atopobium_sp",
+              "atopobium_vaginae",
+              "aureobasidium_sp",
+              "bacillus_cereus",
+              "bacillus_licheniformis",
+              "bacillus_megaterium",
+              "bacillus_simplex",
+              "bacillus_sp",
+              "bacillus_subtilis",
+              "bacteria_other",
+              "bacteroides_caccae",
+              "bacteroides_capillosus",
+              "bacteroides_eggerthii",
+              "bacteroides_faecis",
+              "bacteroides_fragilis",
+              "bacteroides_ovatus",
+              "bacteroides_pyogenes",
+              "bacteroides_sp",
+              "bacteroides_stercoris",
+              "bacteroides_thetaiotaomicron",
+              "bacteroides_uniformis",
+              "bacteroides_vulgatus",
+              "bacteroides_xylanisolvens",
+              "bifidobacterium_sp",
+              "bilophila_wadsworthia",
+              "blastomyces_dermatitidis",
+              "blastomyces_sp",
+              "bordetella_bronchiseptica",
+              "bordetella_hinzii",
+              "bordetella_sp",
+              "bordetella_trematum",
+              "brevibacillus_sp",
+              "brevibacterium_casei",
+              "brevibacterium_luteolum",
+              "brevibacterium_sp",
+              "brevundimonas_diminuta",
+              "brevundimonas_sp",
+              "brevundimonas_vesicularis",
+              "brucella_intermedia",
+              "burkholderia_cepacia",
+              "burkholderia_gladioli",
+              "burkholderia_sp",
+              "campylobacter_coli",
+              "campylobacter_jejuni",
+              "campylobacter_sp",
+              "campylobacter_ureolyticus",
+              "candida_auris",
+              "candida_colliculosa",
+              "candida_dubliniensis",
+              "candida_famata",
+              "candida_fermentati",
+              "candida_glabrata",
+              "candida_guilliermondii",
+              "candida_haemulonii",
+              "candida_intermedia",
+              "candida_kefyr",
+              "candida_krusei",
+              "candida_lambica",
+              "candida_lipolytica",
+              "candida_lusitaniae",
+              "candida_nivariensis",
+              "candida_orthopsilosis",
+              "candida_parapsilosis",
+              "candida_pararugosa",
+              "candida_pelliculosa",
+              "candida_pulcherrima",
+              "candida_rugosa",
+              "candida_sp",
+              "candida_tropicalis",
+              "candida_utilis",
+              "capnocytophaga_gingivalis",
+              "capnocytophaga_sp",
+              "cardiobacterium_hominis",
+              "cardiobacterium_sp",
+              "cellulosimicrobium_cellulans",
+              "chaetomium_sp",
+              "chryseobacterium_indologenes",
+              "chryseobacterium_sp",
+              "citrobacter_amalonaticus",
+              "citrobacter_farmeri",
+              "citrobacter_freundii",
+              "citrobacter_koseri",
+              "citrobacter_sp",
+              "cladosporium_sp",
+              "clostridium_bifermentans",
+              "clostridium_butyricum",
+              "clostridium_cadaveris",
+              "clostridium_clostridioforme",
+              "clostridium_innocuum",
+              "clostridium_paraputrificum",
+              "clostridium_perfringens",
+              "clostridium_ramosum",
+              "clostridium_septicum",
+              "clostridium_sordellii",
+              "clostridium_sp",
+              "clostridium_sporogenes",
+              "clostridium_tertium",
+              "cokeromyces_recurvatus",
+              "collinsella_aerofaciens",
+              "comamonas_testosteroni",
+              "corynebacterium_accolens",
+              "corynebacterium_afermentans",
+              "corynebacterium_amycolatum",
+              "corynebacterium_aurimucosum",
+              "corynebacterium_bovis",
+              "corynebacterium_coyleae",
+              "corynebacterium_diptheriae",
+              "corynebacterium_durum",
+              "corynebacterium_freneyi",
+              "corynebacterium_glucuronolyticum",
+              "corynebacterium_imitans",
+              "corynebacterium_jeikeium",
+              "corynebacterium_macginleyi",
+              "corynebacterium_propinquum",
+              "corynebacterium_pseudodiphtheriticum",
+              "corynebacterium_simulans",
+              "corynebacterium_sp",
+              "corynebacterium_striatum",
+              "corynebacterium_tuberculostearicum",
+              "corynebacterium_urealyticum",
+              "cronobacter_malonaticus",
+              "cronobacter_sakazakii",
+              "cronobacter_sp",
+              "cryptococcus_albidus",
+              "cryptococcus_neoformans",
+              "cunninghamella_sp",
+              "cupriavidus_pauculus",
+              "curtobacterium_sp",
+              "curvularia_sp",
+              "cutibacterium_acnes",
+              "cutibacterium_avidum",
+              "delftia_acidovorans",
+              "dematiaceous_sp",
+              "dermabacter_hominis",
+              "dermacoccus_nishinomiyaensis",
+              "desulfovibrio_sp",
+              "dialister_pneumosintes",
+              "dialister_sp",
+              "dietzia_cinnamea",
+              "dietzia_sp",
+              "dolosigranulum_pigrum",
+              "edwardsiella_tarda",
+              "eggerthella_lenta",
+              "eggerthella_lentum",
+              "eggerthella_sp",
+              "eggerthia_catenaformis",
+              "eikenella_corrodens",
+              "elizabethkingia_anophelis",
+              "elizabethkingia_meningoseptica",
+              "elizabethkingia_sp",
+              "enterobacter_aerogenes",
+              "enterobacter_amnigenus",
+              "enterobacter_cancerogenus",
+              "enterobacter_cloacae",
+              "enterobacter_sp",
+              "enterococcus_avium",
+              "enterococcus_casseliflavus",
+              "enterococcus_durans",
+              "enterococcus_faecalis",
+              "enterococcus_faecium",
+              "enterococcus_gallinarum",
+              "enterococcus_hirae",
+              "enterococcus_raffinosus",
+              "enterococcus_saccharolyticus",
+              "enterococcus_sp",
+              "epicoccum_sp",
+              "erysipelothrix_rhusiopathiae",
+              "escherichia_hermannii",
+              "escherichia_sp",
+              "eubacterium_callanderi",
+              "eubacterium_sp",
+              "ewingella_americana",
+              "exiguobacterium_acetylicum",
+              "exophiala_dermatitidis",
+              "facklamia_hominis",
+              "facklamia_sp",
+              "finegoldia_magna",
+              "francisella_tularensis",
+              "fungus_other",
+              "fusarium_proliferatum",
+              "fusarium_solani",
+              "fusarium_sp",
+              "fusobacterium_gonidiaformans",
+              "fusobacterium_necrophorum",
+              "fusobacterium_nucleatum",
+              "fusobacterium_sp",
+              "gardnerella_vaginalis",
+              "gemella_morbillorum",
+              "gemella_sp",
+              "geotrichum_sp",
+              "globicatella_sanguinis",
+              "gordonia_bronchialis",
+              "gordonia_sp",
+              "gram_negative_diplococci",
+              "granulicatella_adiacens",
+              "granulicatella_elegans",
+              "haemophilus_haemolyticus",
+              "haemophilus_influenzae",
+              "haemophilus_parainfluenzae",
+              "haemophilus_sp",
+              "hafnia_alvei",
+              "hafnia_sp",
+              "histoplasma_capsulatum",
+              "kingella_denitrificans",
+              "klebsiella_aerogenes",
+              "klebsiella_oxytoca",
+              "klebsiella_sp",
+              "klebsiella_variicola",
+              "kloeckera_sp",
+              "kluyvera_sp",
+              "kocuria_palustris",
+              "kocuria_sp",
+              "kodamaea_ohmeri",
+              "lactobacillus_acidophilus",
+              "lactobacillus_fermentum",
+              "lactobacillus_sp",
+              "lactococcus_sp",
+              "leclercia_adecarboxylata",
+              "legionella_bozemanae",
+              "legionella_dumoffii",
+              "legionella_feeleii",
+              "legionella_pneumophila",
+              "legionella_sp",
+              "lelliottia_amigena",
+              "leptotrichia_buccalis",
+              "leuconostoc_sp",
+              "lichtheimia_sp",
+              "listeria_monocytogenes",
+              "lysinibacillus_fusiformis",
+              "lysinibacillus_sp",
+              "malassezia_furfur",
+              "malassezia_pachydermatis",
+              "microbacterium_flavescens",
+              "microbacterium_sp",
+              "micrococcus_luteus",
+              "micrococcus_sp",
+              "microsporum_gypseum",
+              "microsporum_sp",
+              "moraxella_catarrhalis",
+              "moraxella_nonliquefaciens",
+              "moraxella_osloensis",
+              "moraxella_sp",
+              "morganella_morganii",
+              "morganella_sp",
+              "mucor_circinelloides",
+              "mucor_sp",
+              "mycobacterium_abscessus",
+              "mycobacterium_avium",
+              "mycobacterium_chelonae",
+              "mycobacterium_farcinogenes",
+              "mycobacterium_fortuitum",
+              "mycobacterium_gordonae",
+              "mycobacterium_kansasii",
+              "mycobacterium_kubicae",
+              "mycobacterium_lentiflavum",
+              "mycobacterium_llatzerense",
+              "mycobacterium_malmoense",
+              "mycobacterium_marinum",
+              "mycobacterium_mucogenicum",
+              "mycobacterium_neoaurum",
+              "mycobacterium_paraffinicum",
+              "mycobacterium_scrofulaceum",
+              "mycobacterium_szulgai",
+              "mycobacterium_tuberculosis",
+              "mycobacterium_xenopi",
+              "mycoplasma_hominis",
+              "mycoplasma_sp",
+              "myroides_sp",
+              "neisseria_gonorrhoeae",
+              "neisseria_meningitidis",
+              "neisseria_mucosa",
+              "neisseria_sp",
+              "neisseria_subflava",
+              "nocardia_abscessus",
+              "nocardia_brasiliensis",
+              "nocardia_cyriacigeorgica",
+              "nocardia_farcinica",
+              "nocardia_nova",
+              "nocardia_sp",
+              "nocardia_thailandica",
+              "nocardia_veterana",
+              "nocardia_wallacei",
+              "ochraconis_sp",
+              "ochrobactrum_anthropi",
+              "ochrobactrum_intermedium",
+              "ochrobactrum_sp",
+              "odoribacter_splanchnicus",
+              "oligella_ureolytica",
+              "oligella_urethralis",
+              "paecilomyces_lilacinus",
+              "paecilomyces_sp",
+              "paenibacillus_sp",
+              "pandoraea_sp",
+              "pantoea_agglomerans",
+              "pantoea_sp",
+              "parabacteroides_distasonis",
+              "parabacteroides_merdae",
+              "parvimonas_micra",
+              "pasteurella_canis",
+              "pasteurella_multocida",
+              "pasteurella_sp",
+              "pediococcus_acidilactici",
+              "penicillium_sp",
+              "peptoniphilus_assacharolyticus",
+              "peptoniphilus_harei",
+              "peptoniphilus_sp",
+              "peptostreptococcus_anaerobius",
+              "peptostreptococcus_sp",
+              "pithomyces_sp",
+              "plasmodium_falciparum",
+              "plasmodium_sp",
+              "plesiomonas_shigelloides",
+              "pluralibacter_gergoviae",
+              "porphyromonas_asaccharolytica",
+              "porphyromonas_sp",
+              "prevotella_bivia",
+              "prevotella_buccae",
+              "prevotella_denticola",
+              "prevotella_disiens",
+              "prevotella_intermedia",
+              "prevotella_melaninogenica",
+              "prevotella_nigrescens",
+              "prevotella_oralis",
+              "prevotella_oris",
+              "prevotella_sp",
+              "propionibacterium_acnes",
+              "propionibacterium_avidum",
+              "propionibacterium_granulosum",
+              "propionibacterium_sp",
+              "proteus_mirabilis",
+              "proteus_penneri",
+              "proteus_sp",
+              "proteus_vulgaris",
+              "providencia_alcalifaciens",
+              "providencia_rettgeri",
+              "providencia_sp",
+              "providencia_stuartii",
+              "pseudallescheria_boydii",
+              "pseudoglutamicibacter_cumminsii",
+              "pseudomonas_alcaligenes",
+              "pseudomonas_fluorescens",
+              "pseudomonas_luteola",
+              "pseudomonas_mendocina",
+              "pseudomonas_oryzihabitans",
+              "pseudomonas_putida",
+              "pseudomonas_sp",
+              "pseudomonas_stutzeri",
+              "psychrobacter_phenylpyruvicus",
+              "psychrobacter_sp",
+              "purpureocillium_lilacinum",
+              "rahnella_aquatilis",
+              "rahnella_sp",
+              "ralstonia_mannitolilytica",
+              "ralstonia_pickettii",
+              "ralstonia_sp",
+              "raoultella_ornithinolytica",
+              "raoultella_planticola",
+              "raoultella_sp",
+              "rhinocladiella_sp",
+              "rhizobium_radiobacter",
+              "rhizobium_sp",
+              "rhizomucor_pusillus",
+              "rhizomucor_sp",
+              "rhizopus_sp",
+              "rhodococcus_sp",
+              "rhodotorula_mucilaginosa",
+              "rhodotorula_sp",
+              "roseomonas_sp",
+              "rothia_dentocariosa",
+              "rothia_mucilaginosa",
+              "rothia_sp",
+              "saccharomyces_cerevisiae",
+              "saccharomyces_sp",
+              "salmonella_enterica",
+              "salmonella_enteritidis",
+              "salmonella_paratyphi",
+              "salmonella_sp",
+              "saprochaete_capitata",
+              "saprochaete_sp",
+              "scedosporium_apiospermum",
+              "scopulariopsis_brevicaulis",
+              "scopulariopsis_sp",
+              "serratia_fonticola",
+              "serratia_liquefaciens",
+              "serratia_marcescens",
+              "serratia_odorifera",
+              "serratia_rubidaea",
+              "serratia_sp",
+              "shewanella_putrefaciens",
+              "shewanella_sp",
+              "shigella_sonnei",
+              "slackia_exigua",
+              "sphingomonas_paucimobilis",
+              "sphingomonas_sp",
+              "sporobolomyces_salmonicolor",
+              "staphylococcus_auricularis",
+              "staphylococcus_capitis",
+              "staphylococcus_caprae",
+              "staphylococcus_carnosus",
+              "staphylococcus_coagneg",
+              "staphylococcus_cohnii",
+              "staphylococcus_epidermidis",
+              "staphylococcus_haemolyticus",
+              "staphylococcus_hominis",
+              "staphylococcus_lugdunensis",
+              "staphylococcus_pasteuri",
+              "staphylococcus_pettenkoferi",
+              "staphylococcus_pseudintermedius",
+              "staphylococcus_saccharolyticus",
+              "staphylococcus_saprophyticus",
+              "staphylococcus_schleiferi",
+              "staphylococcus_sciuri",
+              "staphylococcus_simulans",
+              "staphylococcus_sp",
+              "staphylococcus_warneri",
+              "staphylococcus_xylosus",
+              "stenotrophomonas_maltophilia",
+              "stenotrophomonas_rhizophila",
+              "stenotrophomonas_sp",
+              "streptococcus_agalactiae",
+              "streptococcus_alphahemolytic",
+              "streptococcus_anginosus",
+              "streptococcus_bovis",
+              "streptococcus_canis",
+              "streptococcus_constellatus",
+              "streptococcus_cristatus",
+              "streptococcus_dysgalactiae",
+              "streptococcus_equinus",
+              "streptococcus_gallolyticus",
+              "streptococcus_gordonii",
+              "streptococcus_infantarius",
+              "streptococcus_intermedius",
+              "streptococcus_mitis",
+              "streptococcus_mutans",
+              "streptococcus_nonhemolytic",
+              "streptococcus_parasanguinis",
+              "streptococcus_pseudoporcinus",
+              "streptococcus_pyogenes",
+              "streptococcus_salivarius",
+              "streptococcus_sanguinis",
+              "streptococcus_sp",
+              "streptococcus_viridans",
+              "streptomyces_griseus",
+              "streptomyces_sp",
+              "sutterella_sp",
+              "syncephalastrum_sp",
+              "teichospora_sp",
+              "tissierella_praeacuta",
+              "trichoderma_sp",
+              "trichophyton_rubrum",
+              "trichophyton_tonsurans",
+              "trichosporon_asahii",
+              "trichosporon_sp",
+              "trueperella_bernardiae",
+              "trueperella_sp",
+              "tuberculosis_nos_afb_kochbacillus",
+              "turicella_otitidis",
+              "vagococcus_fluvialis",
+              "veillonella_sp",
+              "verticillium_sp",
+              "vibrio_sp",
+              "virus_other",
+              "weeksella_sp",
+              "weeksella_virosa",
+              "weissella_confusa",
+              "weissella_sp",
+              "xanthomonas_sp",
+              "zygomycete_sp"
+            ],
+            "coverage_percent": 2.4
+          }
+        }
+      },
+      "atomic_total": 588,
+      "atomic_passed": 26
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "microbiology_culture<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "2112/2174 hospitalization_id values in hospitalization not found in microbiology_culture (2.9% coverage)",
+          "details": {
+            "orphan_count": 2112,
+            "coverage_percent": 2.85,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 2.85,
+        "forward_orphan_ids": 2112,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 62
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "patient_id": {
+      "check_type": "relational_integrity",
+      "table_name": "microbiology_culture<->patient",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "1784/1841 patient_id values in patient not found in microbiology_culture (3.1% coverage)",
+          "details": {
+            "orphan_count": 1784,
+            "coverage_percent": 3.1,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 3.1,
+        "forward_orphan_ids": 1784,
+        "forward_reference_unique_ids": 1841,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 57
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Chronological order satisfied: Culture order must be before or equal to collection \u2014 191/191 rows valid (100%)",
+          "details": {
+            "column": "order_dttm, collect_dttm",
+            "rows_checked": 191,
+            "rows_valid": 191,
+            "percent_valid": 100.0
+          }
+        },
+        {
+          "message": "Chronological order satisfied: Culture collection must be before or equal to result \u2014 191/191 rows valid (100%)",
+          "details": {
+            "column": "collect_dttm, result_dttm",
+            "rows_checked": 191,
+            "rows_valid": 191,
+            "percent_valid": 100.0
+          }
+        }
+      ],
+      "metrics": {
+        "pairs_checked": 2,
+        "violations_by_pair": {
+          "order_dttm->collect_dttm": {
+            "total_applicable": 191,
+            "violations": 0,
+            "violation_percent": 0.0,
+            "description": "Culture order must be before or equal to collection"
+          },
+          "collect_dttm->result_dttm": {
+            "total_applicable": 191,
+            "violations": 0,
+            "violation_percent": 0.0,
+            "description": "Culture collection must be before or equal to result"
+          }
+        }
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "fluid_category: feces_stool absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "feces_stool",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "fluid_category: gastrointestinal_tract absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "gastrointestinal_tract",
+            "absent_years": [
+              2013,
+              2015
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 0
+            }
+          }
+        },
+        {
+          "message": "fluid_category: meninges_csf absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "meninges_csf",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "fluid_category: other_unspecified absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "other_unspecified",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 2,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "fluid_category: pleural_cavity_fluid absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "pleural_cavity_fluid",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "fluid_category: respiratory_tract absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "respiratory_tract",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 11,
+              "2015": 14
+            }
+          }
+        },
+        {
+          "message": "fluid_category: respiratory_tract_lower absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "respiratory_tract_lower",
+            "absent_years": [
+              2013,
+              2015
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 2,
+              "2015": 0
+            }
+          }
+        },
+        {
+          "message": "fluid_category: skin_unspecified absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "skin_unspecified",
+            "absent_years": [
+              2013,
+              2015
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 0
+            }
+          }
+        },
+        {
+          "message": "method_category: gram_stain absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "method_category",
+            "value": "gram_stain",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 7,
+              "2015": 10
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "fluid_category: blood_buffy present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "blood_buffy",
+            "yearly_counts": {
+              "2013": 2,
+              "2014": 15,
+              "2015": 15
+            }
+          }
+        },
+        {
+          "message": "fluid_category: genito_urinary_tract present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "genito_urinary_tract",
+            "yearly_counts": {
+              "2013": 1,
+              "2014": 7,
+              "2015": 15
+            }
+          }
+        },
+        {
+          "message": "fluid_category: nasopharynx_upperairway present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "fluid_category",
+            "value": "nasopharynx_upperairway",
+            "yearly_counts": {
+              "2013": 1,
+              "2014": 16,
+              "2015": 24
+            }
+          }
+        },
+        {
+          "message": "method_category: culture present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "method_category",
+            "value": "culture",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 26,
+              "2015": 35
+            }
+          }
+        },
+        {
+          "message": "organism_category: acinetobacter_baumannii absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "acinetobacter_baumannii",
+            "absent_years": [
+              2013,
+              2015
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 0
+            }
+          }
+        },
+        {
+          "message": "organism_category: candida_albicans absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "candida_albicans",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 2,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "organism_category: clostridioides_difficile absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "clostridioides_difficile",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "organism_category: escherichia_coli absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "escherichia_coli",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "organism_category: gram_negative_rod absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "gram_negative_rod",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 4,
+              "2015": 4
+            }
+          }
+        },
+        {
+          "message": "organism_category: gram_positive_cocci absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "gram_positive_cocci",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 4,
+              "2015": 5
+            }
+          }
+        },
+        {
+          "message": "organism_category: gram_positive_rod absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "gram_positive_rod",
+            "absent_years": [
+              2013,
+              2015
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 2,
+              "2015": 0
+            }
+          }
+        },
+        {
+          "message": "organism_category: klebsiella_pneumoniae absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "klebsiella_pneumoniae",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "organism_category: mixed_flora absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "mixed_flora",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 3,
+              "2015": 3
+            }
+          }
+        },
+        {
+          "message": "organism_category: no_growth present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "no_growth",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 18,
+              "2015": 29
+            }
+          }
+        },
+        {
+          "message": "organism_category: pseudomonas_aeruginosa absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "pseudomonas_aeruginosa",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 2,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "organism_category: staphylococcus_aureus absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "staphylococcus_aureus",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 4,
+              "2015": 3
+            }
+          }
+        },
+        {
+          "message": "organism_category: streptococcus_pneumoniae absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "streptococcus_pneumoniae",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "organism_category: yeast absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "organism_category",
+            "value": "yeast",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 5
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "yearly_distributions": {
+          "fluid_category": {
+            "2013": {
+              "blood_buffy": 2,
+              "genito_urinary_tract": 1,
+              "nasopharynx_upperairway": 1
+            },
+            "2014": {
+              "blood_buffy": 15,
+              "feces_stool": 1,
+              "gastrointestinal_tract": 1,
+              "genito_urinary_tract": 7,
+              "nasopharynx_upperairway": 16,
+              "other_unspecified": 2,
+              "respiratory_tract": 11,
+              "respiratory_tract_lower": 2,
+              "skin_unspecified": 1
+            },
+            "2015": {
+              "blood_buffy": 15,
+              "feces_stool": 1,
+              "genito_urinary_tract": 15,
+              "meninges_csf": 2,
+              "nasopharynx_upperairway": 24,
+              "other_unspecified": 2,
+              "pleural_cavity_fluid": 2,
+              "respiratory_tract": 14
+            }
+          },
+          "method_category": {
+            "2013": {
+              "culture": 3
+            },
+            "2014": {
+              "culture": 26,
+              "gram_stain": 7
+            },
+            "2015": {
+              "culture": 35,
+              "gram_stain": 10
+            }
+          },
+          "organism_category": {
+            "2013": {
+              "no_growth": 3
+            },
+            "2014": {
+              "acinetobacter_baumannii": 1,
+              "candida_albicans": 2,
+              "gram_negative_rod": 4,
+              "gram_positive_cocci": 4,
+              "gram_positive_rod": 2,
+              "mixed_flora": 3,
+              "no_growth": 18,
+              "pseudomonas_aeruginosa": 2,
+              "staphylococcus_aureus": 4,
+              "yeast": 1
+            },
+            "2015": {
+              "candida_albicans": 2,
+              "clostridioides_difficile": 1,
+              "escherichia_coli": 2,
+              "gram_negative_rod": 4,
+              "gram_positive_cocci": 5,
+              "klebsiella_pneumoniae": 1,
+              "mixed_flora": 3,
+              "no_growth": 29,
+              "pseudomonas_aeruginosa": 1,
+              "staphylococcus_aureus": 3,
+              "streptococcus_pneumoniae": 1,
+              "yeast": 5
+            }
+          }
+        },
+        "missing_in_years": {
+          "fluid_category": {
+            "meninges_csf": [
+              2013,
+              2014
+            ],
+            "pleural_cavity_fluid": [
+              2013,
+              2014
+            ],
+            "other_unspecified": [
+              2013
+            ],
+            "respiratory_tract": [
+              2013
+            ],
+            "gastrointestinal_tract": [
+              2013,
+              2015
+            ],
+            "feces_stool": [
+              2013
+            ],
+            "skin_unspecified": [
+              2013,
+              2015
+            ],
+            "respiratory_tract_lower": [
+              2013,
+              2015
+            ]
+          },
+          "method_category": {
+            "gram_stain": [
+              2013
+            ]
+          },
+          "organism_category": {
+            "candida_albicans": [
+              2013
+            ],
+            "mixed_flora": [
+              2013
+            ],
+            "streptococcus_pneumoniae": [
+              2013,
+              2014
+            ],
+            "acinetobacter_baumannii": [
+              2013,
+              2015
+            ],
+            "staphylococcus_aureus": [
+              2013
+            ],
+            "pseudomonas_aeruginosa": [
+              2013
+            ],
+            "yeast": [
+              2013
+            ],
+            "klebsiella_pneumoniae": [
+              2013,
+              2014
+            ],
+            "escherichia_coli": [
+              2013,
+              2014
+            ],
+            "gram_positive_cocci": [
+              2013
+            ],
+            "gram_positive_rod": [
+              2013,
+              2015
+            ],
+            "clostridioides_difficile": [
+              2013,
+              2014
+            ],
+            "gram_negative_rod": [
+              2013
+            ]
+          }
+        },
+        "monthly_trends": {
+          "fluid_category": [
+            {
+              "month_year": "2013-12",
+              "fluid_category": "blood_buffy",
+              "n": 2
+            },
+            {
+              "month_year": "2013-12",
+              "fluid_category": "genito_urinary_tract",
+              "n": 1
+            },
+            {
+              "month_year": "2013-12",
+              "fluid_category": "nasopharynx_upperairway",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "blood_buffy",
+              "n": 14
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "feces_stool",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "gastrointestinal_tract",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "genito_urinary_tract",
+              "n": 7
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "nasopharynx_upperairway",
+              "n": 15
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "other_unspecified",
+              "n": 2
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "respiratory_tract",
+              "n": 11
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "respiratory_tract_lower",
+              "n": 2
+            },
+            {
+              "month_year": "2014-01",
+              "fluid_category": "skin_unspecified",
+              "n": 1
+            },
+            {
+              "month_year": "2014-12",
+              "fluid_category": "blood_buffy",
+              "n": 1
+            },
+            {
+              "month_year": "2014-12",
+              "fluid_category": "nasopharynx_upperairway",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "blood_buffy",
+              "n": 15
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "feces_stool",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "genito_urinary_tract",
+              "n": 15
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "meninges_csf",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "nasopharynx_upperairway",
+              "n": 24
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "other_unspecified",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "pleural_cavity_fluid",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "fluid_category": "respiratory_tract",
+              "n": 14
+            }
+          ],
+          "method_category": [
+            {
+              "month_year": "2013-12",
+              "method_category": "culture",
+              "n": 3
+            },
+            {
+              "month_year": "2014-01",
+              "method_category": "culture",
+              "n": 24
+            },
+            {
+              "month_year": "2014-01",
+              "method_category": "gram_stain",
+              "n": 7
+            },
+            {
+              "month_year": "2014-12",
+              "method_category": "culture",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "method_category": "culture",
+              "n": 35
+            },
+            {
+              "month_year": "2015-01",
+              "method_category": "gram_stain",
+              "n": 10
+            }
+          ],
+          "organism_category": [
+            {
+              "month_year": "2013-12",
+              "organism_category": "no_growth",
+              "n": 3
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "acinetobacter_baumannii",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "candida_albicans",
+              "n": 2
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "gram_negative_rod",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "gram_positive_cocci",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "gram_positive_rod",
+              "n": 2
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "mixed_flora",
+              "n": 3
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "no_growth",
+              "n": 16
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "pseudomonas_aeruginosa",
+              "n": 2
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "staphylococcus_aureus",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "organism_category": "yeast",
+              "n": 1
+            },
+            {
+              "month_year": "2014-12",
+              "organism_category": "no_growth",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "candida_albicans",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "clostridioides_difficile",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "escherichia_coli",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "gram_negative_rod",
+              "n": 4
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "gram_positive_cocci",
+              "n": 5
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "klebsiella_pneumoniae",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "mixed_flora",
+              "n": 3
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "no_growth",
+              "n": 29
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "pseudomonas_aeruginosa",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "staphylococcus_aureus",
+              "n": 3
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "streptococcus_pneumoniae",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "organism_category": "yeast",
+              "n": 5
+            }
+          ]
+        }
+      },
+      "atomic_total": 27,
+      "atomic_passed": 27
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "microbiology_culture",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "1 duplicate records (0.5%) on composite key (hospitalization_id, collect_dttm, organism_category, result_dttm) in microbiology_culture",
+          "details": {
+            "duplicate_records": 1,
+            "percent": 0.52,
+            "keys": [
+              "hospitalization_id",
+              "collect_dttm",
+              "organism_category",
+              "result_dttm"
+            ]
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "collect_dttm",
+          "organism_category",
+          "result_dttm"
+        ],
+        "total_records": 191,
+        "unique_records": 190,
+        "duplicate_records": 1,
+        "duplicate_percent": 0.52
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "microbiology_culture",
+      "clif_version": null,
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'order_dttm': 44/191 records (23.0%) outside admission-to-discharge window (39 before admission, 5 after discharge)",
+          "details": {
+            "column": "order_dttm",
+            "before_admission": 39,
+            "after_discharge": 5,
+            "percent": 23.04
+          }
+        },
+        {
+          "message": "Column 'collect_dttm': 44/191 records (23.0%) outside admission-to-discharge window (39 before admission, 5 after discharge)",
+          "details": {
+            "column": "collect_dttm",
+            "before_admission": 39,
+            "after_discharge": 5,
+            "percent": 23.04
+          }
+        },
+        {
+          "message": "Column 'result_dttm': 44/191 records (23.0%) outside admission-to-discharge window (39 before admission, 5 after discharge)",
+          "details": {
+            "column": "result_dttm",
+            "before_admission": 39,
+            "after_discharge": 5,
+            "percent": 23.04
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "order_dttm",
+          "collect_dttm",
+          "result_dttm"
+        ],
+        "violations_by_column": {
+          "order_dttm": {
+            "total_joined": 191,
+            "before_admission": 39,
+            "after_discharge": 5,
+            "violation_count": 44,
+            "violation_percent": 23.04
+          },
+          "collect_dttm": {
+            "total_joined": 191,
+            "before_admission": 39,
+            "after_discharge": 5,
+            "violation_count": 44,
+            "violation_percent": 23.04
+          },
+          "result_dttm": {
+            "total_joined": 191,
+            "before_admission": 39,
+            "after_discharge": 5,
+            "violation_count": 44,
+            "violation_percent": 23.04
+          }
+        }
+      },
+      "atomic_total": 3,
+      "atomic_passed": 0
+    }
+  },
+  "table_stats": [
+    {
+      "column": "patient_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 57,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 62,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "order_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 160,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "organism_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 191,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "order_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 151,
+      "min": "2013-12-29 07:30",
+      "max": "2015-01-16 15:00"
+    },
+    {
+      "column": "collect_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 151,
+      "min": "2013-12-29 07:30",
+      "max": "2015-01-16 15:00"
+    },
+    {
+      "column": "result_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 151,
+      "min": "2013-12-29 07:30",
+      "max": "2015-01-16 15:00"
+    },
+    {
+      "column": "fluid_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 13,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "fluid_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 11,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "method_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "method_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "organism_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 16,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "organism_category",
+      "dtype": "VARCHAR",
+      "null_count": 32,
+      "null_pct": 16.8,
+      "unique": 14,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "organism_group",
+      "dtype": "VARCHAR",
+      "null_count": 32,
+      "null_pct": 16.8,
+      "unique": 14,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "lab_loinc_code",
+      "dtype": "INTEGER",
+      "null_count": 191,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 191
+}

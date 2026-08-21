@@ -8,6 +8,7 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException
 from server import session
 from modules.mcide.viewer import get_table_mcide_files
+from modules.utils.output_paths import OUTPUT_ROOT
 
 router = APIRouter(prefix="/api", tags=["mcide"])
 
@@ -17,7 +18,7 @@ async def get_mcide(name: str):
     """Return MCIDE CSV data and summary stats as JSON for a table."""
     from modules.utils.output_paths import mcide_dir as _mcide_dir, summary_stats_dir as _summary_stats_dir
     config = session.get("config") or {}
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     mcide_dir = str(_mcide_dir())
     stats_dir = str(_summary_stats_dir())
 

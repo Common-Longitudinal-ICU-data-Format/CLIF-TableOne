@@ -3,43 +3,16 @@
 import os
 import json
 from typing import Dict, Any, List, Optional
-from modules.tables import (
-    PatientAnalyzer, HospitalizationAnalyzer, ADTAnalyzer, CodeStatusAnalyzer,
-    CRRTTherapyAnalyzer, MCSAnalyzer, HospitalDiagnosisAnalyzer, LabsAnalyzer,
-    MedicationAdminContinuousAnalyzer, MedicationAdminIntermittentAnalyzer,
-    MicrobiologyCultureAnalyzer,
-    MicrobiologySusceptibilityAnalyzer, PatientAssessmentsAnalyzer,
-    PatientProceduresAnalyzer, PositionAnalyzer, RespiratorySupportAnalyzer,
-    VitalsAnalyzer, GENERIC_TABLE_ANALYZERS
-)
+from modules.tables import TABLE_ANALYZERS
 from .formatters import ConsoleFormatter
 from .pdf_generator import ValidationPDFGenerator
+from modules.utils.output_paths import OUTPUT_ROOT
 
 
 class CLIAnalysisRunner:
     """Orchestrates CLI-based analysis of CLIF tables."""
 
-    TABLE_ANALYZERS = {
-        'patient': PatientAnalyzer,
-        'hospitalization': HospitalizationAnalyzer,
-        'adt': ADTAnalyzer,
-        'code_status': CodeStatusAnalyzer,
-        'crrt_therapy': CRRTTherapyAnalyzer,
-        'mcs': MCSAnalyzer,
-        'hospital_diagnosis': HospitalDiagnosisAnalyzer,
-        'labs': LabsAnalyzer,
-        'medication_admin_continuous': MedicationAdminContinuousAnalyzer,
-        'medication_admin_intermittent': MedicationAdminIntermittentAnalyzer,
-        'microbiology_culture': MicrobiologyCultureAnalyzer,
-        'microbiology_susceptibility': MicrobiologySusceptibilityAnalyzer,
-        'patient_assessments': PatientAssessmentsAnalyzer,
-        'patient_procedures': PatientProceduresAnalyzer,
-        'position': PositionAnalyzer,
-        'respiratory_support': RespiratorySupportAnalyzer,
-        'vitals': VitalsAnalyzer,
-        # New CLIF 3.0 tables (schema-driven validation via GenericTableAnalyzer)
-        **GENERIC_TABLE_ANALYZERS,
-    }
+    TABLE_ANALYZERS = TABLE_ANALYZERS
 
     def __init__(self, config: Dict[str, Any], verbose: bool = False, quiet: bool = False,
                  generate_pdf: bool = True):
@@ -72,7 +45,7 @@ class CLIAnalysisRunner:
         # Support both 'filetype' and 'file_type' keys in config
         self.filetype = config.get('filetype') or config.get('file_type', 'parquet')
         self.timezone = config.get('timezone', 'UTC')
-        self.output_dir = config.get('output_dir', 'output')
+        self.output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
         self.site_name = config.get('site_name')
         self.clif_version = config.get('clif_version', '3.0')
 

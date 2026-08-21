@@ -1,0 +1,2123 @@
+{
+  "table_name": "respiratory_support",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'respiratory_support' present with 56406 rows and 26 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 56406,
+        "column_count": 26
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': present",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        },
+        {
+          "message": "Column 'device_category': present",
+          "details": {
+            "column": "device_category"
+          }
+        },
+        {
+          "message": "Column 'mode_category': present",
+          "details": {
+            "column": "mode_category"
+          }
+        },
+        {
+          "message": "Column 'tracheostomy': present",
+          "details": {
+            "column": "tracheostomy"
+          }
+        },
+        {
+          "message": "Column 'fio2_set': present",
+          "details": {
+            "column": "fio2_set"
+          }
+        },
+        {
+          "message": "Column 'lpm_set': present",
+          "details": {
+            "column": "lpm_set"
+          }
+        },
+        {
+          "message": "Column 'tidal_volume_set': present",
+          "details": {
+            "column": "tidal_volume_set"
+          }
+        },
+        {
+          "message": "Column 'resp_rate_set': present",
+          "details": {
+            "column": "resp_rate_set"
+          }
+        },
+        {
+          "message": "Column 'pressure_control_set': present",
+          "details": {
+            "column": "pressure_control_set"
+          }
+        },
+        {
+          "message": "Column 'pressure_support_set': present",
+          "details": {
+            "column": "pressure_support_set"
+          }
+        },
+        {
+          "message": "Column 'flow_rate_set': present",
+          "details": {
+            "column": "flow_rate_set"
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_set': present",
+          "details": {
+            "column": "peak_inspiratory_pressure_set"
+          }
+        },
+        {
+          "message": "Column 'inspiratory_time_set': present",
+          "details": {
+            "column": "inspiratory_time_set"
+          }
+        },
+        {
+          "message": "Column 'peep_set': present",
+          "details": {
+            "column": "peep_set"
+          }
+        },
+        {
+          "message": "Column 'tidal_volume_obs': present",
+          "details": {
+            "column": "tidal_volume_obs"
+          }
+        },
+        {
+          "message": "Column 'resp_rate_obs': present",
+          "details": {
+            "column": "resp_rate_obs"
+          }
+        },
+        {
+          "message": "Column 'plateau_pressure_obs': present",
+          "details": {
+            "column": "plateau_pressure_obs"
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_obs': present",
+          "details": {
+            "column": "peak_inspiratory_pressure_obs"
+          }
+        },
+        {
+          "message": "Column 'peep_obs': present",
+          "details": {
+            "column": "peep_obs"
+          }
+        },
+        {
+          "message": "Column 'minute_vent_obs': present",
+          "details": {
+            "column": "minute_vent_obs"
+          }
+        },
+        {
+          "message": "Column 'mean_airway_pressure_obs': present",
+          "details": {
+            "column": "mean_airway_pressure_obs"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 22,
+        "total_present": 22,
+        "total_missing": 0
+      },
+      "atomic_total": 22,
+      "atomic_passed": 22
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "recorded_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'device_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "device_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'device_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "device_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'device_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "device_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'vent_brand_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "vent_brand_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'mode_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "mode_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'mode_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "mode_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'tracheostomy': dtype matches schema (INT)",
+          "details": {
+            "column": "tracheostomy",
+            "expected": "INT"
+          }
+        },
+        {
+          "message": "Column 'fio2_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "fio2_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'lpm_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "lpm_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'tidal_volume_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "tidal_volume_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'resp_rate_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "resp_rate_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'pressure_control_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "pressure_control_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'pressure_support_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "pressure_support_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'flow_rate_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "flow_rate_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "peak_inspiratory_pressure_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'inspiratory_time_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "inspiratory_time_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'peep_set': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "peep_set",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'tidal_volume_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "tidal_volume_obs",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'resp_rate_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "resp_rate_obs",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'plateau_pressure_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "plateau_pressure_obs",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "peak_inspiratory_pressure_obs",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'peep_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "peep_obs",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'minute_vent_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "minute_vent_obs",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'mean_airway_pressure_obs': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "mean_airway_pressure_obs",
+            "expected": "DOUBLE"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 26,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 26,
+      "atomic_passed": 26
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'recorded_dttm': datetime format valid",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 1
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'device_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "device_category"
+          }
+        },
+        {
+          "message": "Column 'mode_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "mode_category"
+          }
+        },
+        {
+          "message": "Column 'tracheostomy': all values match mCIDE permissible values",
+          "details": {
+            "column": "tracheostomy"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'flow_rate_set' has 99.85% missing values",
+          "details": {
+            "column": "flow_rate_set",
+            "percent_missing": 99.85,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'plateau_pressure_obs' has 95.61% missing values",
+          "details": {
+            "column": "plateau_pressure_obs",
+            "percent_missing": 95.61,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_obs' has 92.35% missing values",
+          "details": {
+            "column": "peak_inspiratory_pressure_obs",
+            "percent_missing": 92.35,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'peep_obs' has 100.0% missing values",
+          "details": {
+            "column": "peep_obs",
+            "percent_missing": 100.0,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'minute_vent_obs' has 93.04% missing values",
+          "details": {
+            "column": "minute_vent_obs",
+            "percent_missing": 93.04,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'mean_airway_pressure_obs' has 90.34% missing values",
+          "details": {
+            "column": "mean_airway_pressure_obs",
+            "percent_missing": 90.34,
+            "severity": "error"
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "recorded_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'device_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "device_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'tracheostomy': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "tracheostomy",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 56406,
+        "required_columns_checked": 10,
+        "missingness_stats": [
+          {
+            "column": "peep_obs",
+            "null_count": 56406,
+            "total_rows": 56406,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "flow_rate_set",
+            "null_count": 56320,
+            "total_rows": 56406,
+            "percent_missing": 99.85
+          },
+          {
+            "column": "plateau_pressure_obs",
+            "null_count": 53932,
+            "total_rows": 56406,
+            "percent_missing": 95.61
+          },
+          {
+            "column": "minute_vent_obs",
+            "null_count": 52478,
+            "total_rows": 56406,
+            "percent_missing": 93.04
+          },
+          {
+            "column": "peak_inspiratory_pressure_obs",
+            "null_count": 52093,
+            "total_rows": 56406,
+            "percent_missing": 92.35
+          },
+          {
+            "column": "mean_airway_pressure_obs",
+            "null_count": 50957,
+            "total_rows": 56406,
+            "percent_missing": 90.34
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 56406,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "recorded_dttm",
+            "null_count": 0,
+            "total_rows": 56406,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "device_category",
+            "null_count": 0,
+            "total_rows": 56406,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "tracheostomy",
+            "null_count": 0,
+            "total_rows": 56406,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 22,
+      "atomic_passed": 16
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Conditional requirement violated: CPAP requires fio2_set, peep_set settings and tidal_volume_obs, resp_rate_obs observations",
+          "details": {
+            "condition": "device_category IN ['CPAP']",
+            "required_column": "fio2_set",
+            "rows_meeting_condition": 1622,
+            "rows_with_missing": 226,
+            "percent_missing": 13.93
+          }
+        },
+        {
+          "message": "Conditional requirement violated: CPAP requires fio2_set, peep_set settings and tidal_volume_obs, resp_rate_obs observations",
+          "details": {
+            "condition": "device_category IN ['CPAP']",
+            "required_column": "peep_set",
+            "rows_meeting_condition": 1622,
+            "rows_with_missing": 2,
+            "percent_missing": 0.12
+          }
+        },
+        {
+          "message": "Conditional requirement violated: CPAP requires fio2_set, peep_set settings and tidal_volume_obs, resp_rate_obs observations",
+          "details": {
+            "condition": "device_category IN ['CPAP']",
+            "required_column": "tidal_volume_obs",
+            "rows_meeting_condition": 1622,
+            "rows_with_missing": 1193,
+            "percent_missing": 73.55
+          }
+        },
+        {
+          "message": "Conditional requirement violated: CPAP requires fio2_set, peep_set settings and tidal_volume_obs, resp_rate_obs observations",
+          "details": {
+            "condition": "device_category IN ['CPAP']",
+            "required_column": "resp_rate_obs",
+            "rows_meeting_condition": 1622,
+            "rows_with_missing": 497,
+            "percent_missing": 30.64
+          }
+        },
+        {
+          "message": "Conditional requirement violated: IMV requires fio2_set and peep_set for all modes",
+          "details": {
+            "condition": "device_category IN ['IMV']",
+            "required_column": "fio2_set",
+            "rows_meeting_condition": 13527,
+            "rows_with_missing": 1358,
+            "percent_missing": 10.04
+          }
+        },
+        {
+          "message": "Conditional requirement violated: IMV requires fio2_set and peep_set for all modes",
+          "details": {
+            "condition": "device_category IN ['IMV']",
+            "required_column": "peep_set",
+            "rows_meeting_condition": 13527,
+            "rows_with_missing": 1031,
+            "percent_missing": 7.62
+          }
+        },
+        {
+          "message": "Conditional requirement violated: IMV SIMV requires resp_rate_set and pressure_support_set",
+          "details": {
+            "condition": "device_category IN ['IMV'] AND mode_category IN ['SIMV']",
+            "required_column": "pressure_support_set",
+            "rows_meeting_condition": 11,
+            "rows_with_missing": 8,
+            "percent_missing": 72.73
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Conditional requirement satisfied: IMV/NIPPV must have mode_category specified \u2014 13,622/13,622 rows present (100%)",
+          "details": {
+            "column": "mode_category",
+            "condition": "device_category IN ['IMV', 'NIPPV']",
+            "rows_meeting_condition": 13622,
+            "rows_present": 13622,
+            "percent_present": 100.0
+          }
+        },
+        {
+          "message": "Conditional requirement satisfied: IMV SIMV requires resp_rate_set and pressure_support_set \u2014 11/11 rows present (100%)",
+          "details": {
+            "column": "resp_rate_set",
+            "condition": "device_category IN ['IMV'] AND mode_category IN ['SIMV']",
+            "rows_meeting_condition": 11,
+            "rows_present": 11,
+            "percent_present": 100.0
+          }
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 34,
+      "atomic_passed": 34
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 4 mCIDE values: hfnc, trach_collar, t_piece, blow_by",
+          "details": {
+            "column": "device_category",
+            "missing_values": [
+              "hfnc",
+              "trach_collar",
+              "t_piece",
+              "blow_by"
+            ],
+            "coverage_percent": 63.64
+          }
+        },
+        {
+          "message": "Missing 2 mCIDE values: avaps, aprv",
+          "details": {
+            "column": "mode_category",
+            "missing_values": [
+              "avaps",
+              "aprv"
+            ],
+            "coverage_percent": 77.78
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'device_category': 7/11 mCIDE values present",
+          "details": {
+            "column": "device_category",
+            "found_values": 7,
+            "expected_values": 11,
+            "coverage_percent": 63.64,
+            "atomic_count": 7
+          }
+        },
+        {
+          "message": "Column 'mode_category': 7/9 mCIDE values present",
+          "details": {
+            "column": "mode_category",
+            "found_values": 7,
+            "expected_values": 9,
+            "coverage_percent": 77.78,
+            "atomic_count": 7
+          }
+        },
+        {
+          "message": "Column 'tracheostomy': 2/2 mCIDE values present",
+          "details": {
+            "column": "tracheostomy",
+            "found_values": 2,
+            "expected_values": 2,
+            "coverage_percent": 100.0,
+            "atomic_count": 2
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "coverage_by_column": {
+          "device_category": {
+            "expected_values": 11,
+            "found_values": 7,
+            "missing_values": [
+              "hfnc",
+              "trach_collar",
+              "t_piece",
+              "blow_by"
+            ],
+            "coverage_percent": 63.64
+          },
+          "mode_category": {
+            "expected_values": 9,
+            "found_values": 7,
+            "missing_values": [
+              "avaps",
+              "aprv"
+            ],
+            "coverage_percent": 77.78
+          },
+          "tracheostomy": {
+            "expected_values": 2,
+            "found_values": 2,
+            "missing_values": [],
+            "coverage_percent": 100.0
+          }
+        }
+      },
+      "atomic_total": 22,
+      "atomic_passed": 16
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "respiratory_support<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "1134/2174 hospitalization_id values in hospitalization not found in respiratory_support (47.8% coverage)",
+          "details": {
+            "orphan_count": 1134,
+            "coverage_percent": 47.84,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 47.84,
+        "forward_orphan_ids": 1134,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 1040
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'fio2_set': 163/28221 values (0.6%) outside range [0.21, 1.0]",
+          "details": {
+            "column": "fio2_set",
+            "percent": 0.58
+          }
+        },
+        {
+          "message": "Column 'lpm_set': 61/11371 values (0.5%) outside range [0.0, 60.0]",
+          "details": {
+            "column": "lpm_set",
+            "percent": 0.54
+          }
+        },
+        {
+          "message": "Column 'tidal_volume_set': 447/11375 values (3.9%) outside range [100.0, 3000.0]",
+          "details": {
+            "column": "tidal_volume_set",
+            "percent": 3.93
+          }
+        },
+        {
+          "message": "Column 'resp_rate_set': 1/10576 values (0.0%) outside range [0, 200]",
+          "details": {
+            "column": "resp_rate_set",
+            "percent": 0.01
+          }
+        },
+        {
+          "message": "Column 'pressure_support_set': 4/5412 values (0.1%) outside range [-50.0, 50.0]",
+          "details": {
+            "column": "pressure_support_set",
+            "percent": 0.07
+          }
+        },
+        {
+          "message": "Column 'peep_set': 5/14124 values (0.0%) outside range [0.0, 30.0]",
+          "details": {
+            "column": "peep_set",
+            "percent": 0.04
+          }
+        },
+        {
+          "message": "Column 'tidal_volume_obs': 239/7291 values (3.3%) outside range [100.0, 3000.0]",
+          "details": {
+            "column": "tidal_volume_obs",
+            "percent": 3.28
+          }
+        },
+        {
+          "message": "Column 'resp_rate_obs': 6/31153 values (0.0%) outside range [0, 200]",
+          "details": {
+            "column": "resp_rate_obs",
+            "percent": 0.02
+          }
+        },
+        {
+          "message": "Column 'plateau_pressure_obs': 1/2474 values (0.0%) outside range [0.0, 100.0]",
+          "details": {
+            "column": "plateau_pressure_obs",
+            "percent": 0.04
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_obs': 2/4313 values (0.0%) outside range [-50.0, 100.0]",
+          "details": {
+            "column": "peak_inspiratory_pressure_obs",
+            "percent": 0.05
+          }
+        },
+        {
+          "message": "Column 'minute_vent_obs': 87/3928 values (2.2%) outside range [0.0, 40.0]",
+          "details": {
+            "column": "minute_vent_obs",
+            "percent": 2.21
+          }
+        },
+        {
+          "message": "Column 'mean_airway_pressure_obs': 2/5449 values (0.0%) outside range [0.0, 50.0]",
+          "details": {
+            "column": "mean_airway_pressure_obs",
+            "percent": 0.04
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Column 'pressure_control_set': all 409 values within range [-50.0, 50.0]",
+          "details": {
+            "column": "pressure_control_set",
+            "total": 409,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'flow_rate_set': all 86 values within range [-50.0, 100.0]",
+          "details": {
+            "column": "flow_rate_set",
+            "total": 86,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'peak_inspiratory_pressure_set': all 5 values within range [-50.0, 100.0]",
+          "details": {
+            "column": "peak_inspiratory_pressure_set",
+            "total": 5,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'inspiratory_time_set': all 0 values within range [-1.0, 50.0]",
+          "details": {
+            "column": "inspiratory_time_set",
+            "total": 0,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'peep_obs': all 0 values within range [0.0, 50.0]",
+          "details": {
+            "column": "peep_obs",
+            "total": 0,
+            "atomic_count": 1
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 17,
+        "out_of_range_summary": {
+          "fio2_set": {
+            "total_non_null": 28221,
+            "out_of_range": 163,
+            "out_of_range_percent": 0.58,
+            "below_min": 163,
+            "above_max": 0,
+            "min": 0.21,
+            "max": 1.0
+          },
+          "lpm_set": {
+            "total_non_null": 11371,
+            "out_of_range": 61,
+            "out_of_range_percent": 0.54,
+            "below_min": 0,
+            "above_max": 61,
+            "min": 0.0,
+            "max": 60.0
+          },
+          "tidal_volume_set": {
+            "total_non_null": 11375,
+            "out_of_range": 447,
+            "out_of_range_percent": 3.93,
+            "below_min": 418,
+            "above_max": 29,
+            "min": 100.0,
+            "max": 3000.0
+          },
+          "resp_rate_set": {
+            "total_non_null": 10576,
+            "out_of_range": 1,
+            "out_of_range_percent": 0.01,
+            "below_min": 0,
+            "above_max": 1,
+            "min": 0,
+            "max": 200
+          },
+          "pressure_control_set": {
+            "total_non_null": 409,
+            "out_of_range": 0,
+            "out_of_range_percent": 0.0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": -50.0,
+            "max": 50.0
+          },
+          "pressure_support_set": {
+            "total_non_null": 5412,
+            "out_of_range": 4,
+            "out_of_range_percent": 0.07,
+            "below_min": 0,
+            "above_max": 4,
+            "min": -50.0,
+            "max": 50.0
+          },
+          "flow_rate_set": {
+            "total_non_null": 86,
+            "out_of_range": 0,
+            "out_of_range_percent": 0.0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": -50.0,
+            "max": 100.0
+          },
+          "peak_inspiratory_pressure_set": {
+            "total_non_null": 5,
+            "out_of_range": 0,
+            "out_of_range_percent": 0.0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": -50.0,
+            "max": 100.0
+          },
+          "inspiratory_time_set": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": -1.0,
+            "max": 50.0
+          },
+          "peep_set": {
+            "total_non_null": 14124,
+            "out_of_range": 5,
+            "out_of_range_percent": 0.04,
+            "below_min": 0,
+            "above_max": 5,
+            "min": 0.0,
+            "max": 30.0
+          },
+          "tidal_volume_obs": {
+            "total_non_null": 7291,
+            "out_of_range": 239,
+            "out_of_range_percent": 3.28,
+            "below_min": 215,
+            "above_max": 24,
+            "min": 100.0,
+            "max": 3000.0
+          },
+          "resp_rate_obs": {
+            "total_non_null": 31153,
+            "out_of_range": 6,
+            "out_of_range_percent": 0.02,
+            "below_min": 0,
+            "above_max": 6,
+            "min": 0,
+            "max": 200
+          },
+          "plateau_pressure_obs": {
+            "total_non_null": 2474,
+            "out_of_range": 1,
+            "out_of_range_percent": 0.04,
+            "below_min": 0,
+            "above_max": 1,
+            "min": 0.0,
+            "max": 100.0
+          },
+          "peak_inspiratory_pressure_obs": {
+            "total_non_null": 4313,
+            "out_of_range": 2,
+            "out_of_range_percent": 0.05,
+            "below_min": 0,
+            "above_max": 2,
+            "min": -50.0,
+            "max": 100.0
+          },
+          "peep_obs": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 0.0,
+            "max": 50.0
+          },
+          "minute_vent_obs": {
+            "total_non_null": 3928,
+            "out_of_range": 87,
+            "out_of_range_percent": 2.21,
+            "below_min": 0,
+            "above_max": 87,
+            "min": 0.0,
+            "max": 40.0
+          },
+          "mean_airway_pressure_obs": {
+            "total_non_null": 5449,
+            "out_of_range": 2,
+            "out_of_range_percent": 0.04,
+            "below_min": 0,
+            "above_max": 2,
+            "min": 0.0,
+            "max": 50.0
+          }
+        }
+      },
+      "atomic_total": 17,
+      "atomic_passed": 17
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "device_category: cpap absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "cpap",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 116,
+              "2015": 113
+            }
+          }
+        },
+        {
+          "message": "device_category: face_mask absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "face_mask",
+            "absent_years": [
+              2013,
+              2014
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 0,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "device_category: nasal_cannula absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "nasal_cannula",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 7,
+              "2015": 3
+            }
+          }
+        },
+        {
+          "message": "device_category: nippv absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "nippv",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 4,
+              "2015": 5
+            }
+          }
+        },
+        {
+          "message": "device_category: room_air absent in 2/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "room_air",
+            "absent_years": [
+              2013,
+              2015
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 5,
+              "2015": 0
+            }
+          }
+        },
+        {
+          "message": "mode_category: pressure_control absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "pressure_control",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 7,
+              "2015": 7
+            }
+          }
+        },
+        {
+          "message": "mode_category: prvc absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "prvc",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 5
+            }
+          }
+        },
+        {
+          "message": "mode_category: ps_or_cpap absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "ps_or_cpap",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 162,
+              "2015": 157
+            }
+          }
+        },
+        {
+          "message": "mode_category: simv absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "simv",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "mode_category: volume_support absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "volume_support",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 1
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "device_category: imv present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "imv",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 183,
+              "2015": 168
+            }
+          }
+        },
+        {
+          "message": "device_category: other present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "device_category",
+            "value": "other",
+            "yearly_counts": {
+              "2013": 7,
+              "2014": 460,
+              "2015": 496
+            }
+          }
+        },
+        {
+          "message": "mode_category: acvc present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "acvc",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 173,
+              "2015": 153
+            }
+          }
+        },
+        {
+          "message": "mode_category: other present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "mode_category",
+            "value": "other",
+            "yearly_counts": {
+              "2013": 7,
+              "2014": 462,
+              "2015": 503
+            }
+          }
+        },
+        {
+          "message": "tracheostomy: 0 present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "tracheostomy",
+            "value": "0",
+            "yearly_counts": {
+              "2013": 8,
+              "2014": 506,
+              "2015": 542
+            }
+          }
+        },
+        {
+          "message": "tracheostomy: 1 present in 2/3 years (2013-2015)",
+          "details": {
+            "column": "tracheostomy",
+            "value": "1",
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 1,
+              "2015": 1
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "yearly_distributions": {
+          "device_category": {
+            "2013": {
+              "imv": 3,
+              "other": 7
+            },
+            "2014": {
+              "cpap": 116,
+              "imv": 183,
+              "nasal_cannula": 7,
+              "nippv": 4,
+              "other": 460,
+              "room_air": 5
+            },
+            "2015": {
+              "cpap": 113,
+              "face_mask": 2,
+              "imv": 168,
+              "nasal_cannula": 3,
+              "nippv": 5,
+              "other": 496
+            }
+          },
+          "mode_category": {
+            "2013": {
+              "acvc": 3,
+              "other": 7
+            },
+            "2014": {
+              "acvc": 173,
+              "other": 462,
+              "pressure_control": 7,
+              "prvc": 1,
+              "ps_or_cpap": 162,
+              "simv": 1,
+              "volume_support": 1
+            },
+            "2015": {
+              "acvc": 153,
+              "other": 503,
+              "pressure_control": 7,
+              "prvc": 5,
+              "ps_or_cpap": 157,
+              "simv": 1,
+              "volume_support": 1
+            }
+          },
+          "tracheostomy": {
+            "2013": {
+              "0": 8
+            },
+            "2014": {
+              "0": 506,
+              "1": 1
+            },
+            "2015": {
+              "0": 542,
+              "1": 1
+            }
+          }
+        },
+        "missing_in_years": {
+          "device_category": {
+            "nippv": [
+              2013
+            ],
+            "nasal_cannula": [
+              2013
+            ],
+            "face_mask": [
+              2013,
+              2014
+            ],
+            "cpap": [
+              2013
+            ],
+            "room_air": [
+              2013,
+              2015
+            ]
+          },
+          "mode_category": {
+            "pressure_control": [
+              2013
+            ],
+            "volume_support": [
+              2013
+            ],
+            "ps_or_cpap": [
+              2013
+            ],
+            "simv": [
+              2013
+            ],
+            "prvc": [
+              2013
+            ]
+          },
+          "tracheostomy": {
+            "1": [
+              2013
+            ]
+          }
+        },
+        "monthly_trends": {
+          "device_category": [
+            {
+              "month_year": "2013-12",
+              "device_category": "imv",
+              "n": 3
+            },
+            {
+              "month_year": "2013-12",
+              "device_category": "other",
+              "n": 7
+            },
+            {
+              "month_year": "2014-01",
+              "device_category": "cpap",
+              "n": 116
+            },
+            {
+              "month_year": "2014-01",
+              "device_category": "imv",
+              "n": 180
+            },
+            {
+              "month_year": "2014-01",
+              "device_category": "nasal_cannula",
+              "n": 7
+            },
+            {
+              "month_year": "2014-01",
+              "device_category": "nippv",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "device_category": "other",
+              "n": 451
+            },
+            {
+              "month_year": "2014-01",
+              "device_category": "room_air",
+              "n": 5
+            },
+            {
+              "month_year": "2014-02",
+              "device_category": "cpap",
+              "n": 4
+            },
+            {
+              "month_year": "2014-02",
+              "device_category": "imv",
+              "n": 6
+            },
+            {
+              "month_year": "2014-02",
+              "device_category": "other",
+              "n": 9
+            },
+            {
+              "month_year": "2014-12",
+              "device_category": "imv",
+              "n": 2
+            },
+            {
+              "month_year": "2014-12",
+              "device_category": "other",
+              "n": 9
+            },
+            {
+              "month_year": "2015-01",
+              "device_category": "cpap",
+              "n": 113
+            },
+            {
+              "month_year": "2015-01",
+              "device_category": "face_mask",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "device_category": "imv",
+              "n": 168
+            },
+            {
+              "month_year": "2015-01",
+              "device_category": "nasal_cannula",
+              "n": 3
+            },
+            {
+              "month_year": "2015-01",
+              "device_category": "nippv",
+              "n": 5
+            },
+            {
+              "month_year": "2015-01",
+              "device_category": "other",
+              "n": 496
+            },
+            {
+              "month_year": "2015-02",
+              "device_category": "cpap",
+              "n": 1
+            },
+            {
+              "month_year": "2015-02",
+              "device_category": "imv",
+              "n": 2
+            },
+            {
+              "month_year": "2015-02",
+              "device_category": "other",
+              "n": 7
+            },
+            {
+              "month_year": "2015-03",
+              "device_category": "other",
+              "n": 1
+            }
+          ],
+          "mode_category": [
+            {
+              "month_year": "2013-12",
+              "mode_category": "acvc",
+              "n": 3
+            },
+            {
+              "month_year": "2013-12",
+              "mode_category": "other",
+              "n": 7
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "acvc",
+              "n": 171
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "other",
+              "n": 453
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "pressure_control",
+              "n": 7
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "prvc",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "ps_or_cpap",
+              "n": 161
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "simv",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "mode_category": "volume_support",
+              "n": 1
+            },
+            {
+              "month_year": "2014-02",
+              "mode_category": "acvc",
+              "n": 3
+            },
+            {
+              "month_year": "2014-02",
+              "mode_category": "other",
+              "n": 9
+            },
+            {
+              "month_year": "2014-02",
+              "mode_category": "pressure_control",
+              "n": 1
+            },
+            {
+              "month_year": "2014-02",
+              "mode_category": "ps_or_cpap",
+              "n": 6
+            },
+            {
+              "month_year": "2014-12",
+              "mode_category": "acvc",
+              "n": 2
+            },
+            {
+              "month_year": "2014-12",
+              "mode_category": "other",
+              "n": 9
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "acvc",
+              "n": 153
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "other",
+              "n": 503
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "pressure_control",
+              "n": 7
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "prvc",
+              "n": 5
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "ps_or_cpap",
+              "n": 157
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "simv",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "mode_category": "volume_support",
+              "n": 1
+            },
+            {
+              "month_year": "2015-02",
+              "mode_category": "acvc",
+              "n": 2
+            },
+            {
+              "month_year": "2015-02",
+              "mode_category": "other",
+              "n": 7
+            },
+            {
+              "month_year": "2015-02",
+              "mode_category": "ps_or_cpap",
+              "n": 2
+            },
+            {
+              "month_year": "2015-03",
+              "mode_category": "other",
+              "n": 1
+            }
+          ],
+          "tracheostomy": [
+            {
+              "month_year": "2013-12",
+              "tracheostomy": 0,
+              "n": 8
+            },
+            {
+              "month_year": "2014-01",
+              "tracheostomy": 0,
+              "n": 495
+            },
+            {
+              "month_year": "2014-02",
+              "tracheostomy": 0,
+              "n": 11
+            },
+            {
+              "month_year": "2014-12",
+              "tracheostomy": 0,
+              "n": 10
+            },
+            {
+              "month_year": "2014-12",
+              "tracheostomy": 1,
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "tracheostomy": 0,
+              "n": 542
+            },
+            {
+              "month_year": "2015-01",
+              "tracheostomy": 1,
+              "n": 1
+            },
+            {
+              "month_year": "2015-02",
+              "tracheostomy": 0,
+              "n": 7
+            },
+            {
+              "month_year": "2015-03",
+              "tracheostomy": 0,
+              "n": 1
+            }
+          ]
+        }
+      },
+      "atomic_total": 16,
+      "atomic_passed": 16
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "respiratory_support",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No duplicate composite keys found",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "recorded_dttm"
+        ],
+        "total_records": 56406,
+        "unique_records": 56406,
+        "duplicate_records": 0,
+        "duplicate_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "respiratory_support",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'recorded_dttm': 3523/56406 records (6.2%) outside admission-to-discharge window (396 before admission, 3127 after discharge)",
+          "details": {
+            "column": "recorded_dttm",
+            "before_admission": 396,
+            "after_discharge": 3127,
+            "percent": 6.25
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "recorded_dttm"
+        ],
+        "violations_by_column": {
+          "recorded_dttm": {
+            "total_joined": 56406,
+            "before_admission": 396,
+            "after_discharge": 3127,
+            "violation_count": 3523,
+            "violation_percent": 6.25
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1040,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "recorded_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 27530,
+      "min": "2013-12-31 20:00",
+      "max": "2015-03-13 01:10"
+    },
+    {
+      "column": "device_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "device_id",
+      "dtype": "VARCHAR",
+      "null_count": 56406,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "device_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "vent_brand_name",
+      "dtype": "INTEGER",
+      "null_count": 56406,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "mode_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "mode_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "tracheostomy",
+      "dtype": "INTEGER",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": "0",
+      "max": "1"
+    },
+    {
+      "column": "fio2_set",
+      "dtype": "FLOAT",
+      "null_count": 28185,
+      "null_pct": 50.0,
+      "unique": 71,
+      "min": "0.0",
+      "max": "1.0"
+    },
+    {
+      "column": "lpm_set",
+      "dtype": "FLOAT",
+      "null_count": 45035,
+      "null_pct": 79.8,
+      "unique": 43,
+      "min": "0.0",
+      "max": "100.0"
+    },
+    {
+      "column": "tidal_volume_set",
+      "dtype": "FLOAT",
+      "null_count": 45031,
+      "null_pct": 79.8,
+      "unique": 79,
+      "min": "0.0",
+      "max": "800000.0"
+    },
+    {
+      "column": "resp_rate_set",
+      "dtype": "FLOAT",
+      "null_count": 45830,
+      "null_pct": 81.3,
+      "unique": 37,
+      "min": "0.0",
+      "max": "840.0"
+    },
+    {
+      "column": "pressure_control_set",
+      "dtype": "FLOAT",
+      "null_count": 55997,
+      "null_pct": 99.3,
+      "unique": 17,
+      "min": "0.0",
+      "max": "30.0"
+    },
+    {
+      "column": "pressure_support_set",
+      "dtype": "FLOAT",
+      "null_count": 50994,
+      "null_pct": 90.4,
+      "unique": 23,
+      "min": "0.0",
+      "max": "572.0"
+    },
+    {
+      "column": "flow_rate_set",
+      "dtype": "FLOAT",
+      "null_count": 56320,
+      "null_pct": 99.8,
+      "unique": 4,
+      "min": "49.0",
+      "max": "70.0"
+    },
+    {
+      "column": "peak_inspiratory_pressure_set",
+      "dtype": "FLOAT",
+      "null_count": 56401,
+      "null_pct": 100.0,
+      "unique": 3,
+      "min": "10.0",
+      "max": "15.0"
+    },
+    {
+      "column": "inspiratory_time_set",
+      "dtype": "FLOAT",
+      "null_count": 56406,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "peep_set",
+      "dtype": "FLOAT",
+      "null_count": 42282,
+      "null_pct": 75.0,
+      "unique": 76,
+      "min": "0.0",
+      "max": "500.0"
+    },
+    {
+      "column": "tidal_volume_obs",
+      "dtype": "FLOAT",
+      "null_count": 49115,
+      "null_pct": 87.1,
+      "unique": 792,
+      "min": "0.0",
+      "max": "1092000.0"
+    },
+    {
+      "column": "resp_rate_obs",
+      "dtype": "FLOAT",
+      "null_count": 25253,
+      "null_pct": 44.8,
+      "unique": 89,
+      "min": "0.0",
+      "max": "340.0"
+    },
+    {
+      "column": "plateau_pressure_obs",
+      "dtype": "FLOAT",
+      "null_count": 53932,
+      "null_pct": 95.6,
+      "unique": 94,
+      "min": "0.0",
+      "max": "120.0"
+    },
+    {
+      "column": "peak_inspiratory_pressure_obs",
+      "dtype": "FLOAT",
+      "null_count": 52093,
+      "null_pct": 92.4,
+      "unique": 143,
+      "min": "0.0",
+      "max": "191.0"
+    },
+    {
+      "column": "peep_obs",
+      "dtype": "FLOAT",
+      "null_count": 56406,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "minute_vent_obs",
+      "dtype": "FLOAT",
+      "null_count": 52478,
+      "null_pct": 93.0,
+      "unique": 688,
+      "min": "0.0",
+      "max": "753.0"
+    },
+    {
+      "column": "mean_airway_pressure_obs",
+      "dtype": "FLOAT",
+      "null_count": 50957,
+      "null_pct": 90.3,
+      "unique": 135,
+      "min": "0.0",
+      "max": "113.0"
+    }
+  ],
+  "total_rows": 56406
+}

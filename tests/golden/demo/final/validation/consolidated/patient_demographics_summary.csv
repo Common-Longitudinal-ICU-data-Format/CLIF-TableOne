@@ -1,0 +1,12 @@
+Metric,Value
+Total Patients,"1,841"
+Sex - male,"1,083 (58.8%)"
+Sex - female,755 (41.0%)
+Sex - unknown,3 (0.2%)
+Race - white,"1,460 (79.3%)"
+Race - black_or_african_american,160 (8.7%)
+Race - unknown,97 (5.3%)
+Ethnicity - non_hispanic,"1,721 (93.5%)"
+Ethnicity - hispanic,91 (4.9%)
+Ethnicity - unknown,29 (1.6%)
+Deaths,0 (0.0%)
