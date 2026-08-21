@@ -107,11 +107,11 @@ class CLIAnalysisRunner:
                 validation_results = analyzer.validate(tables=None, hosp_years=self._hosp_years)
 
                 # Inject per-column data profile stats
-                if analyzer.table is not None and hasattr(analyzer.table, 'df') and analyzer.table.df is not None:
-                    from modules.cli.pdf_generator import compute_table_stats
-                    validation_results['total_rows'] = len(analyzer.table.df)
-                    validation_results['table_stats'] = compute_table_stats(
-                        analyzer.table.df, analyzer.table.schema
+                if analyzer.table is not None:
+                    from modules.utils.polars_stats import table_stats
+                    validation_results['total_rows'] = analyzer.table.row_count()
+                    validation_results['table_stats'] = table_stats(
+                        analyzer.table.data, analyzer.table.schema, analyzer.table.row_count()
                     )
 
                 result['validation'] = validation_results

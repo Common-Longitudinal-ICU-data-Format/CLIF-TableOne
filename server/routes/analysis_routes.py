@@ -41,14 +41,11 @@ def _build_analyzer(table_name: str, config: dict):
 
 def _inject_table_stats(validation_results, analyzer):
     """Add total_rows and table_stats to validation results."""
-    if (validation_results
-            and analyzer.table is not None
-            and hasattr(analyzer.table, 'df')
-            and analyzer.table.df is not None):
-        from modules.cli.pdf_generator import compute_table_stats
-        validation_results['total_rows'] = len(analyzer.table.df)
-        validation_results['table_stats'] = compute_table_stats(
-            analyzer.table.df, analyzer.table.schema,
+    if validation_results and analyzer.table is not None:
+        from modules.utils.polars_stats import table_stats
+        validation_results['total_rows'] = analyzer.table.row_count()
+        validation_results['table_stats'] = table_stats(
+            analyzer.table.data, analyzer.table.schema, analyzer.table.row_count(),
         )
 
 
@@ -157,9 +154,7 @@ def _run_bulk_analysis(task_id: str, config: dict,
         try:
             analyzer = _build_analyzer(table_name, config)
 
-            if (analyzer.table is None
-                    or not hasattr(analyzer.table, 'df')
-                    or analyzer.table.df is None):
+            if analyzer.table is None:
                 tasks = session.get("tasks") or {}
                 tasks[task_id]["results"]["skipped"].append(table_name)
                 session.set("tasks", tasks)
