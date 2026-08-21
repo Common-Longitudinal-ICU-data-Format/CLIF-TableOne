@@ -2274,7 +2274,7 @@
                 "count": 31
               },
               {
-                "reference_unit": "mIU/mL",
+                "reference_unit": "MlU/ML",
                 "expected_units": [
                   "milli-iu/l",
                   "milliunits per liter",
@@ -2287,7 +2287,7 @@
                 "count": 3
               },
               {
-                "reference_unit": "MlU/ML",
+                "reference_unit": "mIU/mL",
                 "expected_units": [
                   "milli-iu/l",
                   "milliunits per liter",
@@ -2313,6 +2313,19 @@
                 "count": 2
               },
               {
+                "reference_unit": "u[IU]/mL",
+                "expected_units": [
+                  "milli-iu/l",
+                  "milliunits per liter",
+                  "milliunits per litre",
+                  "miu per l",
+                  "miu/l",
+                  "uiu/ml",
+                  "\u03bciu/ml"
+                ],
+                "count": 1
+              },
+              {
                 "reference_unit": "UIUML",
                 "expected_units": [
                   "milli-iu/l",
@@ -2327,19 +2340,6 @@
               },
               {
                 "reference_unit": "MICRO IU/ML",
-                "expected_units": [
-                  "milli-iu/l",
-                  "milliunits per liter",
-                  "milliunits per litre",
-                  "miu per l",
-                  "miu/l",
-                  "uiu/ml",
-                  "\u03bciu/ml"
-                ],
-                "count": 1
-              },
-              {
-                "reference_unit": "u[IU]/mL",
                 "expected_units": [
                   "milli-iu/l",
                   "milliunits per liter",
@@ -14587,7 +14587,7 @@
     },
     {
       "column": "lab_order_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 409714,
       "null_pct": 100.0,
       "unique": 0,
@@ -14650,7 +14650,7 @@
     },
     {
       "column": "lab_specimen_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 409714,
       "null_pct": 100.0,
       "unique": 0,
@@ -14668,7 +14668,7 @@
     },
     {
       "column": "lab_loinc_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 409714,
       "null_pct": 100.0,
       "unique": 0,
@@ -14677,7 +14677,7 @@
     },
     {
       "column": "loinc_version",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 409714,
       "null_pct": 100.0,
       "unique": 0,

@@ -1,8 +1,7 @@
 {
   "data_info": {
     "row_count": 2174,
-    "unique_hospitalizations": 2174,
-    "unique_patients": 1841,
+    "column_count": 18,
     "columns": [
       "patient_id",
       "hospitalization_id",
@@ -23,7 +22,8 @@
       "county_code",
       "fips_version"
     ],
-    "column_count": 18,
+    "unique_hospitalizations": 2174,
+    "unique_patients": 1841,
     "first_admission_year": 2014,
     "last_admission_year": 2015
   },

@@ -2844,17 +2844,17 @@
         },
         "missing_in_years": {
           "med_category": {
-            "vecuronium": [
-              2015
+            "sodium_bicarbonate": [
+              2014
             ],
             "dextrose_5_water": [
               2014
             ],
-            "sodium_bicarbonate": [
-              2014
-            ],
             "alteplase": [
               2014
+            ],
+            "vecuronium": [
+              2015
             ]
           }
         },
@@ -4100,7 +4100,7 @@
     },
     {
       "column": "rx_norm_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 36347,
       "null_pct": 100.0,
       "unique": 0,
@@ -4118,7 +4118,7 @@
     },
     {
       "column": "volume_infusion_rate_unit",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 36347,
       "null_pct": 100.0,
       "unique": 0,
@@ -4127,7 +4127,7 @@
     },
     {
       "column": "mar_action_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 36347,
       "null_pct": 100.0,
       "unique": 0,

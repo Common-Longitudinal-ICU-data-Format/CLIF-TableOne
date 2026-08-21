@@ -1,8 +1,7 @@
 {
   "data_info": {
     "row_count": 2520,
-    "unique_hospitalizations": 2174,
-    "unique_locations": 1,
+    "column_count": 10,
     "columns": [
       "hospitalization_id",
       "hospital_id",
@@ -15,7 +14,8 @@
       "room_id",
       "bed_id"
     ],
-    "column_count": 10,
+    "unique_hospitalizations": 2174,
+    "unique_locations": 1,
     "first_event_year": 2013,
     "last_event_year": 2015,
     "icu_hospitalizations": 2174,

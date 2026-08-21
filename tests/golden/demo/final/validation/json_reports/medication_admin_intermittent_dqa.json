@@ -6088,69 +6088,69 @@
         },
         "missing_in_years": {
           "med_category": {
+            "quetiapine": [
+              2013
+            ],
             "rocuronium": [
               2013
             ],
-            "nystatin": [
+            "losartan": [
               2013
             ],
-            "azithromycin": [
+            "hydrocortisone": [
               2013
             ],
-            "quetiapine": [
+            "meropenem": [
               2013
             ],
             "cisatracurium": [
               2013,
               2014
             ],
-            "meropenem": [
-              2013
-            ],
-            "phosphate_repletion": [
+            "cefepime": [
               2013
             ],
             "prednisone": [
               2013
             ],
-            "hydrocortisone": [
+            "promethazine": [
+              2013
+            ],
+            "nystatin": [
+              2013
+            ],
+            "succinylcholine": [
+              2013
+            ],
+            "alteplase": [
+              2013
+            ],
+            "azithromycin": [
+              2013
+            ],
+            "phosphate_repletion": [
+              2013
+            ],
+            "iohexol": [
+              2013
+            ],
+            "etomidate": [
+              2013
+            ],
+            "ciprofloxacin": [
+              2015
+            ],
+            "oxycodone": [
+              2013
+            ],
+            "haloperidol": [
               2013
             ],
             "clindamycin": [
               2013,
               2014
             ],
-            "promethazine": [
-              2013
-            ],
-            "ciprofloxacin": [
-              2015
-            ],
-            "haloperidol": [
-              2013
-            ],
-            "losartan": [
-              2013
-            ],
-            "iohexol": [
-              2013
-            ],
-            "oxycodone": [
-              2013
-            ],
-            "succinylcholine": [
-              2013
-            ],
-            "etomidate": [
-              2013
-            ],
             "diazepam": [
-              2013
-            ],
-            "alteplase": [
-              2013
-            ],
-            "cefepime": [
               2013
             ]
           },
@@ -7649,7 +7649,7 @@
     },
     {
       "column": "med_dose_unit",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 14680,
       "null_pct": 100.0,
       "unique": 0,
@@ -7658,7 +7658,7 @@
     },
     {
       "column": "rx_norm_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 14680,
       "null_pct": 100.0,
       "unique": 0,
@@ -7667,7 +7667,7 @@
     },
     {
       "column": "mar_action_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 14680,
       "null_pct": 100.0,
       "unique": 0,

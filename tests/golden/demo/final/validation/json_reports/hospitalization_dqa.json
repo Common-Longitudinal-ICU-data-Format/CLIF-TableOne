@@ -1099,7 +1099,7 @@
     },
     {
       "column": "zipcode_nine_digit",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1108,7 +1108,7 @@
     },
     {
       "column": "zipcode_five_digit",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1117,7 +1117,7 @@
     },
     {
       "column": "census_block_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1126,7 +1126,7 @@
     },
     {
       "column": "census_block_group_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1135,7 +1135,7 @@
     },
     {
       "column": "census_tract",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1144,7 +1144,7 @@
     },
     {
       "column": "state_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1153,7 +1153,7 @@
     },
     {
       "column": "county_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,
@@ -1162,7 +1162,7 @@
     },
     {
       "column": "fips_version",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 2174,
       "null_pct": 100.0,
       "unique": 0,

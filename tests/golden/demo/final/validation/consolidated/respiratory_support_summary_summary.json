@@ -3,10 +3,10 @@
     "row_count": 56406,
     "column_count": 26,
     "unique_hospitalizations": 1040,
-    "first_recording_year": 2013,
-    "last_recording_year": 2015,
     "unique_device_types": 7,
-    "unique_ventilation_modes": 7
+    "unique_ventilation_modes": 7,
+    "first_recording_year": 2013,
+    "last_recording_year": 2015
   },
   "missingness": {
     "total_rows": 56406,

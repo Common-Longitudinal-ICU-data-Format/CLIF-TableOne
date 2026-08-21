@@ -485,10 +485,10 @@
         },
         "missing_in_years": {
           "code_status_category": {
-            "dnr": [
+            "and": [
               2013
             ],
-            "and": [
+            "dnr": [
               2013
             ]
           }

@@ -16,7 +16,7 @@
       "counts": [],
       "percentages": [],
       "missing_count": 0,
-      "missing_percentage": 0,
+      "missing_percentage": 0.0,
       "unique_values": 0,
       "total_rows": 0
     }

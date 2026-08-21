@@ -3,9 +3,9 @@
     "row_count": 5263077,
     "column_count": 7,
     "unique_hospitalizations": 2167,
+    "unique_vital_types": 10,
     "first_recording_year": 2013,
-    "last_recording_year": 2015,
-    "unique_vital_types": 10
+    "last_recording_year": 2015
   },
   "missingness": {
     "total_rows": 5263077,

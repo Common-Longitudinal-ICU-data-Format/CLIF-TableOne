@@ -678,12 +678,6 @@
         },
         "missing_in_years": {
           "vital_category": {
-            "temp_c": [
-              2013
-            ],
-            "intracranial_pressure": [
-              2013
-            ],
             "sbp": [
               2013
             ],
@@ -691,6 +685,12 @@
               2013
             ],
             "dbp": [
+              2013
+            ],
+            "intracranial_pressure": [
+              2013
+            ],
+            "temp_c": [
               2013
             ]
           }

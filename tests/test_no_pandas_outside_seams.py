@@ -20,20 +20,9 @@ SCAN_ROOTS = ["modules", "server", "run_project.py", "run_tableone_ward.py",
 # Files currently using pandas. Remove an entry as soon as its file is ported.
 ALLOWLIST = {
     # --- validation pipeline (M1/M2) ---
-    "modules/tables/adt_analysis.py",
-    "modules/tables/code_status_analysis.py",
-    "modules/tables/crrt_therapy_analysis.py",
-    "modules/tables/hospital_diagnosis_analysis.py",
-    "modules/tables/hospitalization_analysis.py",
-    "modules/tables/medication_admin_continuous_analysis.py",
-    "modules/tables/medication_admin_intermittent_analysis.py",
-    "modules/tables/patient_analysis.py",
     "modules/utils/clif_loader.py",
-    "modules/utils/distributions.py",
-    "modules/utils/missingness.py",
     "modules/utils/outlier_handling.py",
     "modules/utils/categorical_numeric_viz.py",
-    "server/routes/summary_routes.py",
     # --- tableone generator (M3+) ---
     "modules/sofa/calculator.py",
     "modules/strata.py",

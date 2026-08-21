@@ -187,3 +187,68 @@ def table_stats(lf: pl.LazyFrame, schema: dict, total_rows: int | None = None) -
         'min': fmt(c, row.get(f'{c}__min')),
         'max': fmt(c, row.get(f'{c}__max')),
     } for c in names]
+
+
+def moment_stats(lf: pl.LazyFrame, expr: pl.Expr) -> dict[str, Any] | None:
+    """count/mean/std/min/q1/median/q3/max of a numeric expression (nulls dropped); None if empty."""
+    e = expr.drop_nulls()
+    row = collect(lf.select(
+        e.count().alias('count'), e.mean().alias('mean'), e.std().alias('std'), e.min().alias('min'),
+        e.quantile(0.25, 'linear').alias('q1'), e.median().alias('median'),
+        e.quantile(0.75, 'linear').alias('q3'), e.max().alias('max'),
+    )).row(0, named=True)
+    if not row['count']:
+        return None
+    return {'count': int(row['count']), **{k: float(row[k]) for k in ('mean', 'std', 'min', 'q1', 'median', 'q3', 'max')}}
+
+
+def age_distribution(lf: pl.LazyFrame, column: str = 'age_at_admission') -> dict[str, Any]:
+    if column not in lf.collect_schema().names():
+        return {'error': f'{column} column not found'}
+    stats = moment_stats(lf, pl.col(column))
+    if stats is None:
+        return {'error': 'No age data available'}
+    row = collect(lf.select((pl.col(column) >= 18).sum().alias('adult'), (pl.col(column) < 18).sum().alias('ped'))).row(0)
+    return {**stats, 'adult_count': int(row[0]), 'pediatric_count': int(row[1])}
+
+
+def length_of_stay(lf: pl.LazyFrame, start: str = 'admission_dttm', end: str = 'discharge_dttm') -> dict[str, Any]:
+    cols = lf.collect_schema().names()
+    if start not in cols or end not in cols:
+        return {'error': 'Required datetime columns not found'}
+    days = (pl.col(end) - pl.col(start)).dt.total_seconds() / 86400
+    stats = moment_stats(lf, pl.when(pl.col(start).is_not_null() & pl.col(end).is_not_null()).then(days))
+    return stats if stats is not None else {'error': 'No valid datetime data available'}
+
+
+def numeric_distribution(lf: pl.LazyFrame, column: str, total_rows: int | None = None) -> dict[str, Any]:
+    """Rounded (2 dp) summary + missingness for a numeric column."""
+    if column not in lf.collect_schema().names():
+        return {'error': f'Column {column} not found'}
+    if total_rows is None:
+        total_rows = collect(lf.select(pl.len())).item()
+    stats = moment_stats(lf, pl.col(column))
+    missing = total_rows - (stats['count'] if stats else 0)
+    if stats is None:
+        return {'missing_count': int(missing), 'missing_percentage': 100.0, 'error': 'No valid numeric values'}
+    return {
+        'mean': round(stats['mean'], 2), 'median': round(stats['median'], 2), 'std': round(stats['std'], 2),
+        'min': round(stats['min'], 2), 'max': round(stats['max'], 2),
+        'q25': round(stats['q1'], 2), 'q75': round(stats['q3'], 2),
+        'missing_count': int(missing),
+        'missing_percentage': round(missing / total_rows * 100, 2) if total_rows else 0,
+        'total_rows': total_rows,
+    }
+
+
+def year_distribution(lf: pl.LazyFrame, dttm_col: str) -> dict[str, Any]:
+    """``{'years': [...ascending], 'counts': [...], 'total': non-null count}``."""
+    years = collect(lf.select(_year(dttm_col).alias('year')).drop_nulls().group_by('year').len().sort('year'))
+    return {'years': years['year'].to_list(), 'counts': years['len'].to_list(), 'total': int(years['len'].sum())}
+
+
+def year_range(lf: pl.LazyFrame, dttm_col: str) -> dict[str, Any]:
+    """``{'first_year', 'last_year', 'duration_years'}`` (None/0 when the column is all null)."""
+    first, last = collect(lf.select(_year(dttm_col).min().alias('f'), _year(dttm_col).max().alias('l'))).row(0)
+    return {'first_year': first, 'last_year': last,
+            'duration_years': (last - first + 1) if first is not None and last is not None else 0}

@@ -1,7 +1,7 @@
 {
   "data_info": {
     "row_count": 1841,
-    "unique_patients": 1841,
+    "column_count": 12,
     "columns": [
       "patient_id",
       "race_name",
@@ -16,8 +16,8 @@
       "language_category",
       "language_interpreter"
     ],
-    "has_death_records": "0",
-    "column_count": 12
+    "unique_patients": 1841,
+    "has_death_records": 0
   },
   "missingness": {
     "total_rows": 1841,

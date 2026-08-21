@@ -1,9 +1,6 @@
 {
   "data_info": {
     "row_count": 14680,
-    "unique_hospitalizations": 1423,
-    "unique_med_categories": 43,
-    "unique_groups": 10,
     "column_count": 15,
     "columns": [
       "hospitalization_id",
@@ -22,6 +19,9 @@
       "mar_action_category",
       "mar_action_group"
     ],
+    "unique_hospitalizations": 1423,
+    "unique_med_categories": 43,
+    "unique_groups": 10,
     "first_admin_year": 2013,
     "last_admin_year": 2015,
     "duration_years": 3,
@@ -197,13 +197,13 @@
               "hospitalization_count": 79,
               "administration_count": 143
             },
-            "metronidazole": {
-              "hospitalization_count": 54,
-              "administration_count": 81
-            },
             "azithromycin": {
               "hospitalization_count": 54,
               "administration_count": 78
+            },
+            "metronidazole": {
+              "hospitalization_count": 54,
+              "administration_count": 81
             },
             "cefepime": {
               "hospitalization_count": 29,

@@ -1,15 +1,15 @@
 {
   "data_info": {
     "row_count": 2967,
-    "unique_patients": 1748,
-    "unique_code_statuses": 5,
+    "column_count": 4,
     "columns": [
       "patient_id",
       "start_dttm",
       "code_status_name",
       "code_status_category"
     ],
-    "column_count": 4,
+    "unique_patients": 1748,
+    "unique_code_statuses": 5,
     "first_year": 2013,
     "last_year": 2015,
     "duration_years": 3

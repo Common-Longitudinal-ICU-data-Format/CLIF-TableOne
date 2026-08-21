@@ -1,9 +1,6 @@
 {
   "data_info": {
     "row_count": 36347,
-    "unique_hospitalizations": 689,
-    "unique_med_categories": 41,
-    "unique_groups": 10,
     "column_count": 17,
     "columns": [
       "hospitalization_id",
@@ -24,9 +21,12 @@
       "mar_action_category",
       "mar_action_group"
     ],
-    "first_admin_year": 2013,
+    "unique_hospitalizations": 689,
+    "unique_med_categories": 41,
+    "unique_groups": 10,
+    "first_admin_year": 2014,
     "last_admin_year": 2015,
-    "duration_years": 3,
+    "duration_years": 2,
     "med_group_distribution": {
       "vasoactives": 246,
       "cardiac": 241,
@@ -35,8 +35,8 @@
       "anticoagulation": 94,
       "gastrointestinal": 53,
       "fluids_electrolytes": 41,
-      "others": 19,
       "diuretics": 19,
+      "others": 19,
       "paralytics": 3
     }
   },
@@ -192,13 +192,13 @@
               "hospitalization_count": 11,
               "administration_count": 82
             },
-            "labetalol": {
-              "hospitalization_count": 5,
-              "administration_count": 64
-            },
             "esmolol": {
               "hospitalization_count": 5,
               "administration_count": 104
+            },
+            "labetalol": {
+              "hospitalization_count": 5,
+              "administration_count": 64
             },
             "lidocaine": {
               "hospitalization_count": 4,
@@ -313,6 +313,21 @@
             }
           }
         },
+        "diuretics": {
+          "hospitalization_count": 19,
+          "administration_count": 301,
+          "percentage_of_hospitalizations": 2.76,
+          "medications": {
+            "furosemide": {
+              "hospitalization_count": 10,
+              "administration_count": 132
+            },
+            "bumetanide": {
+              "hospitalization_count": 9,
+              "administration_count": 169
+            }
+          }
+        },
         "others": {
           "hospitalization_count": 19,
           "administration_count": 87,
@@ -329,21 +344,6 @@
             "alteplase": {
               "hospitalization_count": 3,
               "administration_count": 27
-            }
-          }
-        },
-        "diuretics": {
-          "hospitalization_count": 19,
-          "administration_count": 301,
-          "percentage_of_hospitalizations": 2.76,
-          "medications": {
-            "furosemide": {
-              "hospitalization_count": 10,
-              "administration_count": 132
-            },
-            "bumetanide": {
-              "hospitalization_count": 9,
-              "administration_count": 169
             }
           }
         },
@@ -364,7 +364,392 @@
         }
       }
     },
-    "dose_statistics": "         Medication        Unit  Count  Min  ...  Median      Q1      Q3    StdDev\n0        amiodarone      mg/min    585  0.0  ...    0.50    0.50    0.51      1.64\n1        bumetanide       mg/hr     59  0.0  ...    1.00    0.65    1.00      0.33\n2     cisatracurium  mcg/kg/min    287  0.0  ...    5.50    5.00    6.00      1.27\n3   dexmedetomidine   mcg/kg/hr    657  0.0  ...    0.50    0.19    0.70      0.39\n4         diltiazem       mg/hr    609  0.0  ...    5.00    3.00   10.00      4.89\n5        dobutamine  mcg/kg/min    316  0.0  ...    5.00    4.00    5.00      1.95\n6          dopamine  mcg/kg/min    213  0.0  ...    5.00    3.00    5.00      4.10\n7       epinephrine     mcg/min    111  0.0  ...    0.00    0.00    1.00      3.21\n8      eptifibatide  mcg/kg/min     20  0.0  ...    6.04    0.00   10.00      4.77\n9           esmolol  mcg/kg/min     75  0.0  ...  213.40  150.00  300.00     99.16\n10         fentanyl      mcg/hr   2893  0.0  ...  100.00   60.00  150.00     58.94\n11         fentanyl   mcg/kg/hr      8  0.0  ...    0.91    0.00    2.15      1.83\n12       furosemide       mg/hr     98  0.0  ...    1.50    1.00   10.00      6.47\n13    hydromorphone       mg/hr     62  0.5  ...    0.50    0.50    0.50      0.00\n14        labetalol      mg/min     29  2.0  ...    5.00    4.50    6.00      1.06\n15        lidocaine      mg/min     20  1.0  ...    2.00    1.75    2.00      0.44\n16        lorazepam       mg/hr    293  0.0  ...    1.50    1.00    2.00      0.82\n17        midazolam       mg/hr   1217  0.0  ...    5.00    3.00   14.00      5.47\n18        milrinone  mcg/kg/min    114  0.0  ...    0.38    0.38    0.48      0.11\n19         morphine       mg/hr     60  0.0  ...    2.00    1.00    2.00      1.91\n20      nicardipine       mg/hr    359  0.0  ...    4.00    2.00    7.50      4.16\n21    nitroglycerin     mcg/min    177  0.0  ...    6.00    2.00   15.00     14.65\n22    nitroprusside  mcg/kg/min     19  0.0  ...    0.75    0.00    1.70      0.94\n23   norepinephrine  mcg/kg/min    190  0.0  ...    0.10    0.06    0.13      0.07\n24   norepinephrine     mcg/min   2360  0.0  ...    5.00    2.00   10.00     56.42\n25       octreotide      mcg/hr     97  0.0  ...   25.00    0.00   50.00  71417.18\n26     pantoprazole       mg/hr    497  0.0  ...    8.00    8.00    8.00     11.95\n27    phenylephrine  mcg/kg/min     88  0.0  ...    0.00    0.00    0.00      0.57\n28    phenylephrine     mcg/min    252  0.0  ...   80.00   30.00  100.00     49.08\n29         propofol  mcg/kg/min   2528  0.0  ...   25.00   10.00   40.00     17.71\n30         propofol   mg/kg/min     37  0.0  ...   20.00    0.01   20.00     14.97\n31       vecuronium  mcg/kg/min     50  0.5  ...    1.00    0.80    1.00      0.21\n\n[32 rows x 10 columns]",
-    "plot_path": "/private/var/folders/5m/3b6ytkt51l3d2849dkmpys5r0000gp/T/clif-golden-run-7opejwdn/validation/final/validation/consolidated/medication_dose_distributions.png"
+    "dose_statistics": [
+      {
+        "Medication": "amiodarone",
+        "Unit": "mg/min",
+        "Count": 585,
+        "Min": 0.0,
+        "Max": 16.7,
+        "Mean": 0.82,
+        "Median": 0.5,
+        "Q1": 0.5,
+        "Q3": 0.51,
+        "StdDev": 1.64
+      },
+      {
+        "Medication": "bumetanide",
+        "Unit": "mg/hr",
+        "Count": 59,
+        "Min": 0.0,
+        "Max": 1.0,
+        "Mean": 0.82,
+        "Median": 1.0,
+        "Q1": 0.65,
+        "Q3": 1.0,
+        "StdDev": 0.33
+      },
+      {
+        "Medication": "cisatracurium",
+        "Unit": "mcg/kg/min",
+        "Count": 287,
+        "Min": 0.0,
+        "Max": 8.0,
+        "Mean": 5.6,
+        "Median": 5.5,
+        "Q1": 5.0,
+        "Q3": 6.0,
+        "StdDev": 1.27
+      },
+      {
+        "Medication": "dexmedetomidine",
+        "Unit": "mcg/kg/hr",
+        "Count": 657,
+        "Min": 0.0,
+        "Max": 2.1,
+        "Mean": 0.49,
+        "Median": 0.5,
+        "Q1": 0.19,
+        "Q3": 0.7,
+        "StdDev": 0.39
+      },
+      {
+        "Medication": "diltiazem",
+        "Unit": "mg/hr",
+        "Count": 609,
+        "Min": 0.0,
+        "Max": 20.0,
+        "Mean": 6.74,
+        "Median": 5.0,
+        "Q1": 3.0,
+        "Q3": 10.0,
+        "StdDev": 4.89
+      },
+      {
+        "Medication": "dobutamine",
+        "Unit": "mcg/kg/min",
+        "Count": 316,
+        "Min": 0.0,
+        "Max": 8.0,
+        "Mean": 4.33,
+        "Median": 5.0,
+        "Q1": 4.0,
+        "Q3": 5.0,
+        "StdDev": 1.95
+      },
+      {
+        "Medication": "dopamine",
+        "Unit": "mcg/kg/min",
+        "Count": 213,
+        "Min": 0.0,
+        "Max": 27.37,
+        "Mean": 4.96,
+        "Median": 5.0,
+        "Q1": 3.0,
+        "Q3": 5.0,
+        "StdDev": 4.1
+      },
+      {
+        "Medication": "epinephrine",
+        "Unit": "mcg/min",
+        "Count": 111,
+        "Min": 0.0,
+        "Max": 10.0,
+        "Mean": 1.6,
+        "Median": 0.0,
+        "Q1": 0.0,
+        "Q3": 1.0,
+        "StdDev": 3.21
+      },
+      {
+        "Medication": "eptifibatide",
+        "Unit": "mcg/kg/min",
+        "Count": 20,
+        "Min": 0.0,
+        "Max": 10.0,
+        "Mean": 5.4,
+        "Median": 6.04,
+        "Q1": 0.0,
+        "Q3": 10.0,
+        "StdDev": 4.77
+      },
+      {
+        "Medication": "esmolol",
+        "Unit": "mcg/kg/min",
+        "Count": 75,
+        "Min": 0.0,
+        "Max": 300.0,
+        "Mean": 196.84,
+        "Median": 213.4,
+        "Q1": 150.0,
+        "Q3": 300.0,
+        "StdDev": 99.16
+      },
+      {
+        "Medication": "fentanyl",
+        "Unit": "mcg/hr",
+        "Count": 2893,
+        "Min": 0.0,
+        "Max": 300.0,
+        "Mean": 101.16,
+        "Median": 100.0,
+        "Q1": 60.0,
+        "Q3": 150.0,
+        "StdDev": 58.94
+      },
+      {
+        "Medication": "fentanyl",
+        "Unit": "mcg/kg/hr",
+        "Count": 8,
+        "Min": 0.0,
+        "Max": 5.38,
+        "Mean": 1.44,
+        "Median": 0.9,
+        "Q1": 0.0,
+        "Q3": 2.15,
+        "StdDev": 1.83
+      },
+      {
+        "Medication": "furosemide",
+        "Unit": "mg/hr",
+        "Count": 98,
+        "Min": 0.0,
+        "Max": 25.0,
+        "Mean": 5.94,
+        "Median": 1.5,
+        "Q1": 1.0,
+        "Q3": 10.0,
+        "StdDev": 6.47
+      },
+      {
+        "Medication": "hydromorphone",
+        "Unit": "mg/hr",
+        "Count": 62,
+        "Min": 0.5,
+        "Max": 0.5,
+        "Mean": 0.5,
+        "Median": 0.5,
+        "Q1": 0.5,
+        "Q3": 0.5,
+        "StdDev": 0.0
+      },
+      {
+        "Medication": "labetalol",
+        "Unit": "mg/min",
+        "Count": 29,
+        "Min": 2.0,
+        "Max": 6.0,
+        "Mean": 4.88,
+        "Median": 5.0,
+        "Q1": 4.5,
+        "Q3": 6.0,
+        "StdDev": 1.06
+      },
+      {
+        "Medication": "lidocaine",
+        "Unit": "mg/min",
+        "Count": 20,
+        "Min": 1.0,
+        "Max": 2.0,
+        "Mean": 1.75,
+        "Median": 2.0,
+        "Q1": 1.75,
+        "Q3": 2.0,
+        "StdDev": 0.44
+      },
+      {
+        "Medication": "lorazepam",
+        "Unit": "mg/hr",
+        "Count": 293,
+        "Min": 0.0,
+        "Max": 5.0,
+        "Mean": 1.6,
+        "Median": 1.5,
+        "Q1": 1.0,
+        "Q3": 2.0,
+        "StdDev": 0.82
+      },
+      {
+        "Medication": "midazolam",
+        "Unit": "mg/hr",
+        "Count": 1217,
+        "Min": 0.0,
+        "Max": 25.0,
+        "Mean": 7.73,
+        "Median": 5.0,
+        "Q1": 3.0,
+        "Q3": 14.0,
+        "StdDev": 5.47
+      },
+      {
+        "Medication": "milrinone",
+        "Unit": "mcg/kg/min",
+        "Count": 114,
+        "Min": 0.0,
+        "Max": 0.57,
+        "Mean": 0.38,
+        "Median": 0.38,
+        "Q1": 0.38,
+        "Q3": 0.48,
+        "StdDev": 0.11
+      },
+      {
+        "Medication": "morphine",
+        "Unit": "mg/hr",
+        "Count": 60,
+        "Min": 0.0,
+        "Max": 10.0,
+        "Mean": 2.37,
+        "Median": 2.0,
+        "Q1": 1.0,
+        "Q3": 2.0,
+        "StdDev": 1.91
+      },
+      {
+        "Medication": "nicardipine",
+        "Unit": "mg/hr",
+        "Count": 359,
+        "Min": 0.0,
+        "Max": 20.0,
+        "Mean": 4.83,
+        "Median": 4.0,
+        "Q1": 2.0,
+        "Q3": 7.5,
+        "StdDev": 4.16
+      },
+      {
+        "Medication": "nitroglycerin",
+        "Unit": "mcg/min",
+        "Count": 177,
+        "Min": 0.0,
+        "Max": 85.0,
+        "Mean": 11.56,
+        "Median": 6.0,
+        "Q1": 2.0,
+        "Q3": 15.0,
+        "StdDev": 14.65
+      },
+      {
+        "Medication": "nitroprusside",
+        "Unit": "mcg/kg/min",
+        "Count": 19,
+        "Min": 0.0,
+        "Max": 2.56,
+        "Mean": 0.91,
+        "Median": 0.75,
+        "Q1": 0.0,
+        "Q3": 1.7,
+        "StdDev": 0.94
+      },
+      {
+        "Medication": "norepinephrine",
+        "Unit": "mcg/kg/min",
+        "Count": 190,
+        "Min": 0.0,
+        "Max": 0.5,
+        "Mean": 0.11,
+        "Median": 0.1,
+        "Q1": 0.06,
+        "Q3": 0.13,
+        "StdDev": 0.07
+      },
+      {
+        "Medication": "norepinephrine",
+        "Unit": "mcg/min",
+        "Count": 2360,
+        "Min": 0.0,
+        "Max": 2666.67,
+        "Mean": 9.92,
+        "Median": 5.0,
+        "Q1": 2.0,
+        "Q3": 10.0,
+        "StdDev": 56.42
+      },
+      {
+        "Medication": "octreotide",
+        "Unit": "mcg/hr",
+        "Count": 97,
+        "Min": 0.0,
+        "Max": 500000.0,
+        "Mean": 10334.79,
+        "Median": 25.0,
+        "Q1": 0.0,
+        "Q3": 50.0,
+        "StdDev": 71417.18
+      },
+      {
+        "Medication": "pantoprazole",
+        "Unit": "mg/hr",
+        "Count": 497,
+        "Min": 0.0,
+        "Max": 50.0,
+        "Mean": 11.45,
+        "Median": 8.0,
+        "Q1": 8.0,
+        "Q3": 8.0,
+        "StdDev": 11.95
+      },
+      {
+        "Medication": "phenylephrine",
+        "Unit": "mcg/kg/min",
+        "Count": 88,
+        "Min": 0.0,
+        "Max": 3.0,
+        "Mean": 0.19,
+        "Median": 0.0,
+        "Q1": 0.0,
+        "Q3": 0.0,
+        "StdDev": 0.57
+      },
+      {
+        "Medication": "phenylephrine",
+        "Unit": "mcg/min",
+        "Count": 252,
+        "Min": 0.0,
+        "Max": 200.0,
+        "Mean": 76.04,
+        "Median": 80.0,
+        "Q1": 30.0,
+        "Q3": 100.0,
+        "StdDev": 49.08
+      },
+      {
+        "Medication": "propofol",
+        "Unit": "mcg/kg/min",
+        "Count": 2528,
+        "Min": 0.0,
+        "Max": 100.0,
+        "Mean": 23.53,
+        "Median": 25.0,
+        "Q1": 10.0,
+        "Q3": 40.0,
+        "StdDev": 17.71
+      },
+      {
+        "Medication": "propofol",
+        "Unit": "mg/kg/min",
+        "Count": 37,
+        "Min": 0.0,
+        "Max": 65.0,
+        "Mean": 15.41,
+        "Median": 20.0,
+        "Q1": 0.01,
+        "Q3": 20.0,
+        "StdDev": 14.97
+      },
+      {
+        "Medication": "vecuronium",
+        "Unit": "mcg/kg/min",
+        "Count": 50,
+        "Min": 0.5,
+        "Max": 1.2,
+        "Mean": 0.95,
+        "Median": 1.0,
+        "Q1": 0.8,
+        "Q3": 1.0,
+        "StdDev": 0.21
+      }
+    ],
+    "plot_path": "/private/var/folders/5m/3b6ytkt51l3d2849dkmpys5r0000gp/T/clif-golden-run-9txg2rwf/validation/final/validation/consolidated/medication_dose_distributions.png"
   }
 }

@@ -78,17 +78,18 @@ def norm_scalar(v: Any, mode: str) -> Any:
 
 
 def _is_categorical_dist(d: dict) -> bool:
-    return {"values", "counts"} <= set(d.keys())
+    return "counts" in d and ("values" in d or "codes" in d)
 
 
 def norm_json(obj: Any, mode: str, key: str | None = None) -> Any:
     """Recursively normalize a JSON-like object."""
     if isinstance(obj, dict):
         if _is_categorical_dist(obj):
-            trip = list(zip(obj.get("values", []), obj.get("counts", []),
-                            obj.get("percentages", [None] * len(obj.get("values", [])))))
+            vals = obj.get("values", obj.get("codes", []))
+            trip = list(zip(vals, obj.get("counts", []), obj.get("percentages", [None] * len(vals)),
+                            obj.get("total_records", [None] * len(vals))))
             trip.sort(key=lambda t: (-(t[1] or 0), str(t[0])))
-            rest = {k: v for k, v in obj.items() if k not in ("values", "counts", "percentages")}
+            rest = {k: v for k, v in obj.items() if k not in ("values", "codes", "counts", "percentages", "total_records")}
             out = {"_triples": [tuple(norm_scalar(x, mode) for x in t) for t in trip]}
             out.update(norm_json(rest, mode))
             return out

@@ -1887,7 +1887,7 @@
     },
     {
       "column": "text_value",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 157275,
       "null_pct": 100.0,
       "unique": 0,

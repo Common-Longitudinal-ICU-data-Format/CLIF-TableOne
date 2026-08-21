@@ -20,3 +20,14 @@ schema-declared dtype (`modules/utils/table_loader._type_null_columns`), so:
   `patient.completeness.discharge_category_death_dttm`) are present again — with a
   `Null`-typed `death_dttm`, clifpy's `extract_cross_table_cache` raised and the runner
   skipped the patient cache (clifpy bug, reported upstream).
+
+## M2 — bespoke analyzer summaries in polars
+- `medication_admin_*_summary.json` → `data_info.first_admin_year` / `duration_years`: the old
+  DuckDB query ran in the *machine's* local timezone, so a 2014-01-01 01:00 UTC timestamp was
+  reported as 2013. Years are now computed in the site timezone (demo: 2014, duration 2).
+- `medication_admin_*_summary.json` → `distributions.dose_statistics`: was `str(pandas.DataFrame)`
+  (unusable); now a list of row dicts. (Ignored by the comparer.)
+- `hospital_diagnosis_summary.json` → `top_diagnosis_codes`: ties are ordered by code instead of
+  first-seen order (comparer is tie-order-insensitive).
+- `medication_group_hospitalizations.csv` / `medication_intermittent_group_hospitalizations.csv`:
+  written with polars (`null` cells are empty strings, as before).

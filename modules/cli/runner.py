@@ -193,17 +193,15 @@ class CLIAnalysisRunner:
                     # Save patient demographics summary
                     if hasattr(analyzer, 'generate_patient_summary'):
                         patient_summary_df = analyzer.generate_patient_summary()
-                        if not patient_summary_df.empty:
-                            csv_filepath = os.path.join(results_dir, f"{table_name}_demographics_summary.csv")
-                            patient_summary_df.to_csv(csv_filepath, index=False)
+                        if not patient_summary_df.is_empty():
+                            patient_summary_df.write_csv(os.path.join(results_dir, f"{table_name}_demographics_summary.csv"))
                             self.log(self.formatter.success(f"Patient demographics summary CSV saved"))
 
                     # Save hospitalization summary
                     if hasattr(analyzer, 'generate_hospitalization_summary'):
                         hosp_summary_df = analyzer.generate_hospitalization_summary()
-                        if not hosp_summary_df.empty:
-                            csv_filepath = os.path.join(results_dir, f"{table_name}_summary.csv")
-                            hosp_summary_df.to_csv(csv_filepath, index=False)
+                        if not hosp_summary_df.is_empty():
+                            hosp_summary_df.write_csv(os.path.join(results_dir, f"{table_name}_summary.csv"))
                             self.log(self.formatter.success(f"Hospitalization summary CSV saved"))
                 except Exception as e:
                     self.log(self.formatter.warning(f"Could not save summary CSV files: {e}"))

@@ -787,7 +787,7 @@
     },
     {
       "column": "dialysis_machine_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 43,
       "null_pct": 100.0,
       "unique": 0,
@@ -796,7 +796,7 @@
     },
     {
       "column": "blood_flow_rate",
-      "dtype": "INTEGER",
+      "dtype": "FLOAT",
       "null_count": 43,
       "null_pct": 100.0,
       "unique": 0,
@@ -805,7 +805,7 @@
     },
     {
       "column": "pre_filter_replacement_fluid_rate",
-      "dtype": "INTEGER",
+      "dtype": "FLOAT",
       "null_count": 43,
       "null_pct": 100.0,
       "unique": 0,
@@ -814,7 +814,7 @@
     },
     {
       "column": "post_filter_replacement_fluid_rate",
-      "dtype": "INTEGER",
+      "dtype": "FLOAT",
       "null_count": 43,
       "null_pct": 100.0,
       "unique": 0,
@@ -823,7 +823,7 @@
     },
     {
       "column": "dialysate_flow_rate",
-      "dtype": "INTEGER",
+      "dtype": "FLOAT",
       "null_count": 43,
       "null_pct": 100.0,
       "unique": 0,
@@ -832,7 +832,7 @@
     },
     {
       "column": "ultrafiltration_out",
-      "dtype": "INTEGER",
+      "dtype": "FLOAT",
       "null_count": 43,
       "null_pct": 100.0,
       "unique": 0,

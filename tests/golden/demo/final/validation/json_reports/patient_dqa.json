@@ -188,16 +188,14 @@
       "clif_version": "3.0",
       "passed": true,
       "errors": [],
-      "warnings": [
-        {
-          "message": "Column 'birth_date' should be DATETIME but is Int32",
-          "details": {
-            "column": "birth_date",
-            "actual_type": "Int32"
-          }
-        }
-      ],
+      "warnings": [],
       "info": [
+        {
+          "message": "Column 'birth_date': datetime format valid",
+          "details": {
+            "column": "birth_date"
+          }
+        },
         {
           "message": "Column 'death_dttm': datetime format valid",
           "details": {
@@ -782,7 +780,7 @@
     },
     {
       "column": "birth_date",
-      "dtype": "INTEGER",
+      "dtype": "DATE",
       "null_count": 1841,
       "null_pct": 100.0,
       "unique": 0,
@@ -800,7 +798,7 @@
     },
     {
       "column": "language_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 1841,
       "null_pct": 100.0,
       "unique": 0,
@@ -809,7 +807,7 @@
     },
     {
       "column": "language_category",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 1841,
       "null_pct": 100.0,
       "unique": 0,

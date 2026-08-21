@@ -1478,7 +1478,11 @@
         },
         "missing_in_years": {
           "device_category": {
-            "nippv": [
+            "room_air": [
+              2013,
+              2015
+            ],
+            "cpap": [
               2013
             ],
             "nasal_cannula": [
@@ -1488,28 +1492,24 @@
               2013,
               2014
             ],
-            "cpap": [
+            "nippv": [
               2013
-            ],
-            "room_air": [
-              2013,
-              2015
             ]
           },
           "mode_category": {
             "pressure_control": [
               2013
             ],
-            "volume_support": [
-              2013
-            ],
-            "ps_or_cpap": [
-              2013
-            ],
             "simv": [
               2013
             ],
+            "volume_support": [
+              2013
+            ],
             "prvc": [
+              2013
+            ],
+            "ps_or_cpap": [
               2013
             ]
           },
@@ -1931,7 +1931,7 @@
     },
     {
       "column": "vent_brand_name",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 56406,
       "null_pct": 100.0,
       "unique": 0,

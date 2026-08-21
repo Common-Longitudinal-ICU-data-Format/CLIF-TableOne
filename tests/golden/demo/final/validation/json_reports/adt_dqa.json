@@ -861,7 +861,10 @@
             ]
           },
           "location_type": {
-            "neuro_icu": [
+            "mixed_cardiothoracic_icu": [
+              2013
+            ],
+            "surgical_icu": [
               2013
             ],
             "cardiac_icu": [
@@ -870,13 +873,10 @@
             "cardiothoracic_surgical_icu": [
               2013
             ],
-            "surgical_icu": [
-              2013
-            ],
             "medical_icu": [
               2013
             ],
-            "mixed_cardiothoracic_icu": [
+            "neuro_icu": [
               2013
             ]
           }

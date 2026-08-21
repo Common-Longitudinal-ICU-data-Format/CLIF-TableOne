@@ -1,9 +1,7 @@
 {
   "data_info": {
     "row_count": 43,
-    "unique_hospitalizations": 6,
-    "unique_devices": 0,
-    "unique_crrt_modes": 2,
+    "column_count": 11,
     "columns": [
       "hospitalization_id",
       "device_id",
@@ -17,7 +15,9 @@
       "dialysate_flow_rate",
       "ultrafiltration_out"
     ],
-    "column_count": 11,
+    "unique_hospitalizations": 6,
+    "unique_devices": 0,
+    "unique_crrt_modes": 2,
     "first_year": 2014,
     "last_year": 2015,
     "duration_years": 2

@@ -2933,10 +2933,6 @@
         },
         "missing_in_years": {
           "fluid_category": {
-            "meninges_csf": [
-              2013,
-              2014
-            ],
             "pleural_cavity_fluid": [
               2013,
               2014
@@ -2944,21 +2940,25 @@
             "other_unspecified": [
               2013
             ],
-            "respiratory_tract": [
-              2013
-            ],
             "gastrointestinal_tract": [
               2013,
               2015
             ],
+            "meninges_csf": [
+              2013,
+              2014
+            ],
+            "respiratory_tract": [
+              2013
+            ],
             "feces_stool": [
               2013
             ],
-            "skin_unspecified": [
+            "respiratory_tract_lower": [
               2013,
               2015
             ],
-            "respiratory_tract_lower": [
+            "skin_unspecified": [
               2013,
               2015
             ]
@@ -2969,41 +2969,25 @@
             ]
           },
           "organism_category": {
-            "candida_albicans": [
-              2013
+            "klebsiella_pneumoniae": [
+              2013,
+              2014
             ],
             "mixed_flora": [
               2013
+            ],
+            "gram_positive_rod": [
+              2013,
+              2015
             ],
             "streptococcus_pneumoniae": [
               2013,
               2014
             ],
-            "acinetobacter_baumannii": [
-              2013,
-              2015
-            ],
             "staphylococcus_aureus": [
               2013
             ],
-            "pseudomonas_aeruginosa": [
-              2013
-            ],
-            "yeast": [
-              2013
-            ],
-            "klebsiella_pneumoniae": [
-              2013,
-              2014
-            ],
-            "escherichia_coli": [
-              2013,
-              2014
-            ],
-            "gram_positive_cocci": [
-              2013
-            ],
-            "gram_positive_rod": [
+            "acinetobacter_baumannii": [
               2013,
               2015
             ],
@@ -3011,7 +2995,23 @@
               2013,
               2014
             ],
+            "candida_albicans": [
+              2013
+            ],
+            "gram_positive_cocci": [
+              2013
+            ],
+            "pseudomonas_aeruginosa": [
+              2013
+            ],
             "gram_negative_rod": [
+              2013
+            ],
+            "escherichia_coli": [
+              2013,
+              2014
+            ],
+            "yeast": [
               2013
             ]
           }
@@ -3524,7 +3524,7 @@
     },
     {
       "column": "lab_loinc_code",
-      "dtype": "INTEGER",
+      "dtype": "VARCHAR",
       "null_count": 191,
       "null_pct": 100.0,
       "unique": 0,
