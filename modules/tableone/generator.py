@@ -99,15 +99,22 @@ def _chkpt(label: str):
         yield
     finally:
         elapsed = _time.perf_counter() - t0
+        # NB: never `return` from this finally — a return statement in a
+        # `finally` block silently swallows any exception being propagated
+        # from the `with` body. That masked a real clifpy dose-conversion
+        # failure at Michigan (2026-08-19). Use a flag so we don't double-
+        # print the fallback line, but always let the exception bubble.
+        _printed = False
         if _proc is not None:
             try:
                 rss_out = _proc.memory_info().rss / (1024 ** 2)
                 delta = rss_out - rss_in if rss_in is not None else 0.0
                 print(f"[CHKPT {label}] done in {elapsed:.1f}s rss={rss_out:,.0f}MiB (Δ{delta:+,.0f})", flush=True)
-                return
+                _printed = True
             except Exception:
                 pass
-        print(f"[CHKPT {label}] done in {elapsed:.1f}s", flush=True)
+        if not _printed:
+            print(f"[CHKPT {label}] done in {elapsed:.1f}s", flush=True)
 
 from clifpy.clif_orchestrator import ClifOrchestrator
 from clifpy.utils import apply_outlier_handling  # noqa: F401 — kept for any future per-table use
@@ -1294,12 +1301,28 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
 
     if _cache_valid:
         print(f"\nLoading cached waterfall from output/intermediate/{_waterfall_cache_path.name}...")
-        _cached_df = pd.read_parquet(_waterfall_cache_path)
-        # Scope to this run's adult_hosp_ids defensively (cache may contain
-        # a broader scope if it was written by a different configuration).
-        _cached_df = _cached_df[
-            _cached_df['hospitalization_id'].isin(adult_hosp_ids)
-        ].copy()
+        # Push the adult_hosp_ids filter into DuckDB's parquet scan so we
+        # never materialize the full multi-million-row waterfall cache in
+        # pandas. The prior pd.read_parquet + .isin() + .copy() sequence
+        # OOM'd on Windows at Toronto (July 2026) — pandas couldn't find a
+        # contiguous 646 MiB block for the .copy() on a 5.6M×15 frame. This
+        # streams via DuckDB, join-filters at scan time, and only returns
+        # matching rows. Mirrors the DuckDB helper used in the else branch.
+        import duckdb as _duckdb
+        _con = _duckdb.connect()
+        try:
+            _hosp_df = pd.DataFrame({
+                'hospitalization_id': sorted({str(h) for h in adult_hosp_ids})
+            })
+            _con.register('_adult_hosp_ids', _hosp_df)
+            _cached_df = _con.execute(
+                f"SELECT w.* "
+                f"FROM read_parquet('{_waterfall_cache_path.as_posix()}') AS w "
+                f"INNER JOIN _adult_hosp_ids AS h "
+                f"  ON CAST(w.hospitalization_id AS VARCHAR) = h.hospitalization_id"
+            ).fetchdf()
+        finally:
+            _con.close()
         # Downstream code only touches `.df` on `clif.respiratory_support`
         # (audited 2026-04-20), so a lightweight namespace shell is enough.
         clif.respiratory_support = _types.SimpleNamespace(df=_cached_df)
@@ -1309,26 +1332,38 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         if _waterfall_cache_path.exists():
             print(f"\nRaw respiratory_support newer than cache — recomputing waterfall.")
         print(f"\nLoading respiratory_support table...")
-        # Try to load respiratory support with all columns, but handle gracefully if some don't exist
+        # Stream the parquet via DuckDB with the cohort filter applied at scan
+        # time. clifpy's load_table with filters={hosp_id: list of 1.2M IDs}
+        # materializes 77M+ rows in pandas at large sites (JHU) and exceeds
+        # SLURM cgroup limits. load_filtered_clif_table pushes the filter into
+        # the parquet scan so only matching rows are read.
         try:
-            clif.load_table('respiratory_support',
-                                   columns=rst_required_columns,
-                                   filters={'hospitalization_id': list(adult_hosp_ids)})
-            print(f"Respiratory support loaded ({len(clif.respiratory_support.df):,} rows)")
+            _rst_df = load_filtered_clif_table(
+                str(_raw_resp_path),
+                columns=rst_required_columns,
+                hosp_ids=list(adult_hosp_ids),
+                return_as='pandas',
+            )
+            print(f"Respiratory support loaded ({len(_rst_df):,} rows)")
         except Exception as e:
-            # If specific columns don't exist, try loading without the optional new columns
+            # If specific columns don't exist in the parquet, retry without
+            # the optional ones (some sites lack flow_rate_set / lpm_set).
             print(f"⚠️ Warning: Could not load all requested columns: {e}")
             traceback.print_exc()
             print("   Attempting to load with core columns only...")
-
-            # Core columns that should always exist (exclude optional settings)
             core_rst_columns = [col for col in rst_required_columns
                                if col not in ['flow_rate_set', 'lpm_set']]
-
-            clif.load_table('respiratory_support',
-                                   columns=core_rst_columns,
-                                   filters={'hospitalization_id': list(adult_hosp_ids)})
-            print(f"Respiratory support loaded with core columns ({len(clif.respiratory_support.df):,} rows)")
+            _rst_df = load_filtered_clif_table(
+                str(_raw_resp_path),
+                columns=core_rst_columns,
+                hosp_ids=list(adult_hosp_ids),
+                return_as='pandas',
+            )
+            print(f"Respiratory support loaded with core columns ({len(_rst_df):,} rows)")
+        # Mimic clifpy's BaseTable.df interface — downstream code only touches
+        # .df on clif.respiratory_support (same pattern as the cache branch).
+        clif.respiratory_support = _types.SimpleNamespace(df=_rst_df)
+        del _rst_df
 
         # MCIDE collection moved to separate script: generate_mcide_and_stats.py
         # get_value_counts_mcide(clif.respiratory_support, 'respiratory_support', ['device_name', 'device_category'], output_dir=mcide_dir, config=config)
@@ -1381,7 +1416,13 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         try:
             from concurrent.futures import ProcessPoolExecutor
             _enc_blocks = clif.respiratory_support.df['encounter_block'].unique()
-            _n_workers = min(os.cpu_count() or 4, max(1, len(_enc_blocks) // 10))
+            # Cap workers at 16. On large servers (JHU has 112 cores) the
+            # bare min(cpu_count, encounters // 10) picks dozens of workers,
+            # each of which has to receive a ~250k-row chunk via pickle + IPC.
+            # Per-worker startup + serialization dominates the actual waterfall
+            # work and the pool hangs forever if any worker dies. 16 is well
+            # past the point where parallelism speeds up this work shape.
+            _n_workers = min(os.cpu_count() or 4, max(1, len(_enc_blocks) // 10), 16)
             if _n_workers > 1:
                 _chunks = np.array_split(_enc_blocks, _n_workers)
                 _df_chunks = [
@@ -1398,8 +1439,14 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                 raise ValueError("Too few encounters for parallelization")
         except Exception as e:
             print(f"  Parallel waterfall unavailable ({e}), using sequential...")
-            clif.respiratory_support = clif.respiratory_support.waterfall(
-                id_col='encounter_block', verbose=True
+            # Call the same underlying function _waterfall_chunk uses, so the
+            # fallback works whether clif.respiratory_support is clifpy's
+            # BaseTable or our SimpleNamespace shell.
+            from clifpy.utils.waterfall import process_resp_support_waterfall
+            clif.respiratory_support.df = process_resp_support_waterfall(
+                clif.respiratory_support.df,
+                id_col='encounter_block',
+                verbose=True,
             )
         print(f"Waterfall complete: {len(clif.respiratory_support.df):,} rows")
 
@@ -1477,14 +1524,22 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
     # ==============================================================================
 
     print(f"\nLoading medication_admin_continuous table...")
-    clif.load_table(
-        'medication_admin_continuous',
+    # Stream the parquet via DuckDB with cohort + category filter applied at
+    # scan time. clifpy's load_table with filters={hosp_id: list of 1.2M IDs}
+    # materializes the full meds table in pandas at large sites (JHU).
+    # load_filtered_clif_table pushes both filters into the parquet scan.
+    _meds_initial_df = load_filtered_clif_table(
+        os.path.join(config['tables_path'], f"clif_medication_admin_continuous.{config['file_type']}"),
         columns=meds_required_columns,
-        filters={
-            'hospitalization_id': list(adult_hosp_ids),
-            'med_category': meds_of_interest
-        }
+        hosp_ids=list(adult_hosp_ids),
+        category_column='med_category',
+        category_values=meds_of_interest,
+        return_as='pandas',
     )
+    # Mimic clifpy's BaseTable.df interface — downstream code only touches .df
+    # on clif.medication_admin_continuous (later replaced by post-cohort load).
+    clif.medication_admin_continuous = _types.SimpleNamespace(df=_meds_initial_df)
+    del _meds_initial_df
 
     # Identify hospitalizations on advanced mechanical support
     print(f"\nIdentifying hospitalizations with advanced respiratory support devices...")
@@ -2581,6 +2636,14 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         except Exception as e:
             print(f"[WARN] ADT location coverage analysis failed: {e}")
             traceback.print_exc()
+        finally:
+            # ADT coverage holds multi-GB labs+vitals frames + their join
+            # outputs during processing. Python's exception path leaves
+            # those allocator pages unreleased even after the locals fall
+            # out of scope. Force a collection so downstream steps
+            # (post-cohort meds load + dose conversion + SOFA preloads)
+            # don't start from an inflated memory baseline.
+            gc.collect()
 
 
     # ==============================================================================
@@ -2809,6 +2872,12 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
             traceback.print_exc()
 
         try:
+            # Pass the cached waterfall df so the function skips its own
+            # raw-parquet rescan + waterfall recompute. Inside year-sharded
+            # processing this fires 10× (once per year) — each call would
+            # otherwise scan 12 GB of raw clif_respiratory_support.parquet
+            # and re-run the polars waterfall on ~500K rows at JHU.
+            _cached_resp_wf = getattr(clif.respiratory_support, 'df', None)
             plot_min_pf_sf_per_day_post_intubation(
                 final_tableone_df,
                 data_directory=config['tables_path'],
@@ -2816,6 +2885,7 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                 timezone=config['timezone'],
                 figures_dir=figures_dir,
                 csv_dir=str(_vent_agg_dir),
+                resp_waterfall_df=_cached_resp_wf,
             )
         except Exception as e:
             print(f"  ⚠️ Daily PF/SF plot failed: {e}")
@@ -3525,14 +3595,18 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
     # ==============================================================================
 
     print(f"\nLoading medication_admin_continuous table...")
-    clif.load_table(
-        'medication_admin_continuous',
+    # Stream via DuckDB with final_hosp_ids filter applied at scan time
+    # (replaces the earlier adult-cohort load and is restricted to the final
+    # critical-illness cohort, ~50k IDs vs ~1.2M at JHU).
+    _meds_post_df = load_filtered_clif_table(
+        os.path.join(config['tables_path'], f"clif_medication_admin_continuous.{config['file_type']}"),
         columns=meds_required_columns,
-        filters={
-            'hospitalization_id': final_hosp_ids
-        }
+        hosp_ids=list(final_hosp_ids),
+        return_as='pandas',
     )
-    clif.medication_admin_continuous.df= pd.merge(clif.medication_admin_continuous.df, encounter_mapping, 
+    clif.medication_admin_continuous = _types.SimpleNamespace(df=_meds_post_df)
+    del _meds_post_df
+    clif.medication_admin_continuous.df = pd.merge(clif.medication_admin_continuous.df, encounter_mapping,
                                             on='hospitalization_id', how='left')
 
 
@@ -3735,16 +3809,32 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
             print(f"   ⚠️ {_missing_weight:,} med rows have no matching weight")
         del _weights_deduped
 
-    # Run clifpy's unit conversion with weight already attached (skips the slow ASOF JOIN)
+    # Run clifpy's unit conversion with weight already attached (skips the slow ASOF JOIN).
+    # Falls back gracefully if clifpy raises — e.g. Michigan 2026-08-19, where the
+    # medication_admin_continuous table contained non-continuous units (puff, syringe,
+    # kit, each) leaked from intermittent-med ETL. Without the fallback, one weird
+    # unit blows up the whole tableone run instead of just leaving those rows
+    # unconverted.
     from clifpy.utils.unit_converter import convert_dose_units_by_med_category
+    _converted_df = None
+    _counts_df = None
     with _chkpt("clifpy-dose-convert"):
         print(f"   Running dose unit conversion on {len(meds_raw):,} rows...")
-        _converted_df, _counts_df = convert_dose_units_by_med_category(
-            meds_raw,
-            preferred_units=preferred_units,
-            override=True,
-        )
-        print(f"   Conversion returned {len(_converted_df):,} rows")
+        try:
+            _converted_df, _counts_df = convert_dose_units_by_med_category(
+                meds_raw,
+                preferred_units=preferred_units,
+                override=True,
+            )
+            print(f"   Conversion returned {len(_converted_df):,} rows")
+        except Exception as _dose_conv_err:
+            print(f"   ⚠️ clifpy dose conversion FAILED: {type(_dose_conv_err).__name__}: {_dose_conv_err}")
+            print(f"   Falling back to unconverted doses — vasopressor units in mcg/kg/min")
+            print(f"   will only be present for rows already recorded that way at source.")
+            traceback.print_exc()
+            _converted_df = meds_raw.copy()
+            # Empty counts frame with the columns downstream code reads
+            _counts_df = pd.DataFrame(columns=['med_category', 'med_dose_unit', '_convert_status', 'count'])
     clif.medication_admin_continuous.df_converted = _converted_df
     clif.medication_admin_continuous.conversion_counts = _counts_df.to_df() if hasattr(_counts_df, 'to_df') else _counts_df
     del meds_raw
@@ -4329,15 +4419,20 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
     # # Comorbidity Index
     # ==============================================================================
 
-    print(f"\nLoading vitals table...")
-    clif.load_table(
-        'hospital_diagnosis',
-        filters={
-            'hospitalization_id': final_hosp_ids
-        }
+    print(f"\nLoading hospital_diagnosis table...")
+    # Stream via DuckDB with final_hosp_ids filter. calculate_cci accepts
+    # any object with a .df attribute (duck-typed HospitalDiagnosis), so a
+    # SimpleNamespace shell is enough.
+    _hosp_dx_df = load_filtered_clif_table(
+        os.path.join(config['tables_path'], f"clif_hospital_diagnosis.{config['file_type']}"),
+        columns=['hospitalization_id', 'diagnosis_code', 'diagnosis_code_format'],
+        hosp_ids=list(final_hosp_ids),
+        return_as='pandas',
     )
+    clif.hospital_diagnosis = _types.SimpleNamespace(df=_hosp_dx_df)
+    del _hosp_dx_df
 
-    cci_results = calculate_cci( clif.hospital_diagnosis, hierarchy=True)
+    cci_results = calculate_cci(clif.hospital_diagnosis, hierarchy=True)
 
     cci_results = (
         cci_results.merge(encounter_mapping[['hospitalization_id', 'encounter_block']], on="hospitalization_id")
@@ -4533,13 +4628,9 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
             if _ase_cache_valid:
                 print(f"   ✅ ASE cache hit — loading from {_ase_cache_path.name}")
 
-        if _ase_cache_valid:
-            ase_df = pd.read_parquet(_ase_cache_path)
-            # Filter to this run's hospitalization IDs
-            ase_df = ase_df[ase_df['hospitalization_id'].isin(final_hosp_ids)]
-            print(f"   Loaded {len(ase_df):,} ASE rows for {ase_df['hospitalization_id'].nunique():,} hospitalizations (from cache)")
-        else:
-            # ── Full computation (batched) ────────────────────────
+        # ── Ensure the ASE cache is on disk (compute + persist if absent) ──
+        if not _ase_cache_valid:
+            # Full computation (batched) — only runs when cache is stale/missing.
             if len(final_hosp_ids) > ASE_BATCH_SIZE:
                 batches = [
                     final_hosp_ids[i:i + ASE_BATCH_SIZE]
@@ -4558,39 +4649,55 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                     )
                     ase_parts.append(part)
                     gc.collect()
-                ase_df = pd.concat(ase_parts, ignore_index=True)
+                ase_df_tmp = pd.concat(ase_parts, ignore_index=True)
                 del ase_parts
                 gc.collect()
-                print(f"   All batches complete — {len(ase_df):,} total rows")
+                print(f"   All batches complete — {len(ase_df_tmp):,} total rows")
             else:
-                ase_df = compute_ase(
+                ase_df_tmp = compute_ase(
                     hospitalization_ids=final_hosp_ids,
                     config_path=config_path,
                     data_directory=config['tables_path'],
                     filetype=config['file_type'],
                     verbose=True
                 )
-
-            # Cache for the sibling cohort run (CI → ward or ward → CI)
             _ase_cache_path.parent.mkdir(parents=True, exist_ok=True)
-            ase_df.to_parquet(_ase_cache_path, index=False)
+            ase_df_tmp.to_parquet(_ase_cache_path, index=False)
             print(f"   Cached ASE → {_ase_cache_path.name}")
+            del ase_df_tmp
+            gc.collect()
+        else:
+            print(f"   ✅ ASE cache valid → streaming from {_ase_cache_path.name} via DuckDB")
 
-        print(f"\n✅ ASE computation complete: {len(ase_df):,} sepsis-event rows across {ase_df['hospitalization_id'].nunique():,} hospitalizations.\n")
-
-        # Map hospitalization_id → encounter_block
-        ase_enc = ase_df.merge(
-            encounter_mapping[['hospitalization_id', 'encounter_block']],
-            on='hospitalization_id',
-            how='inner'
-        )
-
-        # Count sepsis events per encounter_block using both methods
-        sepsis_rows = ase_enc[ase_enc['sepsis'] == 1]
-        counts_by_sepsis = sepsis_rows.groupby('encounter_block').size().reset_index(name='sepsis_events_by_sepsis_col')
-        counts_by_episode = sepsis_rows.groupby('encounter_block')['episode_id'].count().reset_index(name='sepsis_events_by_episode_id')
-
-        sepsis_counts = counts_by_sepsis.merge(counts_by_episode, on='encounter_block', how='outer')
+        # ── Per-encounter sepsis counts via DuckDB streaming ───────────────
+        # Previously: pd.read_parquet(cache) → merge with encounter_mapping →
+        # filter sepsis==1 → two groupbys → merge — five frames of ~10 GB
+        # each at JHU scale (65M ASE rows × 15 cols), totalling ~30 GB of
+        # short-lived intermediates that pushed Sarah's run past her 125 GB
+        # SLURM cap on the merge step (silent OOM-kill).
+        # This SQL streams the cache parquet directly, joins against the
+        # small encounter_mapping (1 row per hospitalization) + the cohort
+        # filter, and aggregates to a ~50k-row per-encounter counts table.
+        # ase_df is never materialized in pandas.
+        import duckdb
+        _enc_map = encounter_mapping[['hospitalization_id', 'encounter_block']].copy()
+        _enc_map['hospitalization_id'] = _enc_map['hospitalization_id'].astype(str)
+        _final_hosp = pd.DataFrame({'hospitalization_id': [str(h) for h in final_hosp_ids]})
+        sepsis_counts = duckdb.sql(f"""
+            SELECT
+                e.encounter_block,
+                COUNT(*) FILTER (WHERE CAST(a.sepsis AS INT) = 1) AS sepsis_events_by_sepsis_col,
+                COUNT(a.episode_id) FILTER (WHERE CAST(a.sepsis AS INT) = 1) AS sepsis_events_by_episode_id
+            FROM read_parquet('{_ase_cache_path.as_posix()}') AS a
+            INNER JOIN _enc_map AS e
+                ON CAST(a.hospitalization_id AS VARCHAR) = e.hospitalization_id
+            INNER JOIN _final_hosp AS f
+                ON CAST(a.hospitalization_id AS VARCHAR) = f.hospitalization_id
+            GROUP BY e.encounter_block
+        """).df()
+        del _enc_map, _final_hosp
+        gc.collect()
+        print(f"\n✅ ASE computation complete: {len(sepsis_counts):,} encounters with >=1 sepsis-event row streamed via DuckDB.\n")
 
         # Drop any pre-existing sepsis columns to avoid _x/_y suffixes
         for _sc in ['sepsis_events_by_sepsis_col', 'sepsis_events_by_episode_id']:
@@ -4610,6 +4717,9 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         # Add sepsis incidence to strobe counts
         strobe_counts['sepsis_encounters'] = int(enc_with_sepsis)
         strobe_counts['sepsis_incidence_pct'] = round(100 * enc_with_sepsis / len(final_tableone_df), 1) if len(final_tableone_df) > 0 else 0
+
+        del sepsis_counts
+        gc.collect()
 
     except Exception as e:
         print(f"Warning: Failed to compute ASE: {e}. Proceeding without sepsis data.")
@@ -4805,6 +4915,12 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         print("\nSkipping SOFA computation block (ward mode)")
 
     for _sofa_iter in (range(1) if cohort_mode != 'ward' else range(0)):
+        # Force a collection before SOFA preloads so allocator pages from
+        # the preceding sepsis/CCI/medication blocks return to the OS.
+        # At large sites (JHU) Sarah peaked at 93 GB just before SOFA and
+        # then OOM'd; the preloads themselves only add a few GB, the rest
+        # was unreleased residual from earlier steps.
+        gc.collect()
         checkpoint("Starting SOFA Computation")
         print("Preparing SOFA cohort for Polars computation...")
 
@@ -4853,6 +4969,31 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                 print(f"   ⚠️ Vitals pre-load failed ({e}), will load per-batch")
                 _sofa_vitals_lazy = None
 
+        # Reuse the weight-only cache we built earlier for vasopressor dose
+        # conversion. compute_sofa_polars' internal med dose conversion needs
+        # weights too; without this it re-reads the full clif_vitals.parquet
+        # per batch (JHU hangs there). The cache is tiny — load and pass it
+        # through as preloaded_weights.
+        with _chkpt("sofa-preload-weights"):
+            try:
+                if _weight_cache_path.exists():
+                    _sofa_weights = (
+                        load_filtered_clif_table(
+                            str(_weight_cache_path),
+                            columns=['hospitalization_id', 'recorded_dttm', 'vital_value'],
+                            hosp_ids=_sofa_hosp_ids,
+                        )
+                        .rename({'vital_value': 'weight_kg'})
+                    )
+                    print(f"   ✅ Weights pre-loaded: {len(_sofa_weights):,} rows (from {_weight_cache_path.name})")
+                    _sofa_weights_lazy = _sofa_weights.lazy()
+                else:
+                    print(f"   ⚠️ Weight cache not found at {_weight_cache_path} — SOFA will read clif_vitals per batch")
+                    _sofa_weights_lazy = None
+            except Exception as e:
+                print(f"   ⚠️ Weights pre-load failed ({e}), will load per-batch")
+                _sofa_weights_lazy = None
+
         SOFA_BATCH_SIZE = 20_000
         try:
             if len(sofa_cohort_df) > SOFA_BATCH_SIZE:
@@ -4876,6 +5017,7 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                         timezone=config['timezone'],
                         preloaded_labs=_sofa_labs_lazy,
                         preloaded_vitals=_sofa_vitals_lazy,
+                        preloaded_weights=_sofa_weights_lazy,
                     ).to_pandas()
                     _sofa_parts.append(_part)
                     del _batch_pl, _part
@@ -4893,6 +5035,7 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                     id_name='encounter_block',
                     preloaded_labs=_sofa_labs_lazy,
                     preloaded_vitals=_sofa_vitals_lazy,
+                    preloaded_weights=_sofa_weights_lazy,
                     extremal_type='worst',
                     fill_na_scores_with_zero=True,
                     remove_outliers=True,
@@ -4909,12 +5052,20 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
             print("Proceeding without SOFA scores.")
             sofa_scores = pd.DataFrame(columns=['encounter_block', 'sofa_total'])
 
-        # Free preloaded SOFA data
-        for _v in ('_sofa_labs', '_sofa_vitals', '_sofa_labs_lazy', '_sofa_vitals_lazy'):
-            try:
-                del locals()[_v]
-            except (KeyError, NameError):
-                pass
+        # Free preloaded SOFA data. `del locals()[name]` is a no-op in
+        # function scope — locals() returns a snapshot dict, so the actual
+        # local refs stayed alive and held ~12 GB through year-sharded
+        # processing at JHU. Explicit `del` actually drops them. The eager
+        # *_pl objects exist only on successful pre-load (inside try-blocks),
+        # so guard each with try/except NameError; the *_lazy aliases are
+        # always assigned (LazyFrame or None) so a single del covers them.
+        try: del _sofa_labs
+        except NameError: pass
+        try: del _sofa_vitals
+        except NameError: pass
+        try: del _sofa_weights
+        except NameError: pass
+        del _sofa_labs_lazy, _sofa_vitals_lazy, _sofa_weights_lazy
         gc.collect()
 
         # Note: death_enc will come from final_tableone_df when we merge later
@@ -5576,11 +5727,7 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                         _src_mtime = max(_src_mtime, _p.stat().st_mtime)
                 _ase_cache_valid = _ase_cache_path.stat().st_mtime >= _src_mtime
 
-            if _ase_cache_valid:
-                ase_df = pd.read_parquet(_ase_cache_path)
-                ase_df = ase_df[ase_df['hospitalization_id'].isin(final_hosp_ids)]
-                print(f"   ✅ ASE cache hit — {len(ase_df):,} rows for ward cohort")
-            else:
+            if not _ase_cache_valid:
                 ASE_BATCH_SIZE = 20_000
                 if len(final_hosp_ids) > ASE_BATCH_SIZE:
                     batches = [
@@ -5600,11 +5747,11 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                         )
                         ase_parts.append(part)
                         gc.collect()
-                    ase_df = pd.concat(ase_parts, ignore_index=True)
+                    ase_df_tmp = pd.concat(ase_parts, ignore_index=True)
                     del ase_parts
                     gc.collect()
                 else:
-                    ase_df = compute_ase(
+                    ase_df_tmp = compute_ase(
                         hospitalization_ids=final_hosp_ids,
                         config_path=config_path,
                         data_directory=config['tables_path'],
@@ -5612,18 +5759,34 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
                         verbose=True
                     )
                 _ase_cache_path.parent.mkdir(parents=True, exist_ok=True)
-                ase_df.to_parquet(_ase_cache_path, index=False)
+                ase_df_tmp.to_parquet(_ase_cache_path, index=False)
                 print(f"   Cached ASE → {_ase_cache_path.name}")
+                del ase_df_tmp
+                gc.collect()
+            else:
+                print(f"   ✅ ASE cache valid → streaming from {_ase_cache_path.name} via DuckDB")
 
-            # Map hospitalization_id → encounter_block and merge
-            ase_enc = ase_df.merge(
-                encounter_mapping[['hospitalization_id', 'encounter_block']],
-                on='hospitalization_id', how='inner'
-            )
-            sepsis_rows = ase_enc[ase_enc['sepsis'] == 1]
-            counts_by_sepsis = sepsis_rows.groupby('encounter_block').size().reset_index(name='sepsis_events_by_sepsis_col')
-            counts_by_episode = sepsis_rows.groupby('encounter_block')['episode_id'].count().reset_index(name='sepsis_events_by_episode_id')
-            sepsis_counts = counts_by_sepsis.merge(counts_by_episode, on='encounter_block', how='outer')
+            # Per-encounter sepsis counts via DuckDB streaming (see CI block
+            # for rationale). Avoids ~30 GB pandas intermediates at JHU scale.
+            import duckdb
+            _enc_map = encounter_mapping[['hospitalization_id', 'encounter_block']].copy()
+            _enc_map['hospitalization_id'] = _enc_map['hospitalization_id'].astype(str)
+            _final_hosp = pd.DataFrame({'hospitalization_id': [str(h) for h in final_hosp_ids]})
+            sepsis_counts = duckdb.sql(f"""
+                SELECT
+                    e.encounter_block,
+                    COUNT(*) FILTER (WHERE CAST(a.sepsis AS INT) = 1) AS sepsis_events_by_sepsis_col,
+                    COUNT(a.episode_id) FILTER (WHERE CAST(a.sepsis AS INT) = 1) AS sepsis_events_by_episode_id
+                FROM read_parquet('{_ase_cache_path.as_posix()}') AS a
+                INNER JOIN _enc_map AS e
+                    ON CAST(a.hospitalization_id AS VARCHAR) = e.hospitalization_id
+                INNER JOIN _final_hosp AS f
+                    ON CAST(a.hospitalization_id AS VARCHAR) = f.hospitalization_id
+                GROUP BY e.encounter_block
+            """).df()
+            del _enc_map, _final_hosp
+            gc.collect()
+
             # Drop any pre-existing sepsis columns to avoid _x/_y suffixes
             for _sc in ['sepsis_events_by_sepsis_col', 'sepsis_events_by_episode_id']:
                 if _sc in final_tableone_df.columns:
@@ -5636,7 +5799,8 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
             print(f"   Encounters with >=1 sepsis event: {enc_with_sepsis:,} / {len(final_tableone_df):,}")
             strobe_counts['sepsis_encounters'] = int(enc_with_sepsis)
             strobe_counts['sepsis_incidence_pct'] = round(100 * enc_with_sepsis / len(final_tableone_df), 1) if len(final_tableone_df) > 0 else 0
-            del ase_df, ase_enc
+            del sepsis_counts
+            gc.collect()
         except Exception as e:
             print(f"   ⚠️ Ward ASE failed: {e}. Proceeding without sepsis data.")
             traceback.print_exc()
