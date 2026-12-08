@@ -5,7 +5,6 @@ from .patient_analysis import PatientAnalyzer
 from .hospitalization_analysis import HospitalizationAnalyzer
 from .adt_analysis import ADTAnalyzer
 from .code_status_analysis import CodeStatusAnalyzer
-from .crrt_therapy_analysis import CRRTTherapyAnalyzer
 from .mcs_analysis import MCSAnalyzer
 from .hospital_diagnosis_analysis import HospitalDiagnosisAnalyzer
 from .labs_analysis import LabsAnalyzer
@@ -26,13 +25,22 @@ from clifpy.clif_orchestrator import TABLE_CLASSES
 # analytics are listed explicitly; every other table clifpy registers gets
 # schema-driven validation via GenericTableAnalyzer, so new 3.0 tables (e.g.
 # renal_replacement_therapy) are validated as soon as clifpy ships them.
-# 'ecmo_mcs' is clifpy's 2.1 name, superseded by 'mcs' in 3.0.
+# _NOT_IN_CLIF_30 are tables clifpy still registers for 2.1 compatibility but
+# which no longer exist in the CLIF 3.0 dictionary; they are excluded so absent
+# 2.1-only tables don't show up as findings on a 3.0 site:
+#   ecmo_mcs     — renamed to 'mcs' in 3.0.
+#   crrt_therapy — 3.0 merged continuous and intermittent renal replacement into
+#                  'renal_replacement_therapy' (intermittent modes are
+#                  mode_category values ihd/iuf). clifpy keeps the class for 2.1
+#                  and for SOFA2 kidney scoring, and aliases it to the RRT schema
+#                  at 3.0, so the sweep would otherwise validate the same schema
+#                  twice under two names. See clifpy b185498.
+_NOT_IN_CLIF_30 = ('ecmo_mcs', 'crrt_therapy')
 TABLE_ANALYZERS = {
     'patient': PatientAnalyzer,
     'hospitalization': HospitalizationAnalyzer,
     'adt': ADTAnalyzer,
     'code_status': CodeStatusAnalyzer,
-    'crrt_therapy': CRRTTherapyAnalyzer,
     'mcs': MCSAnalyzer,
     'hospital_diagnosis': HospitalDiagnosisAnalyzer,
     'labs': LabsAnalyzer,
@@ -50,7 +58,7 @@ TABLE_ANALYZERS = {
 TABLE_ANALYZERS.update({
     name: make_generic_analyzer(name)
     for name in sorted(TABLE_CLASSES)
-    if name not in TABLE_ANALYZERS and name != 'ecmo_mcs'
+    if name not in TABLE_ANALYZERS and name not in _NOT_IN_CLIF_30
 })
 
 __all__ = [
@@ -59,7 +67,6 @@ __all__ = [
     'HospitalizationAnalyzer',
     'ADTAnalyzer',
     'CodeStatusAnalyzer',
-    'CRRTTherapyAnalyzer',
     'MCSAnalyzer',
     'HospitalDiagnosisAnalyzer',
     'LabsAnalyzer',

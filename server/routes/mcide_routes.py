@@ -49,8 +49,6 @@ async def get_mcide(name: str):
     # Load summary stats
     if os.path.exists(stats_dir):
         patterns = [f"{name}_*.json"]
-        if name == 'crrt_therapy':
-            patterns = ["crrt_*.json"]
         for pattern in patterns:
             for stats_file in sorted(glob.glob(os.path.join(stats_dir, pattern))):
                 try:

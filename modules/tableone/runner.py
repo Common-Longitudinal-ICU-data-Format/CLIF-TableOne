@@ -175,7 +175,7 @@ class TableOneRunner:
             print(f"{'='*80}")
             print(f"\nError: {e}")
             print(f"\nTraceback:")
-            traceback.print_exc()
+            traceback.print_exc(file=sys.stdout)  # stdout: run_project only captures stdout into the log
             return False
 
     def execute_suppression(self):
@@ -188,6 +188,7 @@ class TableOneRunner:
         print(f"{'='*80}\n")
 
         from .suppression import apply_suppression_to_tree, MergeRules
+        from .long_format import write_long_for_tree
         from modules.utils.output_paths import (
             TABLEONE_INTERMEDIATE,
             tableone_raw_dir, tableone_final_dir,
@@ -208,7 +209,8 @@ class TableOneRunner:
                 if not src.exists():
                     return
                 written = apply_suppression_to_tree(src, dst, rules)
-                print(f"   {label}: {len(written)} CSV(s) → {dst.resolve()}")
+                long_written = write_long_for_tree(dst, self.config.get('site_name', ''))
+                print(f"   {label}: {len(written)} CSV(s) + {len(long_written)} long file(s) → {dst.resolve()}")
                 total += len(written)
 
             if self.cohort_mode == 'ward':
@@ -229,7 +231,7 @@ class TableOneRunner:
 
         except Exception as e:
             print(f"\n❌ Suppression failed: {e}")
-            traceback.print_exc()
+            traceback.print_exc(file=sys.stdout)  # stdout: run_project only captures stdout into the log
             print("   Raw intermediate files are preserved for debugging.")
             return False
 

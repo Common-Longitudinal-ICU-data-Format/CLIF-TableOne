@@ -83,7 +83,8 @@ class ProjectRunner:
             'tableone': None,
             'tableone_ward': None,
             'get_ecdf': None,
-            'overall_success': False
+            'overall_success': False,
+            'can_launch_app': False
         }
 
     def setup_logging(self):
@@ -660,18 +661,20 @@ class ProjectRunner:
 
         log = self.logger
         try:
-            log.info("--- Environment diagnostics ---")
+            log.info("--- Pre-run diagnostics (OOM forensics) ---")
             log.info(f"Platform: {platform.system()} {platform.release()} ({platform.machine()})")
             log.info(f"Python: {platform.python_version()}")
 
-            # RAM / cgroup limit (Linux only)
+            # RAM. psutil works on macOS and Linux; /proc/meminfo does not
+            # exist on macOS, which silently dropped these two lines — the most
+            # important numbers here — from every macOS run.
             try:
-                with open('/proc/meminfo') as f:
-                    mem = dict(line.split(':', 1) for line in f if ':' in line)
-                log.info(f"MemTotal: {mem.get('MemTotal', '?').strip()}")
-                log.info(f"MemAvailable: {mem.get('MemAvailable', '?').strip()}")
-            except Exception:
-                pass
+                import psutil
+                vm = psutil.virtual_memory()
+                log.info(f"MemTotal: {vm.total / 1024**3:.1f} GiB")
+                log.info(f"MemAvailable: {vm.available / 1024**3:.1f} GiB")
+            except Exception as e:
+                log.info(f"RAM check skipped: {e}")
             for cg_path in ('/sys/fs/cgroup/memory.max',
                             '/sys/fs/cgroup/memory/memory.limit_in_bytes'):
                 try:
@@ -681,9 +684,12 @@ class ProjectRunner:
                 except Exception:
                     continue
 
-            # OOM-killer hits
+            # OOM-killer hits. Linux-only: macOS kills via jetsam, which
+            # never shows up in dmesg/journalctl, so on Darwin these checks can
+            # only ever log a non-finding.
             oom_found = False
-            if shutil.which('dmesg'):
+            is_linux = platform.system() == 'Linux'
+            if is_linux and shutil.which('dmesg'):
                 try:
                     res = subprocess.run(
                         ['dmesg', '-T'],
@@ -704,7 +710,7 @@ class ProjectRunner:
                         log.info(f"dmesg unavailable (rc={res.returncode}); may need sudo")
                 except Exception as e:
                     log.info(f"dmesg check skipped: {e}")
-            if not oom_found and shutil.which('journalctl'):
+            if is_linux and not oom_found and shutil.which('journalctl'):
                 try:
                     res = subprocess.run(
                         ['journalctl', '-k', '--since', '24 hours ago', '--no-pager'],
@@ -747,9 +753,9 @@ class ProjectRunner:
                 else:
                     log.info(f"Cache MISSING: {fpath} (will be built on first med-conversion pass)")
 
-            log.info("--- End environment diagnostics ---")
+            log.info("--- End pre-run diagnostics ---")
         except Exception as e:
-            log.warning(f"Environment diagnostics failed: {e}")
+            log.warning(f"Pre-run diagnostics failed: {e}")
 
     def _parse_peak_rss(self, report_path):
         """Extract 'Peak Memory: NNNN.N MB' from a step execution report. Returns float MB or None."""
@@ -953,15 +959,19 @@ class ProjectRunner:
         else:
             overall = "[SUCCESS]"
 
+        # Two separate verdicts:
+        #   overall_success — did every step succeed? Drives the process exit code.
+        #   can_launch_app  — is the app usable? Gated ONLY on critical tables.
+        # A failed Table One / ECDF leaves the app launchable with less data in
+        # it, so it must not block the launch (each failure is warned about
+        # individually before launch). PARTIAL validation is allowed through.
         if self.results['validation']:
-            # App-launch gate: critical tables must pass; PARTIAL on validation
-            # is still allowed to proceed downstream.
-            self.results['overall_success'] = (
-                self.results['validation'].get('critical_tables_ok', False)
-                and overall != "[FAILED]"
-            )
+            critical_ok = self.results['validation'].get('critical_tables_ok', False)
+            self.results['overall_success'] = critical_ok and overall != "[FAILED]"
+            self.results['can_launch_app'] = critical_ok
         else:
             self.results['overall_success'] = (overall != "[FAILED]")
+            self.results['can_launch_app'] = True
 
         print_and_log(f"\nOverall Status:    {overall}")
 
@@ -1178,14 +1188,20 @@ class ProjectRunner:
         self.logger.info(f"Configuration: {self.config_path}")
         self.logger.info(f"Data Directory: {self.config.get('tables_path', 'NOT SET')}")
         self.logger.info(f"Site Name: {self.config.get('site_name', 'NOT SET')}")
-        self.logger.info(f"Workflow Steps:")
-        self.logger.info(f"  1. Validation:        {'[OK]' if validate else '[X]'}")
-        self.logger.info(f"  2. Table One (CI):    {'[OK]' if tableone else '[X]'}")
-        self.logger.info(f"  2b. Table One (Ward): {'[OK]' if ward_tableone else '[X]'}")
-        self.logger.info(f"  3. Get ECDF:          {'[OK]' if get_ecdf else '[X]'}")
+        # Plan, not results — this banner prints before any step runs. Avoid
+        # [OK]/[X] here: they read as pass/fail and collide with the outcome
+        # statuses ([SUCCESS]/[PARTIAL]/[FAILED]) in the end-of-run summary.
+        def _planned(enabled):
+            return '[REQUESTED]' if enabled else '[SKIPPED]'
+
+        self.logger.info(f"Workflow Steps (outcomes are in the summary at the end):")
+        self.logger.info(f"  1. Validation:        {_planned(validate)}")
+        self.logger.info(f"  2. Table One (CI):    {_planned(tableone)}")
+        self.logger.info(f"  2b. Table One (Ward): {_planned(ward_tableone)}")
+        self.logger.info(f"  3. Get ECDF:          {_planned(get_ecdf)}")
         self.logger.info("="*80)
 
-        # Environment diagnostics — capture once per run so the log carries
+        # Pre-run diagnostics — capture once per run so the log carries
         # the info needed to triage hangs/kills on remote sites without a
         # second round-trip. Best-effort; never raises.
         self._log_environment_diagnostics()
@@ -1263,9 +1279,12 @@ class ProjectRunner:
             shutil.make_archive(str(_zip_path), 'zip', str(_final_dir.parent), 'final')
             print(f"\n📦 Zipped results: output/final.zip (upload this to Box)")
 
-        # App launch logic - launch unless critical tables failed
-        # Allow override with --continue-on-error
-        should_launch = overall_success or kwargs.get('continue_on_error', False)
+        # App launch logic - launch unless critical tables failed.
+        # Failed downstream steps (Table One, ECDF) do NOT block the launch;
+        # they are surfaced as warnings below. --continue-on-error bypasses even
+        # the critical-tables gate.
+        can_launch_app = self.results.get('can_launch_app', overall_success)
+        should_launch = can_launch_app or kwargs.get('continue_on_error', False)
 
         if should_launch:
             # Check if user wants to skip app launch
@@ -1292,7 +1311,7 @@ class ProjectRunner:
                     print("   The app will launch but ECDF data will not be available")
                     warnings_shown = True
 
-                if not overall_success and kwargs.get('continue_on_error', False):
+                if not can_launch_app and kwargs.get('continue_on_error', False):
                     print("\n⚠️  Warning: Critical tables validation failed")
                     print("   Launching app anyway due to --continue-on-error flag")
                     warnings_shown = True

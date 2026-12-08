@@ -32,13 +32,13 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-# TEMPORARY (polars migration, 2026-08): clifpy's polars-only validator/table layer and
+# NOTE: was a local editable path (../clifpy) during the polars migration (2026-08): clifpy's polars-only validator/table layer and
 # `load_data(return_format='polars_lazy')` live on the `dqa-implementation-v3-0` branch,
 # which is still moving. Point at the sibling checkout while we develop against it.
 # Before sharing with sites, switch back to a git ref, e.g.
 #   clifpy = { git = "https://github.com/Common-Longitudinal-ICU-data-Format/clifpy.git", branch = "dqa-implementation-v3-0" }
 # (previous pin: branch "feat/clif-3.0-schema-versioning" @ ff7adc1 — see tag `pre-polars-pin`).
-clifpy = { path = "../clifpy", editable = true }
+clifpy = { git = "https://github.com/Common-Longitudinal-ICU-data-Format/clifpy.git", branch = "main-3.0" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

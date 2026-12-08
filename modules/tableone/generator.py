@@ -5085,6 +5085,29 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
         sofa_mortality.columns = ['sofa_score', 'mortality_rate', 'count']
         sofa_mortality['mortality_rate'] = sofa_mortality['mortality_rate'] * 100  # Convert to percentage
 
+        # SOFA can legitimately yield nothing: the computation above failed and
+        # fell back to an empty frame, or the cohort has no ICU encounters.
+        # Everything below plots/exports per-score mortality, and on an empty
+        # frame `int(sofa_mortality['sofa_score'].min())` is int(NaN) -> the
+        # whole Table One run died ~90 lines after the "Proceeding without SOFA
+        # scores" recovery claimed it had degraded gracefully. Degrade for real:
+        # still merge (so sofa_total exists, all-null, for downstream code),
+        # skip the plot and CSV, and let the rest of Table One finish.
+        if sofa_mortality.empty:
+            print("\n⚠️ No SOFA scores available — skipping SOFA mortality plot and CSV.")
+            print("   Table One will still be generated; SOFA columns will be empty.")
+            final_tableone_df = final_tableone_df.merge(
+                sofa_scores, on='encounter_block', how='left'
+            )
+            del sofa_scores, sofa_mortality, sofa_cohort_df
+            try:
+                del sofa_scores_with_death
+            except NameError:
+                pass
+            gc.collect()
+            checkpoint("SOFA Computation Complete (no scores)")
+            continue
+
         # Step 2: Calculate confidence intervals (optional, for error bars)
         # Using Wilson score interval for binomial proportions
         def wilson_ci(successes, n, confidence=0.95):

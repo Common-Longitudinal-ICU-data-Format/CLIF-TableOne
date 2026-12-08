@@ -78,17 +78,23 @@ def _create_resp_support_episodes(
     # mode ('pressure support/cpap' in 2.1, 'ps_or_cpap' in 3.0) does NOT match here
     # (it contains 'cpap' and lacks the 'pressure support' substring), so this only
     # fires on non-permissible bare 'pressure support' values — same as the 2.1 behavior.
-    resp_df = resp_df.with_columns([
-        pl.when(
-            pl.col('device_category').is_null() &
-            pl.col('mode_category').is_not_null() &
-            pl.col('mode_name').str.to_lowercase().str.contains(r"(?:ps|pressure_support)") &
-            ~pl.col('mode_name').str.to_lowercase().str.contains(r"cpap")
-        )
-        .then(pl.lit('nippv'))
-        .otherwise(pl.col('device_category'))
-        .alias('device_category')
-    ])
+    # Guarded the same way as the lpm_set block below: a site whose
+    # respiratory_support lacks mode_name loses this one heuristic rather than
+    # failing the whole SOFA computation.
+    if 'mode_name' in resp_df.columns:
+        resp_df = resp_df.with_columns([
+            pl.when(
+                pl.col('device_category').is_null() &
+                pl.col('mode_category').is_not_null() &
+                pl.col('mode_name').str.to_lowercase().str.contains(r"(?:ps|pressure_support)") &
+                ~pl.col('mode_name').str.to_lowercase().str.contains(r"cpap")
+            )
+            .then(pl.lit('nippv'))
+            .otherwise(pl.col('device_category'))
+            .alias('device_category')
+        ])
+    else:
+        logger.warning("mode_name absent — skipping NIPPV detection heuristic")
 
     # === HEURISTIC 3: Room air FiO2 default ===
     # Set FiO2 = 0.21 for room air when missing
@@ -621,8 +627,13 @@ def _load_respiratory_support(
         })
 
     # Define columns to load
+    # mode_name is required by the NIPPV heuristic in
+    # _create_resp_support_episodes (3.0 puts bare "pressure support" in
+    # mode_name, since mode_category only holds permissible values); lpm_set
+    # drives the nasal-cannula FiO2 imputation. Both must survive the column
+    # narrowing further down or those heuristics break.
     load_columns = ['hospitalization_id', 'recorded_dttm', 'device_category', 'mode_category',
-                    'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
+                    'mode_name', 'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
 
     # Stream the parquet via DuckDB with the cohort filter applied at scan
     # time. The prior pd.read_parquet path loaded the full table (77M rows at
@@ -680,8 +691,15 @@ def _load_respiratory_support(
     
     # Select columns
     id_cols = [col for col in cohort_df.columns if col not in ['start_dttm', 'end_dttm']]
-    resp_pd = resp_pd[[*id_cols, 'recorded_dttm', 'device_category', 'mode_category', 
-                       'fio2_set', 'start_dttm', 'end_dttm']]
+    _keep = [*id_cols, 'recorded_dttm', 'device_category', 'mode_category',
+             'mode_name', 'fio2_set', 'lpm_set', 'start_dttm', 'end_dttm']
+    _missing = [c for c in _keep if c not in resp_pd.columns]
+    if _missing:
+        logger.warning(
+            f"respiratory_support missing column(s) {_missing}; the heuristics that "
+            f"use them will be skipped"
+        )
+    resp_pd = resp_pd[[c for c in _keep if c in resp_pd.columns]]
     
     # Convert to polars for the rest of processing
     logger.info("Converting to polars for episode processing...")

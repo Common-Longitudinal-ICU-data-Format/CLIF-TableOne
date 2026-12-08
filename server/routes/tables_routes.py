@@ -54,12 +54,17 @@ def _get_clif_version(table_name: str) -> str | None:
     _clif_version_cache[table_name] = version
     return version
 
+# The 15 CLIF 3.0 beta tables. Every one must always render in the dashboard,
+# whether or not the site has a file for it — an absent beta table is itself a
+# finding, so the list is hardcoded rather than derived from what loaded.
+# crrt_therapy is deliberately absent: CLIF 3.0 merged continuous and
+# intermittent renal replacement into renal_replacement_therapy (an alpha
+# table), and clifpy dropped the 3.0 crrt_therapy schema in b185498.
 TABLE_DISPLAY_NAMES = {
     'patient': 'Patient',
     'hospitalization': 'Hospitalization',
     'adt': 'ADT',
     'code_status': 'Code Status',
-    'crrt_therapy': 'CRRT Therapy',
     'hospital_diagnosis': 'Hospital Diagnosis',
     'labs': 'Labs',
     'medication_admin_continuous': 'Medication Admin (Continuous)',

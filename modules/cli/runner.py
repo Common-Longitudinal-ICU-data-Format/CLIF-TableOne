@@ -258,13 +258,17 @@ class CLIAnalysisRunner:
             Overall results with per-table details
         """
         # Header
-        self.log(self.formatter.header("[HOSPITAL] CLIF TABLE ONE ANALYSIS"), force=True)
+        # Name the STEP, not the project. "CLIF TableOne" is the repo; this
+        # runner is the validation step that runs BEFORE Table One generation,
+        # and the old project-name banner read as if Table One had started.
+        self.log(self.formatter.header("[HOSPITAL] CLIF DATA VALIDATION"), force=True)
         self.log(f"{self.formatter.FOLDER} Data Directory: {self.data_dir}", force=True)
         from modules.utils.output_paths import PDF_REPORTS as _PDF_REPORTS_DISPLAY, validation_consolidated_dir as _validation_consolidated_display
         self.log(f"{self.formatter.FILE} Output Directory: {_PDF_REPORTS_DISPLAY} (reports), {_validation_consolidated_display()} (validation consolidated)", force=True)
         self.log(f"[LIST] Tables: {', '.join(tables)}", force=True)
-        self.log(f"[SEARCH] Validation: {'[OK]' if run_validation else '[X]'}", force=True)
-        self.log(f"[STATS] Summary: {'[OK]' if run_summary else '[X]'}", force=True)
+        # Plan, not results — printed before any table is processed.
+        self.log(f"[SEARCH] Validation: {'[QUEUED]' if run_validation else '[SKIPPED]'}", force=True)
+        self.log(f"[STATS] Summary: {'[QUEUED]' if run_summary else '[SKIPPED]'}", force=True)
         self.log("", force=True)
 
         results = {
@@ -457,7 +461,6 @@ class CLIAnalysisRunner:
                     'patient_assessments': collector.collect_patient_assessments,
                     # 'patient_procedures': collector.collect_patient_procedures,  # Not collecting MCIDE for this
                     'position': collector.collect_position,
-                    'crrt_therapy': collector.collect_crrt_stats,
                     'mcs': collector.collect_mcs_stats,
                     # 'hospital_diagnosis': collector.collect_hospital_diagnosis,  # Not collecting MCIDE for this
                     'code_status': collector.collect_code_status
