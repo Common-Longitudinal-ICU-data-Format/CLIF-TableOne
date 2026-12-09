@@ -284,10 +284,17 @@ def _load_labs(
     load_columns = ['hospitalization_id', 'lab_result_dttm', 'lab_category', 'lab_value', 'lab_value_numeric']
 
     # Load labs with filters
-    if filetype == 'parquet':
-        labs = pl.scan_parquet(str(file_path)).select(load_columns)
-    else:
-        labs = pl.scan_csv(str(file_path)).select(load_columns)
+    labs = pl.scan_parquet(str(file_path)) if filetype == 'parquet' else pl.scan_csv(str(file_path))
+    # CLIF 3.0 files urine (and pleural / peritoneal) creatinine under lab_category 'creatinine' with its
+    # lab_specimen_category; renal SOFA needs blood creatinine only. Rows without a specimen are kept.
+    has_specimen = 'lab_specimen_category' in labs.collect_schema().names()
+    labs = labs.select(load_columns + (['lab_specimen_category'] if has_specimen else []))
+    if has_specimen:
+        labs = labs.filter(
+            (pl.col('lab_category').str.to_lowercase() != 'creatinine') |
+            pl.col('lab_specimen_category').is_null() |
+            (pl.col('lab_specimen_category').str.to_lowercase() == 'plasma_blood')
+        ).drop('lab_specimen_category')
 
     # Normalize hospitalization_id to Utf8 for consistent type matching
     labs = labs.with_columns([
@@ -552,7 +559,7 @@ def _load_respiratory_support(
         })
 
     # Define columns to load
-    load_columns = ['hospitalization_id', 'recorded_dttm', 'device_category', 'mode_category',
+    load_columns = ['hospitalization_id', 'recorded_dttm', 'device_category', 'mode_category', 'mode_name',
                     'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
 
     logger.info("Loading respiratory support with pandas...")
@@ -608,8 +615,10 @@ def _load_respiratory_support(
     
     # Select columns
     id_cols = [col for col in cohort_df.columns if col not in ['start_dttm', 'end_dttm']]
-    resp_pd = resp_pd[[*id_cols, 'recorded_dttm', 'device_category', 'mode_category', 
-                       'fio2_set', 'start_dttm', 'end_dttm']]
+    # mode_name feeds the NIPPV heuristic and lpm_set the nasal-cannula FiO2 imputation in
+    # _create_resp_support_episodes; dropping them here made SOFA fail (mode_name) or skip a step (lpm_set).
+    resp_pd = resp_pd[[*id_cols, 'recorded_dttm', 'device_category', 'mode_category', 'mode_name',
+                       'fio2_set', 'lpm_set', 'start_dttm', 'end_dttm']]
     
     # Convert to polars for the rest of processing
     logger.info("Converting to polars for episode processing...")
