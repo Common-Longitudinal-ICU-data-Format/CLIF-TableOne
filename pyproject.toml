@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Validation and TableOne Cohort for CLIF-3.0"
 requires-python = ">=3.11"
 dependencies = [
-    "clifpy>=3.0.0",
+    "clifpy>=3.0.1",
     "duckdb>=1.4.1",
     "jupyter>=1.1.1",
     "lifelines>=0.27.0",
@@ -31,4 +31,3 @@ dependencies = [
     "upsetplot>=0.9.0",
     "venny4py>=1.0.3",
 ]
-
