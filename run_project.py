@@ -1061,6 +1061,8 @@ class ProjectRunner:
         self.logger.info(f"  3. Get ECDF:          {'[OK]' if get_ecdf else '[X]'}")
         self.logger.info("="*80)
 
+        critical_tables_ok = True  # stays True if validation is skipped
+
         # Step 1: Validation
         if validate:
             print("\n[DEBUG] Starting validation step...")
@@ -1136,7 +1138,10 @@ class ProjectRunner:
 
         # App launch logic - launch unless critical tables failed
         # Allow override with --continue-on-error
-        should_launch = overall_success or kwargs.get('continue_on_error', False)
+        # A failed Table One / ECDF step only produces warnings below; it should
+        # not block the app. Only a critical-tables failure does.
+        should_launch = (overall_success or critical_tables_ok
+                         or kwargs.get('continue_on_error', False))
 
         if should_launch:
             # Check if user wants to skip app launch
@@ -1163,7 +1168,7 @@ class ProjectRunner:
                     print("   The app will launch but ECDF data will not be available")
                     warnings_shown = True
 
-                if not overall_success and kwargs.get('continue_on_error', False):
+                if not critical_tables_ok and kwargs.get('continue_on_error', False):
                     print("\n⚠️  Warning: Critical tables validation failed")
                     print("   Launching app anyway due to --continue-on-error flag")
                     warnings_shown = True

@@ -198,7 +198,11 @@ def discover_lab_category_units(
         - reference_unit: str
         - n_rows: int (total rows in labs for this pair)
     """
-    labs_path = db.table_path('labs')
+    try:
+        labs_path = db.table_path('labs')
+    except FileNotFoundError as e:
+        print(f"⚠️  {e}. Skipping lab ECDFs (vitals/respiratory still processed).")
+        return pd.DataFrame(columns=['lab_category', 'reference_unit', 'n_rows'])
 
     print(f"Discovering lab category-unit combinations from {labs_path}...")
 
@@ -253,6 +257,10 @@ def write_lab_category_units_csv(
         })
 
     status_order = {'ok': 0, 'unit_mismatch': 1, 'not_in_spec': 2}
+    if not rows:  # no labs table at this site
+        pd.DataFrame(columns=['lab_category', 'reference_unit', 'n_rows',
+                              'schema_status', 'canonical_unit']).to_csv(output_path, index=False)
+        return output_path
     df = pd.DataFrame(rows)
     df['_ord'] = df['schema_status'].map(status_order).fillna(99)
     df = df.sort_values(['_ord', 'n_rows'], ascending=[True, False]).drop(columns='_ord')

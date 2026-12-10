@@ -282,6 +282,15 @@ def _load_labs(
 
     # Define columns to load
     load_columns = ['hospitalization_id', 'lab_result_dttm', 'lab_category', 'lab_value', 'lab_value_numeric']
+    # CLIF 3.0: the same lab_category (e.g. creatinine) can be a urine specimen.
+    # Load the specimen so urine results are not scored as blood values.
+    _all_cols = (pl.scan_parquet(str(file_path)) if filetype == 'parquet'
+                 else pl.scan_csv(str(file_path))).collect_schema().names()
+    has_specimen = 'lab_specimen_category' in _all_cols
+    if has_specimen:
+        load_columns.append('lab_specimen_category')
+    else:
+        logger.warning("labs has no lab_specimen_category; cannot exclude urine specimens")
 
     # Load labs with filters
     if filetype == 'parquet':
@@ -302,6 +311,13 @@ def _load_labs(
         pl.col('lab_category').is_in(REQUIRED_LABS) &
         pl.col('hospitalization_id').is_in(hospitalization_ids)
     )
+
+    # SOFA uses blood/plasma values only: drop urine specimens (null specimen kept)
+    if has_specimen:
+        labs = labs.filter(
+            pl.col('lab_specimen_category').is_null() |
+            (pl.col('lab_specimen_category').str.to_lowercase() != 'urine')
+        )
 
     # Standardize datetime column to consistent timezone and time unit BEFORE join
     if timezone:
@@ -546,14 +562,16 @@ def _load_respiratory_support(
             'hospitalization_id': pl.Utf8,
             'recorded_dttm': pl.Datetime,
             'device_category': pl.Utf8,
+            'mode_name': pl.Utf8,
             'mode_category': pl.Utf8,
             'fio2_set': pl.Float64,
+            'lpm_set': pl.Float64,
             'device_rank': pl.Int64
         })
 
     # Define columns to load
-    load_columns = ['hospitalization_id', 'recorded_dttm', 'device_category', 'mode_category',
-                    'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
+    load_columns = ['hospitalization_id', 'recorded_dttm', 'device_category', 'mode_name',
+                    'mode_category', 'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
 
     logger.info("Loading respiratory support with pandas...")
     
@@ -608,8 +626,8 @@ def _load_respiratory_support(
     
     # Select columns
     id_cols = [col for col in cohort_df.columns if col not in ['start_dttm', 'end_dttm']]
-    resp_pd = resp_pd[[*id_cols, 'recorded_dttm', 'device_category', 'mode_category', 
-                       'fio2_set', 'start_dttm', 'end_dttm']]
+    resp_pd = resp_pd[[*id_cols, 'recorded_dttm', 'device_category', 'mode_name',
+                       'mode_category', 'fio2_set', 'lpm_set', 'start_dttm', 'end_dttm']]
     
     # Convert to polars for the rest of processing
     logger.info("Converting to polars for episode processing...")
