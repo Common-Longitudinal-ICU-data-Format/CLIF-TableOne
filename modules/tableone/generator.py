@@ -3840,7 +3840,10 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
     del meds_raw
 
     # Get converted data
-    meds_converted = clif.medication_admin_continuous.df_converted.copy()
+    # clifpy 3.0 may return polars here; the rest of this pipeline is pandas.
+    _dfc = clif.medication_admin_continuous.df_converted
+    meds_converted = _dfc.to_pandas() if isinstance(_dfc, pl.DataFrame) else _dfc.copy()
+    del _dfc
 
     # Use converted doses where available — clifpy stores the result in
     # med_dose_converted but our pipeline reads med_dose everywhere.
@@ -3854,6 +3857,8 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
 
     # Check conversion results
     conversion_counts = clif.medication_admin_continuous.conversion_counts
+    if isinstance(conversion_counts, pl.DataFrame):
+        conversion_counts = conversion_counts.to_pandas()
 
     print("\n=== Conversion Summary ===")
     success_count = conversion_counts[conversion_counts['_convert_status'] == 'success']['count'].sum()
@@ -4376,8 +4381,11 @@ def main(memory_monitor=None, cohort_mode='critical_illness', force_refresh=Fals
     if hasattr(clif, 'medication_admin_continuous') and clif.medication_admin_continuous is not None:
         if hasattr(clif.medication_admin_continuous, 'df_converted'):
             del clif.medication_admin_continuous.df_converted
-        if hasattr(clif.medication_admin_continuous, 'df'):
-            del clif.medication_admin_continuous.df
+        # clifpy 3.0: `df` is a read-only property backed by `_data` (polars)
+        # and a cached pandas copy `_df_pandas`; release both.
+        for _attr in ('_data', '_df_pandas'):
+            if hasattr(clif.medication_admin_continuous, _attr):
+                setattr(clif.medication_admin_continuous, _attr, None)
     plt.close('all')
     gc.collect()
     checkpoint("Medication Analysis Complete")

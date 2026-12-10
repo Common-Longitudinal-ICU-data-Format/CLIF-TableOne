@@ -297,6 +297,20 @@ def _load_labs(
     load_columns = ['hospitalization_id', 'lab_result_dttm', 'lab_category',
                     'lab_value_numeric']
 
+    # CLIF 3.0: the same lab_category (e.g. creatinine) can be a urine specimen.
+    # Load the specimen (schema check only, no data read) so urine results are
+    # not scored as blood values.
+    if filetype == 'parquet':
+        import pyarrow.parquet as pq
+        _file_cols = pq.read_schema(file_path).names
+    else:
+        _file_cols = pd.read_csv(file_path, nrows=0).columns.tolist()
+    has_specimen = 'lab_specimen_category' in _file_cols
+    if has_specimen:
+        load_columns.append('lab_specimen_category')
+    else:
+        logger.warning("labs has no lab_specimen_category; cannot exclude urine specimens")
+
     # Stream the parquet via DuckDB with cohort + category filter applied at
     # scan time. The prior pl.scan_parquet(...).filter(is_in(big_list)) path
     # silently aborts at JHU scale (109M-row labs parquet × 1000+ hosp_ids):
@@ -325,6 +339,12 @@ def _load_labs(
             labs_pd['hospitalization_id'].isin(hospitalization_ids)
         ]
     logger.info(f"✓ Loaded {len(labs_pd)} lab rows for target hospitalizations")
+
+    # SOFA uses blood/plasma values only: drop urine specimens (null specimen kept)
+    if has_specimen:
+        _spec = labs_pd['lab_specimen_category']
+        labs_pd = labs_pd[_spec.isna() | (_spec.str.lower() != 'urine')]
+        logger.info(f"✓ {len(labs_pd)} lab rows after excluding urine specimens")
 
     # Convert datetime and timezone with pandas
     if timezone:

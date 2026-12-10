@@ -414,7 +414,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "clifpy", git = "https://github.com/Common-Longitudinal-ICU-data-Format/clifpy.git?branch=main-3.0" },
+    { name = "clifpy", specifier = ">=3.0.1" },
     { name = "duckdb", specifier = ">=1.4.1" },
     { name = "fastapi", specifier = ">=0.115.0" },
     { name = "jupyter", specifier = ">=1.1.1" },
@@ -443,8 +443,8 @@ requires-dist = [
 
 [[package]]
 name = "clifpy"
-version = "3.0.0"
-source = { git = "https://github.com/Common-Longitudinal-ICU-data-Format/clifpy.git?branch=main-3.0#0b6d994afc7df52ace185086b50b7ccc6ae0d356" }
+version = "3.0.1"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "build" },
     { name = "duckdb" },
@@ -461,6 +461,10 @@ dependencies = [
     { name = "toml" },
     { name = "tqdm" },
     { name = "twine" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7a/ed/03b5239b7bd0d630d8a37bccd803ec526a92f287a421f954272377a8d1d5/clifpy-3.0.1.tar.gz", hash = "sha256:1876f786615cfc2d5bedd6299159928202bdbf8617efefd72500982a6fd23680", size = 1752886, upload-time = "2026-12-10T22:52:59.193Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/38/ad/5417ead726aeb84696c330709e57b6dcf0fb3c561c3a32f7a193f25f0e18/clifpy-3.0.1-py3-none-any.whl", hash = "sha256:32fd726b08128da23b95f7e6d848b6460c32274fc7ffe496d7403d4d8ecafeac", size = 1831555, upload-time = "2026-12-10T22:52:57.743Z" },
 ]
 
 [[package]]
