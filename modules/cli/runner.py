@@ -3,43 +3,16 @@
 import os
 import json
 from typing import Dict, Any, List, Optional
-from modules.tables import (
-    PatientAnalyzer, HospitalizationAnalyzer, ADTAnalyzer, CodeStatusAnalyzer,
-    CRRTTherapyAnalyzer, MCSAnalyzer, HospitalDiagnosisAnalyzer, LabsAnalyzer,
-    MedicationAdminContinuousAnalyzer, MedicationAdminIntermittentAnalyzer,
-    MicrobiologyCultureAnalyzer,
-    MicrobiologySusceptibilityAnalyzer, PatientAssessmentsAnalyzer,
-    PatientProceduresAnalyzer, PositionAnalyzer, RespiratorySupportAnalyzer,
-    VitalsAnalyzer, GENERIC_TABLE_ANALYZERS
-)
+from modules.tables import TABLE_ANALYZERS
 from .formatters import ConsoleFormatter
 from .pdf_generator import ValidationPDFGenerator
+from modules.utils.output_paths import OUTPUT_ROOT
 
 
 class CLIAnalysisRunner:
     """Orchestrates CLI-based analysis of CLIF tables."""
 
-    TABLE_ANALYZERS = {
-        'patient': PatientAnalyzer,
-        'hospitalization': HospitalizationAnalyzer,
-        'adt': ADTAnalyzer,
-        'code_status': CodeStatusAnalyzer,
-        'crrt_therapy': CRRTTherapyAnalyzer,
-        'mcs': MCSAnalyzer,
-        'hospital_diagnosis': HospitalDiagnosisAnalyzer,
-        'labs': LabsAnalyzer,
-        'medication_admin_continuous': MedicationAdminContinuousAnalyzer,
-        'medication_admin_intermittent': MedicationAdminIntermittentAnalyzer,
-        'microbiology_culture': MicrobiologyCultureAnalyzer,
-        'microbiology_susceptibility': MicrobiologySusceptibilityAnalyzer,
-        'patient_assessments': PatientAssessmentsAnalyzer,
-        'patient_procedures': PatientProceduresAnalyzer,
-        'position': PositionAnalyzer,
-        'respiratory_support': RespiratorySupportAnalyzer,
-        'vitals': VitalsAnalyzer,
-        # New CLIF 3.0 tables (schema-driven validation via GenericTableAnalyzer)
-        **GENERIC_TABLE_ANALYZERS,
-    }
+    TABLE_ANALYZERS = TABLE_ANALYZERS
 
     def __init__(self, config: Dict[str, Any], verbose: bool = False, quiet: bool = False,
                  generate_pdf: bool = True):
@@ -72,7 +45,7 @@ class CLIAnalysisRunner:
         # Support both 'filetype' and 'file_type' keys in config
         self.filetype = config.get('filetype') or config.get('file_type', 'parquet')
         self.timezone = config.get('timezone', 'UTC')
-        self.output_dir = config.get('output_dir', 'output')
+        self.output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
         self.site_name = config.get('site_name')
         self.clif_version = config.get('clif_version', '3.0')
 
@@ -134,11 +107,11 @@ class CLIAnalysisRunner:
                 validation_results = analyzer.validate(tables=None, hosp_years=self._hosp_years)
 
                 # Inject per-column data profile stats
-                if analyzer.table is not None and hasattr(analyzer.table, 'df') and analyzer.table.df is not None:
-                    from modules.cli.pdf_generator import compute_table_stats
-                    validation_results['total_rows'] = len(analyzer.table.df)
-                    validation_results['table_stats'] = compute_table_stats(
-                        analyzer.table.df, analyzer.table.schema
+                if analyzer.table is not None:
+                    from modules.utils.polars_stats import table_stats
+                    validation_results['total_rows'] = analyzer.table.row_count()
+                    validation_results['table_stats'] = table_stats(
+                        analyzer.table.data, analyzer.table.schema, analyzer.table.row_count()
                     )
 
                 result['validation'] = validation_results
@@ -220,17 +193,15 @@ class CLIAnalysisRunner:
                     # Save patient demographics summary
                     if hasattr(analyzer, 'generate_patient_summary'):
                         patient_summary_df = analyzer.generate_patient_summary()
-                        if not patient_summary_df.empty:
-                            csv_filepath = os.path.join(results_dir, f"{table_name}_demographics_summary.csv")
-                            patient_summary_df.to_csv(csv_filepath, index=False)
+                        if not patient_summary_df.is_empty():
+                            patient_summary_df.write_csv(os.path.join(results_dir, f"{table_name}_demographics_summary.csv"))
                             self.log(self.formatter.success(f"Patient demographics summary CSV saved"))
 
                     # Save hospitalization summary
                     if hasattr(analyzer, 'generate_hospitalization_summary'):
                         hosp_summary_df = analyzer.generate_hospitalization_summary()
-                        if not hosp_summary_df.empty:
-                            csv_filepath = os.path.join(results_dir, f"{table_name}_summary.csv")
-                            hosp_summary_df.to_csv(csv_filepath, index=False)
+                        if not hosp_summary_df.is_empty():
+                            hosp_summary_df.write_csv(os.path.join(results_dir, f"{table_name}_summary.csv"))
                             self.log(self.formatter.success(f"Hospitalization summary CSV saved"))
                 except Exception as e:
                     self.log(self.formatter.warning(f"Could not save summary CSV files: {e}"))
@@ -287,13 +258,17 @@ class CLIAnalysisRunner:
             Overall results with per-table details
         """
         # Header
-        self.log(self.formatter.header("[HOSPITAL] CLIF TABLE ONE ANALYSIS"), force=True)
+        # Name the STEP, not the project. "CLIF TableOne" is the repo; this
+        # runner is the validation step that runs BEFORE Table One generation,
+        # and the old project-name banner read as if Table One had started.
+        self.log(self.formatter.header("[HOSPITAL] CLIF DATA VALIDATION"), force=True)
         self.log(f"{self.formatter.FOLDER} Data Directory: {self.data_dir}", force=True)
         from modules.utils.output_paths import PDF_REPORTS as _PDF_REPORTS_DISPLAY, validation_consolidated_dir as _validation_consolidated_display
         self.log(f"{self.formatter.FILE} Output Directory: {_PDF_REPORTS_DISPLAY} (reports), {_validation_consolidated_display()} (validation consolidated)", force=True)
         self.log(f"[LIST] Tables: {', '.join(tables)}", force=True)
-        self.log(f"[SEARCH] Validation: {'[OK]' if run_validation else '[X]'}", force=True)
-        self.log(f"[STATS] Summary: {'[OK]' if run_summary else '[X]'}", force=True)
+        # Plan, not results — printed before any table is processed.
+        self.log(f"[SEARCH] Validation: {'[QUEUED]' if run_validation else '[SKIPPED]'}", force=True)
+        self.log(f"[STATS] Summary: {'[QUEUED]' if run_summary else '[SKIPPED]'}", force=True)
         self.log("", force=True)
 
         results = {
@@ -486,7 +461,6 @@ class CLIAnalysisRunner:
                     'patient_assessments': collector.collect_patient_assessments,
                     # 'patient_procedures': collector.collect_patient_procedures,  # Not collecting MCIDE for this
                     'position': collector.collect_position,
-                    'crrt_therapy': collector.collect_crrt_stats,
                     'mcs': collector.collect_mcs_stats,
                     # 'hospital_diagnosis': collector.collect_hospital_diagnosis,  # Not collecting MCIDE for this
                     'code_status': collector.collect_code_status

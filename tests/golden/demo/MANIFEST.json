@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-08-21T21:47:10+00:00",
+  "phases": [
+    "validation"
+  ],
+  "commands": {
+    "validation": "run_project.py --validate-only --no-launch-app"
+  },
+  "clif_tableone_sha": "ff028205d6e46e4e1bded61e6cb53ea4690ccb5c",
+  "clif_tableone_dirty": true,
+  "clifpy_path": "/Users/dema/WD/clifpy/clifpy",
+  "clifpy_sha": "a0a7e7a6b66abb4db3bf6fd2b38f488953aed3f7",
+  "clifpy_version": "3.0.0",
+  "config_sha256": "22e25f07c41715182f71805752ff5b2213e53816cadbba09e39a00e6428b534f",
+  "versions": {
+    "polars": "1.34.0",
+    "duckdb": "1.4.1",
+    "pandas": "2.3.3",
+    "python": "3.11.13"
+  },
+  "file_counts": {
+    "validation": 77
+  },
+  "note": "M2 baseline: polars validation (see DEVIATIONS.md)"
+}

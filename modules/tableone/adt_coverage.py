@@ -9,6 +9,7 @@ Answers two questions:
 Adapted from dev/adt_location_coverage.py (standalone marimo notebook).
 """
 
+import gc
 import os
 from typing import List
 
@@ -17,6 +18,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import polars as pl
 from plotly.subplots import make_subplots
+
+from modules.utils.clif_loader import load_filtered_clif_table
 
 NO_MATCH = "__no_adt_match__"
 
@@ -264,66 +267,162 @@ def run_adt_location_coverage(
         ["hospitalization_id", "in_dttm", "out_dttm", "location_category"]
     )
 
-    # ── 2. Load event tables ────────────────────────────────────────────────
-    # Labs — not loaded in the generator, load via clifpy
-    print("Loading labs for coverage analysis...")
-    clif.load_table(
-        "labs",
-        columns=["hospitalization_id", "lab_collect_dttm", "lab_category"],
-        filters={"hospitalization_id": list(hospitalization_ids)},
-    )
-    labs_pl = (
-        pl.from_pandas(clif.labs.df)
-        .drop_nulls(["lab_collect_dttm"])
-        .sort(["hospitalization_id", "lab_collect_dttm"])
-    )
-    print(f"  Labs rows: {labs_pl.height:,}")
-
-    # Vitals — not loaded in the generator, load via clifpy
-    print("Loading vitals for coverage analysis...")
-    clif.load_table(
-        "vitals",
-        columns=["hospitalization_id", "recorded_dttm", "vital_category"],
-        filters={"hospitalization_id": list(hospitalization_ids)},
-    )
-    vitals_pl = (
-        pl.from_pandas(clif.vitals.df)
-        .drop_nulls(["recorded_dttm"])
-        .sort(["hospitalization_id", "recorded_dttm"])
-    )
-    print(f"  Vitals rows: {vitals_pl.height:,}")
-
-    # Respiratory support — already loaded + cohort-filtered in generator
-    resp_pl = (
-        pl.from_pandas(
-            clif.respiratory_support.df[
-                clif.respiratory_support.df["hospitalization_id"].isin(hosp_set)
-            ][["hospitalization_id", "recorded_dttm", "device_category"]]
-        )
-        .drop_nulls(["recorded_dttm"])
-        .sort(["hospitalization_id", "recorded_dttm"])
-    )
-    print(f"  Respiratory support rows: {resp_pl.height:,}")
-
-    # ── 3. Join events to ADT locations ─────────────────────────────────────
-    labs_with_loc = _join_events_to_location(labs_pl, "lab_collect_dttm", adt_for_join)
-    vitals_with_loc = _join_events_to_location(vitals_pl, "recorded_dttm", adt_for_join)
-    resp_with_loc = _join_events_to_location(resp_pl, "recorded_dttm", adt_for_join)
-
-    # Free raw event frames
-    del labs_pl, vitals_pl, resp_pl
-
-    # ── 4. Compute summaries ────────────────────────────────────────────────
+    # ── 2. Compute dwell summary up front ──────────────────────────────────
+    # Needed by each event-table summary below. Small (a row per location).
     dwell_summary = _compute_dwell_summary(adt_pl)
 
-    capture_long = pl.concat([
-        _summarize_capture(labs_with_loc, "labs", dwell_summary),
-        _summarize_capture(vitals_with_loc, "vitals", dwell_summary),
-        _summarize_capture(resp_with_loc, "respiratory_support", dwell_summary),
-    ])
+    # ── 3. Push scan + ASOF-join + group-by through DuckDB per event source.
+    # The prior polars path materialized the full 94M-row vitals frame in
+    # memory then ran join_asof — Windows-polars segfaults on that (Michigan
+    # crash 2026-07-02), and Linux OOMs on the pre-join load (JHU 2026-07-31).
+    # DuckDB streams the parquet, filters by hosp_ids at scan time, runs the
+    # ASOF join in its own arena allocator, and returns only per-location
+    # counts (~5 rows). No large frame ever lands in Python.
+    _labs_path = os.path.join(
+        clif.data_directory, f"clif_labs.{clif.filetype}"
+    )
+    _vitals_path = os.path.join(
+        clif.data_directory, f"clif_vitals.{clif.filetype}"
+    )
+    _site_tz = getattr(clif, 'timezone', None)
 
-    # Free joined frames
-    del labs_with_loc, vitals_with_loc, resp_with_loc
+    import duckdb as _duckdb
+    _con = _duckdb.connect()
+    try:
+        _con.execute("SET timezone='UTC'")
+
+        # Register the tiny cohort + ADT intervals once.
+        _hosp_df = pd.DataFrame({
+            'hospitalization_id': sorted({str(h) for h in hospitalization_ids})
+        })
+        _con.register('_cohort_hosps', _hosp_df)
+
+        _adt_pd = adt_for_join.to_pandas()
+        _adt_pd['hospitalization_id'] = _adt_pd['hospitalization_id'].astype(str)
+        _con.register('_adt_intervals', _adt_pd)
+
+        def _events_per_location(
+            source_sql: str,
+            ts_expr: str,
+        ) -> pd.DataFrame:
+            """Run scan + INNER JOIN cohort + ASOF LEFT JOIN adt + GROUP BY.
+
+            source_sql produces (hospitalization_id, ts) with `ts` in the same
+            tz semantics as ADT in_dttm/out_dttm. DuckDB's ASOF JOIN with
+            `>=` gives the same result as polars' backward asof strategy.
+            """
+            sql = f"""
+                WITH events AS (
+                    {source_sql}
+                ),
+                events_in_cohort AS (
+                    SELECT e.hospitalization_id, e.ts
+                    FROM events AS e
+                    INNER JOIN _cohort_hosps AS h
+                      ON e.hospitalization_id = h.hospitalization_id
+                ),
+                classified AS (
+                    SELECT
+                        CASE
+                            WHEN a.out_dttm IS NOT NULL
+                             AND e.ts < a.out_dttm
+                            THEN a.location_category
+                            ELSE '{NO_MATCH}'
+                        END AS location_category
+                    FROM events_in_cohort AS e
+                    ASOF LEFT JOIN _adt_intervals AS a
+                      ON e.hospitalization_id = a.hospitalization_id
+                     AND e.ts >= a.in_dttm
+                )
+                SELECT location_category, COUNT(*) AS n_events
+                FROM classified
+                GROUP BY location_category
+            """
+            return _con.execute(sql).fetchdf()
+
+        def _finalize_summary(
+            per_loc_pd: pd.DataFrame,
+            table_label: str,
+        ) -> pl.DataFrame:
+            """Compute pct_events, join dwell, compute events_per_hour."""
+            per_loc = pl.from_pandas(per_loc_pd)
+            total = int(per_loc.select(pl.col('n_events').sum()).item() or 0)
+            per_loc = per_loc.with_columns(
+                (pl.col('n_events') / max(total, 1) * 100).alias('pct_events'),
+                pl.lit(table_label).alias('table'),
+            )
+            per_loc = per_loc.join(
+                dwell_summary.select(['location_category', 'total_hours']),
+                on='location_category',
+                how='left',
+            ).with_columns(
+                pl.when(
+                    (pl.col('location_category') != NO_MATCH)
+                    & pl.col('total_hours').is_not_null()
+                    & (pl.col('total_hours') > 0)
+                )
+                .then(pl.col('n_events') / pl.col('total_hours'))
+                .otherwise(None)
+                .alias('events_per_hour')
+            )
+            return per_loc.sort('n_events', descending=True)
+
+        # ── 3a. Labs ────────────────────────────────────────────────────────
+        print("Loading labs for coverage analysis (DuckDB ASOF join)...")
+        _labs_src_sql = (
+            f"SELECT CAST(hospitalization_id AS VARCHAR) AS hospitalization_id, "
+            f"       lab_collect_dttm AS ts "
+            f"FROM read_parquet('{_labs_path.replace(chr(92), '/')}') "
+            f"WHERE lab_collect_dttm IS NOT NULL"
+        )
+        labs_summary = _finalize_summary(
+            _events_per_location(_labs_src_sql, 'lab_collect_dttm'),
+            'labs',
+        )
+        print(f"  Labs summary: {labs_summary.height} location(s)")
+        gc.collect()
+
+        # ── 3b. Vitals ──────────────────────────────────────────────────────
+        print("Loading vitals for coverage analysis (DuckDB ASOF join)...")
+        _vitals_src_sql = (
+            f"SELECT CAST(hospitalization_id AS VARCHAR) AS hospitalization_id, "
+            f"       recorded_dttm AS ts "
+            f"FROM read_parquet('{_vitals_path.replace(chr(92), '/')}') "
+            f"WHERE recorded_dttm IS NOT NULL"
+        )
+        vitals_summary = _finalize_summary(
+            _events_per_location(_vitals_src_sql, 'recorded_dttm'),
+            'vitals',
+        )
+        print(f"  Vitals summary: {vitals_summary.height} location(s)")
+        gc.collect()
+
+        # ── 3c. Respiratory support (in-memory pandas → registered) ─────────
+        print("Building respiratory support frame for coverage analysis...")
+        _resp_pd = clif.respiratory_support.df[[
+            'hospitalization_id', 'recorded_dttm'
+        ]].copy()
+        _resp_pd = _resp_pd[_resp_pd['recorded_dttm'].notna()]
+        _resp_pd['hospitalization_id'] = _resp_pd['hospitalization_id'].astype(str)
+        _con.register('_resp_events', _resp_pd)
+        _resp_src_sql = (
+            "SELECT hospitalization_id, recorded_dttm AS ts "
+            "FROM _resp_events "
+            "WHERE recorded_dttm IS NOT NULL"
+        )
+        resp_summary = _finalize_summary(
+            _events_per_location(_resp_src_sql, 'recorded_dttm'),
+            'respiratory_support',
+        )
+        print(f"  Respiratory support summary: {resp_summary.height} location(s)")
+        del _resp_pd
+        gc.collect()
+    finally:
+        _con.close()
+
+    # ── 4. Concatenate the small per-table summaries ────────────────────────
+    capture_long = pl.concat([labs_summary, vitals_summary, resp_summary])
+    del labs_summary, vitals_summary, resp_summary
 
     # ── 5. Write CSVs ──────────────────────────────────────────────────────
     os.makedirs(output_csv_dir, exist_ok=True)

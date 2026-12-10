@@ -1,28 +1,11 @@
-"""
-Memory-efficient CLIF parquet loader.
+"""DuckDB helpers for large CLIF parquet files (TableOne / ECDF).
 
-Loads parquet files via DuckDB -> Arrow -> arrow-backed pandas. This produces
-DataFrames that are ~4x lighter than the numpy-object pandas frames clifpy's
-default ``BaseTable.from_file`` path produces, and avoids the polars
-dependency entirely so the same code runs on Windows boxes where polars OOMs
-faster than DuckDB.
+- ``ClifDB``: shared DuckDB session used by the ECDF hot loop.
+- ``load_filtered_clif_table``: DuckDB scan + hospitalization/category filter returning
+  polars (or pandas) — the Windows-safe path for multi-row-group parquets where polars'
+  ``scan_parquet + is_in(<huge id list>)`` crashed (JHU, 45k+ ids).
 
-Why DuckDB instead of polars
-----------------------------
-- DuckDB streams parquet decoding through its own arena allocator and returns
-  buffers that pyarrow can wrap zero-copy.
-- DuckDB's heap actually releases pages back to the OS between tables, unlike
-  the pandas/numpy/polars Python allocators which fragment and hoard pages on
-  long-running processes.
-- Some Windows users have reported polars hitting OOM faster than DuckDB on
-  the same parquet files; DuckDB has been the more consistent path for them.
-
-Backend choice
---------------
-clifpy's validator picks polars when polars is importable. We force it to
-``duckdb`` here so validation runs without ever materializing a second
-``pl.from_pandas`` copy of the dataframe. Set ``CLIF_BACKEND=polars`` in the
-environment to opt back into polars on machines with plenty of RAM.
+Validation no longer loads through this module; see ``modules.utils.table_loader``.
 """
 from __future__ import annotations
 
@@ -33,18 +16,6 @@ from types import SimpleNamespace
 from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
-
-# Set the clifpy validator backend before any validator code runs.
-# Doing this at import time means every downstream `from clifpy.utils.validator
-# import ...` sees the duckdb backend.
-_BACKEND_OVERRIDE = os.environ.get('CLIF_BACKEND', 'duckdb').lower()
-try:
-    import clifpy.utils.validator as _cv
-    if _BACKEND_OVERRIDE in ('duckdb', 'polars'):
-        _cv._ACTIVE_BACKEND = _BACKEND_OVERRIDE
-        logger.info("clifpy validator backend forced to %s", _BACKEND_OVERRIDE)
-except Exception as _e:  # pragma: no cover
-    logger.warning("Could not force clifpy backend: %s", _e)
 
 
 def _get_available_ram() -> int:
@@ -447,6 +418,15 @@ class ClifDB:
         self.close()
 
 
+def _resolve_parquet_path(data_dir: Path, table_name: str, filetype: str) -> Optional[Path]:
+    """``clif_<name>.<ext>`` or bare ``<name>.<ext>`` under *data_dir*; None if absent."""
+    for stem in (f"clif_{table_name}", table_name):
+        p = data_dir / f"{stem}.{filetype}"
+        if p.exists():
+            return p
+    return None
+
+
 def _load_schema(table_name: str, clif_version: str = '3.0') -> Optional[Dict[str, Any]]:
     """Load a versioned CLIF schema YAML from the installed clifpy package."""
     import yaml
@@ -462,170 +442,118 @@ def _load_schema(table_name: str, clif_version: str = '3.0') -> Optional[Dict[st
         return yaml.safe_load(f)
 
 
-def _resolve_parquet_path(data_dir: Path, table_name: str, filetype: str) -> Optional[Path]:
-    """CLIF files exist as either ``clif_<name>.parquet`` or ``<name>.parquet``."""
-    candidates = [
-        data_dir / f"clif_{table_name}.{filetype}",
-        data_dir / f"{table_name}.{filetype}",
-    ]
-    for p in candidates:
-        if p.exists():
-            return p
-    return None
+def load_filtered_clif_table(
+    parquet_path,
+    columns,
+    hosp_ids=None,
+    category_column=None,
+    category_values=None,
+    *,
+    return_as='polars',
+    duckdb_memory_limit='8GB',
+):
+    """DuckDB-backed scan + project + filter for large CLIF parquet files.
 
+    Replaces the ``pl.scan_parquet(...).filter(is_in(big_list)).collect()``
+    shape that crashes with ``Windows fatal exception: access violation`` on
+    multi-row-group parquets at large sites (the Polars streaming-engine
+    cache-lifecycle bug, hit at JHU on clif_labs/clif_vitals/clif_med* with
+    45k+ hospitalization_ids).
 
-def load_clif_table(
-    table_name: str,
-    data_dir: str,
-    filetype: str = 'parquet',
-    timezone: str = 'UTC',
-    output_directory: Optional[str] = None,
-    duckdb_memory_limit: str = '8GB',
-    clif_version: str = '3.0',
-) -> Optional[SimpleNamespace]:
-    """
-    Load a CLIF table via DuckDB into an arrow-backed pandas DataFrame.
+    The DuckDB workaround was first established in commit 8be2fa3 for the
+    medication-weight load; this helper generalizes it.
+
+    Parameters
+    ----------
+    parquet_path : str | Path
+        Path to the CLIF parquet file.
+    columns : list[str]
+        Columns to project. ``hospitalization_id`` (if present) is always cast
+        to VARCHAR. If ``category_column`` is set, its output is LOWER()'d.
+    hosp_ids : list[str] | None
+        If provided, filter rows whose hospitalization_id (cast to VARCHAR)
+        appears in this list. Implemented as an INNER JOIN against a
+        registered DataFrame (faster and limit-free vs. SQL IN-list).
+    category_column : str | None
+        Column whose lowercased value is filtered (e.g. 'lab_category',
+        'vital_category'). The output column is also LOWER()'d so downstream
+        comparisons stay case-insensitive.
+    category_values : list[str] | None
+        Lowercased category values to keep. Required if ``category_column`` is
+        set.
+    return_as : {'polars', 'pandas'}
+        Return type. Default 'polars' so callers can chain ``.lazy()`` for
+        downstream Polars consumers (e.g. compute_sofa_polars).
+    duckdb_memory_limit : str
+        DuckDB session memory cap. Default '8GB'.
 
     Returns
     -------
-    SimpleNamespace or None
-        Object with ``.df`` (arrow-backed pandas), ``.schema`` (dict), and
-        ``.table_name`` (str) — matching clifpy's BaseTable interface so all
-        downstream analyzer/validator code works unchanged. Returns ``None``
-        if the file is not found or load fails.
+    pl.DataFrame or pd.DataFrame
+        The filtered table. Empty result is returned with the requested
+        schema (not None) so callers can chain unconditionally.
     """
-    data_path = Path(data_dir)
-    file_path = _resolve_parquet_path(data_path, table_name, filetype)
-    if file_path is None:
-        logger.info("CLIF file not found for %s in %s", table_name, data_dir)
-        return None
+    import duckdb
+    import pandas as pd
 
-    schema = _load_schema(table_name, clif_version) or {}
+    if category_column is not None and not category_values:
+        raise ValueError("category_values is required when category_column is set")
+    if return_as not in ('polars', 'pandas'):
+        raise ValueError(f"return_as must be 'polars' or 'pandas', got {return_as!r}")
 
+    parquet_path_str = Path(parquet_path).as_posix()
+
+    select_clauses = []
+    for col in columns:
+        if col == 'hospitalization_id':
+            select_clauses.append('CAST(d."hospitalization_id" AS VARCHAR) AS "hospitalization_id"')
+        elif col == category_column:
+            select_clauses.append(f'LOWER(d."{col}") AS "{col}"')
+        else:
+            select_clauses.append(f'd."{col}"')
+    select_sql = ', '.join(select_clauses)
+
+    where_clauses = []
+    if category_column is not None:
+        cat_in = ', '.join(f"'{v}'" for v in category_values)
+        where_clauses.append(f'LOWER(d."{category_column}") IN ({cat_in})')
+    where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ''
+
+    con = duckdb.connect()
     try:
-        import duckdb
-        import pandas as pd
-    except ImportError as e:
-        logger.error("DuckDB/pandas import failed: %s", e)
-        return None
-
-    try:
-        con = duckdb.connect()
         con.execute(f"SET memory_limit='{duckdb_memory_limit}'")
         con.execute("SET timezone='UTC'")
 
-        # Discover columns to build a SELECT that casts _id columns to VARCHAR
-        # (matches clifpy's _cast_id_cols_to_string) before materializing.
-        col_rows = con.execute(
-            f"DESCRIBE SELECT * FROM read_parquet('{file_path.as_posix()}')"
-        ).fetchall()
-        col_names = [row[0] for row in col_rows]
+        if hosp_ids is not None:
+            # Dedup to preserve is_in semantics (an INNER JOIN against a list
+            # with duplicates would multiply rows).
+            hosp_df = pd.DataFrame({'hospitalization_id': sorted({str(h) for h in hosp_ids})})
+            con.register('_clif_hosp_ids', hosp_df)
+            sql = (
+                f"SELECT {select_sql} "
+                f"FROM read_parquet('{parquet_path_str}') AS d "
+                f"INNER JOIN _clif_hosp_ids AS h "
+                f"  ON CAST(d.\"hospitalization_id\" AS VARCHAR) = h.\"hospitalization_id\" "
+                f"{where_sql}"
+            )
+        else:
+            sql = (
+                f"SELECT {select_sql} "
+                f"FROM read_parquet('{parquet_path_str}') AS d "
+                f"{where_sql}"
+            )
 
-        select_clauses = []
-        for col in col_names:
-            if col.endswith('_id'):
-                select_clauses.append(f'CAST("{col}" AS VARCHAR) AS "{col}"')
-            else:
-                select_clauses.append(f'"{col}"')
-
-        rel = con.sql(
-            f"SELECT {', '.join(select_clauses)} "
-            f"FROM read_parquet('{file_path.as_posix()}')"
-        )
-
-        # fetch_arrow_table returns an Arrow table whose buffers we can wrap
-        # zero-copy as arrow-backed pandas — much lighter than fetchdf()'s
-        # numpy-object representation.
-        arrow_tbl = rel.fetch_arrow_table()
-
-        pandas_df = arrow_tbl.to_pandas(types_mapper=pd.ArrowDtype)
-
-        # Localize naive datetime columns to the requested site tz, matching
-        # clifpy's behavior in convert_datetime_columns_to_site_tz.
-        if timezone:
-            for col_def in schema.get('columns', []):
-                cname = col_def.get('name')
-                if not cname or cname not in pandas_df.columns:
-                    continue
-                if col_def.get('data_type', '').upper() not in ('DATETIME', 'TIMESTAMP'):
-                    continue
-                series = pandas_df[cname]
-                # A DATETIME schema column should already be datetime-typed out
-                # of DuckDB+Arrow, but on Windows hosts with broken tzdata the
-                # column can sneak through as object/string. Coerce with
-                # utc=True so we preserve the CLIF timezone convention (DuckDB
-                # stores UTC). Fall back to tz-naive only if even utc=True
-                # fails — at least the column is then datetime-typed and
-                # downstream .dt math still works.
-                if not pd.api.types.is_datetime64_any_dtype(series):
-                    try:
-                        series = pd.to_datetime(series, errors='coerce', utc=True)
-                        pandas_df[cname] = series
-                        logger.warning(
-                            "Coerced non-datetime column %s.%s to UTC datetime — "
-                            "likely a tzdata misconfiguration on the host.",
-                            table_name, cname,
-                        )
-                    except Exception as e_utc:
-                        try:
-                            series = pd.to_datetime(series, errors='coerce')
-                            pandas_df[cname] = series
-                            logger.warning(
-                                "Coerced %s.%s to tz-naive datetime (utc=True "
-                                "failed: %s). Downstream tz-aware ops may need "
-                                "their own guard.",
-                                table_name, cname, e_utc,
-                            )
-                        except Exception as e:
-                            logger.warning(
-                                "Could not coerce %s.%s to datetime: %s — "
-                                "downstream .dt ops may still fail.",
-                                table_name, cname, e,
-                            )
-                            continue
-                tz = getattr(series.dt, 'tz', None)
-                try:
-                    if tz is None:
-                        pandas_df[cname] = series.dt.tz_localize(
-                            timezone, ambiguous=True, nonexistent='shift_forward'
-                        )
-                    elif str(tz) != str(timezone):
-                        pandas_df[cname] = series.dt.tz_convert(timezone)
-                except Exception as e:
-                    # On a broken-tzdata host, tz_localize/tz_convert can fail
-                    # even when the column is datetime-typed. Leave the column
-                    # as-is (tz-naive or in whatever tz it arrived in) rather
-                    # than poisoning the whole load. Subtraction/.dt math still
-                    # works for same-tz pairs.
-                    logger.warning(
-                        "Could not apply timezone %s to %s.%s: %s — "
-                        "leaving column as-is. Install the 'tzdata' package "
-                        "on Windows to resolve.",
-                        timezone, table_name, cname, e,
-                    )
-
-        # Release the Arrow holder; the pandas frame still wraps the same
-        # buffers internally via the ArrowDtype extension arrays.
-        del arrow_tbl
+        logger.info("load_filtered_clif_table: %s", parquet_path_str)
+        arrow_tbl = con.sql(sql).fetch_arrow_table()
+    finally:
         con.close()
-        del con, rel
 
-    except Exception as e:
-        logger.warning("DuckDB load failed for %s: %s", table_name, e)
-        return None
+    if return_as == 'pandas':
+        # Plain numpy-backed pandas (not arrow-backed). Arrow-backed dtypes
+        # break downstream code that does e.g. `cumsum` on bool columns (used
+        # in the respiratory_support waterfall) — polars and some pandas paths
+        # don't handle bool[pyarrow] / string[pyarrow] uniformly.
+        return arrow_tbl.to_pandas()
 
-    out_dir = output_directory or 'output'
-    os.makedirs(out_dir, exist_ok=True)
-
-    return SimpleNamespace(
-        df=pandas_df,
-        schema=schema,
-        table_name=table_name,
-        # mimic clifpy BaseTable's bookkeeping attributes so any downstream code
-        # that prods at them doesn't AttributeError
-        data_directory=data_dir,
-        filetype=filetype,
-        timezone=timezone,
-        output_directory=out_dir,
-        errors=[],
-    )
+    import polars as pl
+    return pl.from_arrow(arrow_tbl)

@@ -41,7 +41,8 @@ def load_config():
 
 def load_final_tableone():
     """Load final_tableone_df from intermediate folder."""
-    intermediate_path = Path("output/intermediate/final_tableone_df_test.parquet")
+    from modules.utils.output_paths import INTERMEDIATE
+    intermediate_path = INTERMEDIATE / "final_tableone_df_test.parquet"
 
     if not intermediate_path.exists():
         raise FileNotFoundError(
@@ -154,7 +155,7 @@ def save_sofa_scores(sofa_scores_pl):
         SOFA scores to save
     """
     # Ensure intermediate directory exists
-    intermediate_dir = Path("output/intermediate")
+    from modules.utils.output_paths import INTERMEDIATE as intermediate_dir
     intermediate_dir.mkdir(parents=True, exist_ok=True)
 
     # Save as both parquet and csv

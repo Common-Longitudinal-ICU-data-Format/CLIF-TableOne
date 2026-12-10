@@ -1,0 +1,11 @@
+vital_category,unit,n
+heart_rate,(no units),2111
+height_cm,Centimeters,2118
+respiratory_rate,(no units),1945
+spo2,%,2100
+weight_kg,Kg,2111
+dbp,mmHg,400
+intracranial_pressure,mmHg,8
+map,mmHg,404
+sbp,mmHg,401
+temp_c,Celsius,163

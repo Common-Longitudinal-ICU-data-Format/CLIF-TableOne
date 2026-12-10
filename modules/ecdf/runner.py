@@ -202,7 +202,7 @@ class ECDFRunner:
             print(f"{'='*80}")
             print(f"\nError: {e}")
             print(f"\nTraceback:")
-            traceback.print_exc()
+            traceback.print_exc(file=sys.stdout)  # stdout: run_project only captures stdout into the log
             return False
 
     def execute_visualization(self):
@@ -260,7 +260,7 @@ class ECDFRunner:
             print(f"{'='*80}")
             print(f"\nError: {e}")
             print(f"\nTraceback:")
-            traceback.print_exc()
+            traceback.print_exc(file=sys.stdout)  # stdout: run_project only captures stdout into the log
             return False
 
     def execute_statistics_generation(self):
@@ -375,7 +375,7 @@ class ECDFRunner:
             print(f"{'='*80}")
             print(f"\nError: {e}")
             print(f"\nTraceback:")
-            traceback.print_exc()
+            traceback.print_exc(file=sys.stdout)  # stdout: run_project only captures stdout into the log
             return False
 
     def generate_report(self, success, validation_passed):

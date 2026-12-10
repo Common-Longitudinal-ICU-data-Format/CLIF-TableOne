@@ -7,7 +7,6 @@ const TABLE_DISPLAY_NAMES = {
   hospitalization: 'Hospitalization',
   adt: 'ADT',
   code_status: 'Code Status',
-  crrt_therapy: 'CRRT Therapy',
   ecmo_mcs: 'ECMO/MCS',
   hospital_diagnosis: 'Hospital Diagnosis',
   labs: 'Labs',

@@ -1,0 +1,153 @@
+{
+  "data_info": {
+    "row_count": 43,
+    "column_count": 11,
+    "columns": [
+      "hospitalization_id",
+      "device_id",
+      "recorded_dttm",
+      "crrt_mode_name",
+      "crrt_mode_category",
+      "dialysis_machine_name",
+      "blood_flow_rate",
+      "pre_filter_replacement_fluid_rate",
+      "post_filter_replacement_fluid_rate",
+      "dialysate_flow_rate",
+      "ultrafiltration_out"
+    ],
+    "unique_hospitalizations": 6,
+    "unique_devices": 0,
+    "unique_crrt_modes": 2,
+    "first_year": 2014,
+    "last_year": 2015,
+    "duration_years": 2
+  },
+  "missingness": {
+    "total_rows": 43,
+    "total_columns": 11,
+    "total_cells": 473,
+    "columns_with_missing": [
+      {
+        "column": "device_id",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "dialysis_machine_name",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "blood_flow_rate",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "pre_filter_replacement_fluid_rate",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "post_filter_replacement_fluid_rate",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "dialysate_flow_rate",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "ultrafiltration_out",
+        "missing_count": 43,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "recorded_dttm",
+      "crrt_mode_name",
+      "crrt_mode_category"
+    ],
+    "complete_columns_count": 4,
+    "columns_with_missing_count": 7,
+    "missing_cells": 301,
+    "complete_cells": 172,
+    "overall_missing_percentage": 63.64,
+    "overall_complete_percentage": 36.36,
+    "complete_rows": 0,
+    "partial_rows": 43,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "crrt_mode_category": {
+      "values": [
+        "cvvh",
+        "cvvhd"
+      ],
+      "counts": [
+        25,
+        18
+      ],
+      "percentages": [
+        58.14,
+        41.86
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2,
+      "total_rows": 43
+    },
+    "blood_flow_rate": {
+      "missing_count": 43,
+      "missing_percentage": 100.0,
+      "error": "No valid numeric values"
+    },
+    "pre_filter_replacement_fluid_rate": {
+      "missing_count": 43,
+      "missing_percentage": 100.0,
+      "error": "No valid numeric values"
+    },
+    "post_filter_replacement_fluid_rate": {
+      "missing_count": 43,
+      "missing_percentage": 100.0,
+      "error": "No valid numeric values"
+    },
+    "dialysate_flow_rate": {
+      "missing_count": 43,
+      "missing_percentage": 100.0,
+      "error": "No valid numeric values"
+    },
+    "ultrafiltration_out": {
+      "missing_count": 43,
+      "missing_percentage": 100.0,
+      "error": "No valid numeric values"
+    },
+    "year_distribution": {
+      "years": [
+        2014,
+        2015
+      ],
+      "counts": [
+        26,
+        17
+      ],
+      "total": 43
+    }
+  }
+}

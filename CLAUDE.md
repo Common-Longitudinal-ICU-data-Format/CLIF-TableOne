@@ -101,3 +101,4 @@ Stratified results live under `output/final/strata/{icu,advanced_resp,nippv_hfnc
 - Do not modify files under `output/` manually — they are regenerated on each run
 - Do not commit `config/config.json` (it's gitignored; contains site-specific paths)
 - Do not skip validation errors without understanding the downstream impact
+- **Never open, read, or view parquet data files** (in `tables_path`, `output/`, or anywhere else) — they contain patient-level clinical data. This includes Read, `pl.read_parquet`/`pandas.read_parquet` in ad-hoc scripts, DuckDB queries that return rows, or any command that prints cell values. Schema-level metadata only (column names, dtypes, row counts) via parquet metadata is acceptable.

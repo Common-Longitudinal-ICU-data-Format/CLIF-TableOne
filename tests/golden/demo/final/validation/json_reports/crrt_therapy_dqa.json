@@ -1,0 +1,844 @@
+{
+  "table_name": "crrt_therapy",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'crrt_therapy' present with 43 rows and 11 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 43,
+        "column_count": 11
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': present",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        },
+        {
+          "message": "Column 'crrt_mode_category': present",
+          "details": {
+            "column": "crrt_mode_category"
+          }
+        },
+        {
+          "message": "Column 'blood_flow_rate': present",
+          "details": {
+            "column": "blood_flow_rate"
+          }
+        },
+        {
+          "message": "Column 'pre_filter_replacement_fluid_rate': present",
+          "details": {
+            "column": "pre_filter_replacement_fluid_rate"
+          }
+        },
+        {
+          "message": "Column 'post_filter_replacement_fluid_rate': present",
+          "details": {
+            "column": "post_filter_replacement_fluid_rate"
+          }
+        },
+        {
+          "message": "Column 'dialysate_flow_rate': present",
+          "details": {
+            "column": "dialysate_flow_rate"
+          }
+        },
+        {
+          "message": "Column 'ultrafiltration_out': present",
+          "details": {
+            "column": "ultrafiltration_out"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 8,
+        "total_present": 8,
+        "total_missing": 0
+      },
+      "atomic_total": 8,
+      "atomic_passed": 8
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'device_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "device_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "recorded_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'crrt_mode_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "crrt_mode_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'crrt_mode_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "crrt_mode_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'dialysis_machine_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "dialysis_machine_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'blood_flow_rate': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "blood_flow_rate",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'pre_filter_replacement_fluid_rate': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "pre_filter_replacement_fluid_rate",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'post_filter_replacement_fluid_rate': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "post_filter_replacement_fluid_rate",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'dialysate_flow_rate': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "dialysate_flow_rate",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'ultrafiltration_out': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "ultrafiltration_out",
+            "expected": "DOUBLE"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 11,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 11,
+      "atomic_passed": 11
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'recorded_dttm': datetime format valid",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 1
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'crrt_mode_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "crrt_mode_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'blood_flow_rate' has 100.0% missing values",
+          "details": {
+            "column": "blood_flow_rate",
+            "percent_missing": 100.0,
+            "severity": "warning"
+          }
+        },
+        {
+          "message": "Column 'ultrafiltration_out' has 100.0% missing values",
+          "details": {
+            "column": "ultrafiltration_out",
+            "percent_missing": 100.0,
+            "severity": "warning"
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "recorded_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'crrt_mode_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "crrt_mode_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 43,
+        "required_columns_checked": 5,
+        "missingness_stats": [
+          {
+            "column": "blood_flow_rate",
+            "null_count": 43,
+            "total_rows": 43,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "ultrafiltration_out",
+            "null_count": 43,
+            "total_rows": 43,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 43,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "recorded_dttm",
+            "null_count": 0,
+            "total_rows": 43,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "crrt_mode_category",
+            "null_count": 0,
+            "total_rows": 43,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 8,
+      "atomic_passed": 8
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Conditional requirement violated: CVVH and CVVHDF modes require pre- and post-filter replacement fluid rates",
+          "details": {
+            "condition": "crrt_mode_category IN ['cvvh', 'cvvhdf']",
+            "required_column": "pre_filter_replacement_fluid_rate",
+            "rows_meeting_condition": 25,
+            "rows_with_missing": 25,
+            "percent_missing": 100.0
+          }
+        },
+        {
+          "message": "Conditional requirement violated: CVVH and CVVHDF modes require pre- and post-filter replacement fluid rates",
+          "details": {
+            "condition": "crrt_mode_category IN ['cvvh', 'cvvhdf']",
+            "required_column": "post_filter_replacement_fluid_rate",
+            "rows_meeting_condition": 25,
+            "rows_with_missing": 25,
+            "percent_missing": 100.0
+          }
+        },
+        {
+          "message": "Conditional requirement violated: CVVHD and CVVHDF modes require dialysate flow rate",
+          "details": {
+            "condition": "crrt_mode_category IN ['cvvhd', 'cvvhdf']",
+            "required_column": "dialysate_flow_rate",
+            "rows_meeting_condition": 18,
+            "rows_with_missing": 18,
+            "percent_missing": 100.0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {},
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 3 mCIDE values: scuf, cvvhdf, avvh",
+          "details": {
+            "column": "crrt_mode_category",
+            "missing_values": [
+              "scuf",
+              "cvvhdf",
+              "avvh"
+            ],
+            "coverage_percent": 40.0
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'crrt_mode_category': 2/5 mCIDE values present",
+          "details": {
+            "column": "crrt_mode_category",
+            "found_values": 2,
+            "expected_values": 5,
+            "coverage_percent": 40.0,
+            "atomic_count": 2
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "coverage_by_column": {
+          "crrt_mode_category": {
+            "expected_values": 5,
+            "found_values": 2,
+            "missing_values": [
+              "scuf",
+              "cvvhdf",
+              "avvh"
+            ],
+            "coverage_percent": 40.0
+          }
+        }
+      },
+      "atomic_total": 5,
+      "atomic_passed": 2
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "crrt_therapy<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "2168/2174 hospitalization_id values in hospitalization not found in crrt_therapy (0.3% coverage)",
+          "details": {
+            "orphan_count": 2168,
+            "coverage_percent": 0.28,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 0.28,
+        "forward_orphan_ids": 2168,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 6
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'blood_flow_rate': all 0 values within range [150, 300]",
+          "details": {
+            "column": "blood_flow_rate",
+            "total": 0,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'pre_filter_replacement_fluid_rate': all 0 values within range [0, 10000]",
+          "details": {
+            "column": "pre_filter_replacement_fluid_rate",
+            "total": 0,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'post_filter_replacement_fluid_rate': all 0 values within range [0, 10000]",
+          "details": {
+            "column": "post_filter_replacement_fluid_rate",
+            "total": 0,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'dialysate_flow_rate': all 0 values within range [0, 10000]",
+          "details": {
+            "column": "dialysate_flow_rate",
+            "total": 0,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'ultrafiltration_out': all 0 values within range [0, 500]",
+          "details": {
+            "column": "ultrafiltration_out",
+            "total": 0,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "All numeric values within plausible ranges (blood_flow_rate, dialysate_flow_rate, post_filter_replacement_fluid_rate, pre_filter_replacement_fluid_rate, ultrafiltration_out)",
+          "details": {
+            "columns_checked": [
+              "blood_flow_rate",
+              "dialysate_flow_rate",
+              "post_filter_replacement_fluid_rate",
+              "pre_filter_replacement_fluid_rate",
+              "ultrafiltration_out"
+            ]
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 5,
+        "out_of_range_summary": {
+          "blood_flow_rate": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 150,
+            "max": 300
+          },
+          "pre_filter_replacement_fluid_rate": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 0,
+            "max": 10000
+          },
+          "post_filter_replacement_fluid_rate": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 0,
+            "max": 10000
+          },
+          "dialysate_flow_rate": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 0,
+            "max": 10000
+          },
+          "ultrafiltration_out": {
+            "total_non_null": 0,
+            "out_of_range": 0,
+            "out_of_range_percent": 0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 0,
+            "max": 500
+          }
+        }
+      },
+      "atomic_total": 5,
+      "atomic_passed": 5
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "crrt_mode_category: cvvh present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "crrt_mode_category",
+            "value": "cvvh",
+            "yearly_counts": {
+              "2014": 1,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "crrt_mode_category: cvvhd present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "crrt_mode_category",
+            "value": "cvvhd",
+            "yearly_counts": {
+              "2014": 2,
+              "2015": 2
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "yearly_distributions": {
+          "crrt_mode_category": {
+            "2014": {
+              "cvvh": 1,
+              "cvvhd": 2
+            },
+            "2015": {
+              "cvvh": 2,
+              "cvvhd": 2
+            }
+          }
+        },
+        "missing_in_years": {},
+        "monthly_trends": {
+          "crrt_mode_category": [
+            {
+              "month_year": "2014-01",
+              "crrt_mode_category": "cvvh",
+              "n": 1
+            },
+            {
+              "month_year": "2014-01",
+              "crrt_mode_category": "cvvhd",
+              "n": 1
+            },
+            {
+              "month_year": "2014-02",
+              "crrt_mode_category": "cvvhd",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "crrt_mode_category": "cvvh",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "crrt_mode_category": "cvvhd",
+              "n": 2
+            }
+          ]
+        }
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "crrt_therapy",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No composite keys defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "crrt_therapy",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'recorded_dttm': 2/43 records (4.7%) outside admission-to-discharge window (0 before admission, 2 after discharge)",
+          "details": {
+            "column": "recorded_dttm",
+            "before_admission": 0,
+            "after_discharge": 2,
+            "percent": 4.65
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "recorded_dttm"
+        ],
+        "violations_by_column": {
+          "recorded_dttm": {
+            "total_joined": 43,
+            "before_admission": 0,
+            "after_discharge": 2,
+            "violation_count": 2,
+            "violation_percent": 4.65
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 6,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "device_id",
+      "dtype": "VARCHAR",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "recorded_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 39,
+      "min": "2014-01-05 02:31",
+      "max": "2015-01-10 04:14"
+    },
+    {
+      "column": "crrt_mode_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "crrt_mode_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "dialysis_machine_name",
+      "dtype": "VARCHAR",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "blood_flow_rate",
+      "dtype": "FLOAT",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "pre_filter_replacement_fluid_rate",
+      "dtype": "FLOAT",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "post_filter_replacement_fluid_rate",
+      "dtype": "FLOAT",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "dialysate_flow_rate",
+      "dtype": "FLOAT",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "ultrafiltration_out",
+      "dtype": "FLOAT",
+      "null_count": 43,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 43
+}

@@ -1,0 +1,256 @@
+{
+  "data_info": {
+    "row_count": 56406,
+    "column_count": 26,
+    "unique_hospitalizations": 1040,
+    "unique_device_types": 7,
+    "unique_ventilation_modes": 7,
+    "first_recording_year": 2013,
+    "last_recording_year": 2015
+  },
+  "missingness": {
+    "total_rows": 56406,
+    "total_columns": 26,
+    "total_cells": 1466556,
+    "columns_with_missing": [
+      {
+        "column": "device_id",
+        "missing_count": 56406,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "vent_brand_name",
+        "missing_count": 56406,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "inspiratory_time_set",
+        "missing_count": 56406,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "peep_obs",
+        "missing_count": 56406,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "peak_inspiratory_pressure_set",
+        "missing_count": 56401,
+        "missing_percent": 99.99,
+        "complete_count": 5,
+        "complete_percent": 0.010000000000005116
+      },
+      {
+        "column": "flow_rate_set",
+        "missing_count": 56320,
+        "missing_percent": 99.85,
+        "complete_count": 86,
+        "complete_percent": 0.15000000000000568
+      },
+      {
+        "column": "pressure_control_set",
+        "missing_count": 55997,
+        "missing_percent": 99.27,
+        "complete_count": 409,
+        "complete_percent": 0.730000000000004
+      },
+      {
+        "column": "plateau_pressure_obs",
+        "missing_count": 53932,
+        "missing_percent": 95.61,
+        "complete_count": 2474,
+        "complete_percent": 4.390000000000001
+      },
+      {
+        "column": "minute_vent_obs",
+        "missing_count": 52478,
+        "missing_percent": 93.04,
+        "complete_count": 3928,
+        "complete_percent": 6.959999999999994
+      },
+      {
+        "column": "peak_inspiratory_pressure_obs",
+        "missing_count": 52093,
+        "missing_percent": 92.35,
+        "complete_count": 4313,
+        "complete_percent": 7.650000000000006
+      },
+      {
+        "column": "pressure_support_set",
+        "missing_count": 50994,
+        "missing_percent": 90.41,
+        "complete_count": 5412,
+        "complete_percent": 9.590000000000003
+      },
+      {
+        "column": "mean_airway_pressure_obs",
+        "missing_count": 50957,
+        "missing_percent": 90.34,
+        "complete_count": 5449,
+        "complete_percent": 9.659999999999997
+      },
+      {
+        "column": "tidal_volume_obs",
+        "missing_count": 49115,
+        "missing_percent": 87.07,
+        "complete_count": 7291,
+        "complete_percent": 12.930000000000007
+      },
+      {
+        "column": "resp_rate_set",
+        "missing_count": 45830,
+        "missing_percent": 81.25,
+        "complete_count": 10576,
+        "complete_percent": 18.75
+      },
+      {
+        "column": "lpm_set",
+        "missing_count": 45035,
+        "missing_percent": 79.84,
+        "complete_count": 11371,
+        "complete_percent": 20.159999999999997
+      },
+      {
+        "column": "tidal_volume_set",
+        "missing_count": 45031,
+        "missing_percent": 79.83,
+        "complete_count": 11375,
+        "complete_percent": 20.17
+      },
+      {
+        "column": "peep_set",
+        "missing_count": 42282,
+        "missing_percent": 74.96,
+        "complete_count": 14124,
+        "complete_percent": 25.040000000000006
+      },
+      {
+        "column": "fio2_set",
+        "missing_count": 28185,
+        "missing_percent": 49.97,
+        "complete_count": 28221,
+        "complete_percent": 50.03
+      },
+      {
+        "column": "resp_rate_obs",
+        "missing_count": 25253,
+        "missing_percent": 44.77,
+        "complete_count": 31153,
+        "complete_percent": 55.23
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "recorded_dttm",
+      "device_name",
+      "device_category",
+      "mode_name",
+      "mode_category",
+      "tracheostomy"
+    ],
+    "complete_columns_count": 7,
+    "columns_with_missing_count": 19,
+    "missing_cells": 935527,
+    "complete_cells": 531029,
+    "overall_missing_percentage": 63.79,
+    "overall_complete_percentage": 36.21,
+    "complete_rows": 0,
+    "partial_rows": 56406,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "device_category": {
+      "values": [
+        "other",
+        "imv",
+        "cpap",
+        "nasal_cannula",
+        "nippv",
+        "room_air",
+        "face_mask"
+      ],
+      "counts": [
+        40894,
+        13527,
+        1622,
+        239,
+        95,
+        19,
+        10
+      ],
+      "percentages": [
+        72.5,
+        23.98,
+        2.88,
+        0.42,
+        0.17,
+        0.03,
+        0.02
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 7,
+      "total_rows": 56406
+    },
+    "mode_category": {
+      "values": [
+        "other",
+        "acvc",
+        "ps_or_cpap",
+        "pressure_control",
+        "volume_support",
+        "simv",
+        "prvc"
+      ],
+      "counts": [
+        41596,
+        11345,
+        3026,
+        402,
+        19,
+        11,
+        7
+      ],
+      "percentages": [
+        73.74,
+        20.11,
+        5.36,
+        0.71,
+        0.03,
+        0.02,
+        0.01
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 7,
+      "total_rows": 56406
+    },
+    "tracheostomy": {
+      "values": [
+        0,
+        1
+      ],
+      "counts": [
+        56218,
+        188
+      ],
+      "percentages": [
+        99.67,
+        0.33
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2,
+      "total_rows": 56406
+    }
+  }
+}

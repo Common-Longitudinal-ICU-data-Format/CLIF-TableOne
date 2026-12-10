@@ -1,0 +1,4157 @@
+{
+  "table_name": "medication_admin_continuous",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'medication_admin_continuous' present with 36347 rows and 17 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 36347,
+        "column_count": 17
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'admin_dttm': present",
+          "details": {
+            "column": "admin_dttm"
+          }
+        },
+        {
+          "message": "Column 'med_category': present",
+          "details": {
+            "column": "med_category"
+          }
+        },
+        {
+          "message": "Column 'med_group': present",
+          "details": {
+            "column": "med_group"
+          }
+        },
+        {
+          "message": "Column 'med_route_category': present",
+          "details": {
+            "column": "med_route_category"
+          }
+        },
+        {
+          "message": "Column 'med_dose': present",
+          "details": {
+            "column": "med_dose"
+          }
+        },
+        {
+          "message": "Column 'med_dose_unit': present",
+          "details": {
+            "column": "med_dose_unit"
+          }
+        },
+        {
+          "message": "Column 'mar_action_category': present",
+          "details": {
+            "column": "mar_action_category"
+          }
+        },
+        {
+          "message": "Column 'mar_action_group': present",
+          "details": {
+            "column": "mar_action_group"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 9,
+        "total_present": 9,
+        "total_missing": 0
+      },
+      "atomic_total": 9,
+      "atomic_passed": 9
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'med_order_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_order_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'administering_provider_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "administering_provider_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'admin_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "admin_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'med_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'med_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'med_group': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_group",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'med_route_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_route_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'med_route_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_route_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'med_dose': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "med_dose",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'med_dose_unit': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "med_dose_unit",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'rx_norm_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "rx_norm_code",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'volume_infusion_rate': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "volume_infusion_rate",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'volume_infusion_rate_unit': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "volume_infusion_rate_unit",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'mar_action_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "mar_action_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'mar_action_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "mar_action_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'mar_action_group': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "mar_action_group",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 17,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 17,
+      "atomic_passed": 17
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'admin_dttm': datetime format valid",
+          "details": {
+            "column": "admin_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 1
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "medication_dose_units": {
+      "check_type": "medication_dose_units",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Med category 'epinephrine': unexpected dose units found",
+          "details": {
+            "column": "epinephrine",
+            "med_category": "epinephrine",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 115,
+            "mismatched_records": 2,
+            "top_mismatched_units": [
+              {
+                "med_dose_unit": "mg/kg/min",
+                "expected_units": [
+                  "mcg"
+                ],
+                "count": 2
+              }
+            ]
+          }
+        },
+        {
+          "message": "Med category 'midazolam': unexpected dose units found",
+          "details": {
+            "column": "midazolam",
+            "med_category": "midazolam",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 1217,
+            "mismatched_records": 1,
+            "top_mismatched_units": [
+              {
+                "med_dose_unit": "mcg/kg/hr",
+                "expected_units": [
+                  "mg"
+                ],
+                "count": 1
+              }
+            ]
+          }
+        },
+        {
+          "message": "Med category 'propofol': unexpected dose units found",
+          "details": {
+            "column": "propofol",
+            "med_category": "propofol",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 2528,
+            "mismatched_records": 37,
+            "top_mismatched_units": [
+              {
+                "med_dose_unit": "mg/kg/min",
+                "expected_units": [
+                  "mcg"
+                ],
+                "count": 37
+              }
+            ]
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Med category 'albumin_5': not present in data",
+          "details": {
+            "column": "albumin_5",
+            "med_category": "albumin_5"
+          }
+        },
+        {
+          "message": "Med category 'albumin_25': not present in data",
+          "details": {
+            "column": "albumin_25",
+            "med_category": "albumin_25"
+          }
+        },
+        {
+          "message": "Med category 'albuterol': not present in data",
+          "details": {
+            "column": "albuterol",
+            "med_category": "albuterol"
+          }
+        },
+        {
+          "message": "Med category 'alprostadil': not present in data",
+          "details": {
+            "column": "alprostadil",
+            "med_category": "alprostadil"
+          }
+        },
+        {
+          "message": "Med category 'aminocaproic_acid': not present in data",
+          "details": {
+            "column": "aminocaproic_acid",
+            "med_category": "aminocaproic_acid"
+          }
+        },
+        {
+          "message": "Med category 'aminophylline': not present in data",
+          "details": {
+            "column": "aminophylline",
+            "med_category": "aminophylline"
+          }
+        },
+        {
+          "message": "Med category 'amiodarone': dose units match schema",
+          "details": {
+            "column": "amiodarone",
+            "med_category": "amiodarone",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 585,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'angiotensin': not present in data",
+          "details": {
+            "column": "angiotensin",
+            "med_category": "angiotensin"
+          }
+        },
+        {
+          "message": "Med category 'argatroban': not present in data",
+          "details": {
+            "column": "argatroban",
+            "med_category": "argatroban"
+          }
+        },
+        {
+          "message": "Med category 'baclofen': not present in data",
+          "details": {
+            "column": "baclofen",
+            "med_category": "baclofen"
+          }
+        },
+        {
+          "message": "Med category 'bivalirudin': not present in data",
+          "details": {
+            "column": "bivalirudin",
+            "med_category": "bivalirudin"
+          }
+        },
+        {
+          "message": "Med category 'bumetanide': dose units match schema",
+          "details": {
+            "column": "bumetanide",
+            "med_category": "bumetanide",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 59,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'bupivacaine': not present in data",
+          "details": {
+            "column": "bupivacaine",
+            "med_category": "bupivacaine"
+          }
+        },
+        {
+          "message": "Med category 'cangrelor': not present in data",
+          "details": {
+            "column": "cangrelor",
+            "med_category": "cangrelor"
+          }
+        },
+        {
+          "message": "Med category 'cisatracurium': dose units match schema",
+          "details": {
+            "column": "cisatracurium",
+            "med_category": "cisatracurium",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 287,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'clevidipine': not present in data",
+          "details": {
+            "column": "clevidipine",
+            "med_category": "clevidipine"
+          }
+        },
+        {
+          "message": "Med category 'dexmedetomidine': dose units match schema",
+          "details": {
+            "column": "dexmedetomidine",
+            "med_category": "dexmedetomidine",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 657,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'dextrose_10_water': not present in data",
+          "details": {
+            "column": "dextrose_10_water",
+            "med_category": "dextrose_10_water"
+          }
+        },
+        {
+          "message": "Med category 'dextrose_5_water': not present in data",
+          "details": {
+            "column": "dextrose_5_water",
+            "med_category": "dextrose_5_water"
+          }
+        },
+        {
+          "message": "Med category 'dextrose_other': not present in data",
+          "details": {
+            "column": "dextrose_other",
+            "med_category": "dextrose_other"
+          }
+        },
+        {
+          "message": "Med category 'diltiazem': dose units match schema",
+          "details": {
+            "column": "diltiazem",
+            "med_category": "diltiazem",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 609,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'dobutamine': dose units match schema",
+          "details": {
+            "column": "dobutamine",
+            "med_category": "dobutamine",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 316,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'dopamine': dose units match schema",
+          "details": {
+            "column": "dopamine",
+            "med_category": "dopamine",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 213,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'epoprostenol': not present in data",
+          "details": {
+            "column": "epoprostenol",
+            "med_category": "epoprostenol"
+          }
+        },
+        {
+          "message": "Med category 'eptifibatide': dose units match schema",
+          "details": {
+            "column": "eptifibatide",
+            "med_category": "eptifibatide",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 20,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'esmolol': dose units match schema",
+          "details": {
+            "column": "esmolol",
+            "med_category": "esmolol",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 75,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'esomeprazole': not present in data",
+          "details": {
+            "column": "esomeprazole",
+            "med_category": "esomeprazole"
+          }
+        },
+        {
+          "message": "Med category 'fentanyl': dose units match schema",
+          "details": {
+            "column": "fentanyl",
+            "med_category": "fentanyl",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 2902,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'furosemide': dose units match schema",
+          "details": {
+            "column": "furosemide",
+            "med_category": "furosemide",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 98,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'heparin': not present in data",
+          "details": {
+            "column": "heparin",
+            "med_category": "heparin"
+          }
+        },
+        {
+          "message": "Med category 'hydromorphone': dose units match schema",
+          "details": {
+            "column": "hydromorphone",
+            "med_category": "hydromorphone",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 62,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'insulin': not present in data",
+          "details": {
+            "column": "insulin",
+            "med_category": "insulin"
+          }
+        },
+        {
+          "message": "Med category 'ipratropium': not present in data",
+          "details": {
+            "column": "ipratropium",
+            "med_category": "ipratropium"
+          }
+        },
+        {
+          "message": "Med category 'isoproterenol': not present in data",
+          "details": {
+            "column": "isoproterenol",
+            "med_category": "isoproterenol"
+          }
+        },
+        {
+          "message": "Med category 'ketamine': not present in data",
+          "details": {
+            "column": "ketamine",
+            "med_category": "ketamine"
+          }
+        },
+        {
+          "message": "Med category 'labetalol': dose units match schema",
+          "details": {
+            "column": "labetalol",
+            "med_category": "labetalol",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 29,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'lactated_ringers_solution': not present in data",
+          "details": {
+            "column": "lactated_ringers_solution",
+            "med_category": "lactated_ringers_solution"
+          }
+        },
+        {
+          "message": "Med category 'levothyroxine': not present in data",
+          "details": {
+            "column": "levothyroxine",
+            "med_category": "levothyroxine"
+          }
+        },
+        {
+          "message": "Med category 'lidocaine': dose units match schema",
+          "details": {
+            "column": "lidocaine",
+            "med_category": "lidocaine",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 20,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'liothyronine': not present in data",
+          "details": {
+            "column": "liothyronine",
+            "med_category": "liothyronine"
+          }
+        },
+        {
+          "message": "Med category 'lorazepam': dose units match schema",
+          "details": {
+            "column": "lorazepam",
+            "med_category": "lorazepam",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 293,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'magnesium_sulfate': not present in data",
+          "details": {
+            "column": "magnesium_sulfate",
+            "med_category": "magnesium_sulfate"
+          }
+        },
+        {
+          "message": "Med category 'milrinone': dose units match schema",
+          "details": {
+            "column": "milrinone",
+            "med_category": "milrinone",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 114,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'morphine': dose units match schema",
+          "details": {
+            "column": "morphine",
+            "med_category": "morphine",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 60,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'naloxone': not present in data",
+          "details": {
+            "column": "naloxone",
+            "med_category": "naloxone"
+          }
+        },
+        {
+          "message": "Med category 'nicardipine': dose units match schema",
+          "details": {
+            "column": "nicardipine",
+            "med_category": "nicardipine",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 359,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'nitric_oxide': not present in data",
+          "details": {
+            "column": "nitric_oxide",
+            "med_category": "nitric_oxide"
+          }
+        },
+        {
+          "message": "Med category 'nitroglycerin': dose units match schema",
+          "details": {
+            "column": "nitroglycerin",
+            "med_category": "nitroglycerin",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 177,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'nitroprusside': dose units match schema",
+          "details": {
+            "column": "nitroprusside",
+            "med_category": "nitroprusside",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 19,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'norepinephrine': dose units match schema",
+          "details": {
+            "column": "norepinephrine",
+            "med_category": "norepinephrine",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 2550,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'octreotide': dose units match schema",
+          "details": {
+            "column": "octreotide",
+            "med_category": "octreotide",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 97,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'pantoprazole': dose units match schema",
+          "details": {
+            "column": "pantoprazole",
+            "med_category": "pantoprazole",
+            "expected_units": [
+              "mg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 497,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'papaverine': not present in data",
+          "details": {
+            "column": "papaverine",
+            "med_category": "papaverine"
+          }
+        },
+        {
+          "message": "Med category 'pentobarbital': not present in data",
+          "details": {
+            "column": "pentobarbital",
+            "med_category": "pentobarbital"
+          }
+        },
+        {
+          "message": "Med category 'phentolamine': not present in data",
+          "details": {
+            "column": "phentolamine",
+            "med_category": "phentolamine"
+          }
+        },
+        {
+          "message": "Med category 'phenylephrine': dose units match schema",
+          "details": {
+            "column": "phenylephrine",
+            "med_category": "phenylephrine",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 340,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'pitocin': not present in data",
+          "details": {
+            "column": "pitocin",
+            "med_category": "pitocin"
+          }
+        },
+        {
+          "message": "Med category 'plasma_lyte': not present in data",
+          "details": {
+            "column": "plasma_lyte",
+            "med_category": "plasma_lyte"
+          }
+        },
+        {
+          "message": "Med category 'procainamide': not present in data",
+          "details": {
+            "column": "procainamide",
+            "med_category": "procainamide"
+          }
+        },
+        {
+          "message": "Med category 'remifentanil': not present in data",
+          "details": {
+            "column": "remifentanil",
+            "med_category": "remifentanil"
+          }
+        },
+        {
+          "message": "Med category 'rocuronium': not present in data",
+          "details": {
+            "column": "rocuronium",
+            "med_category": "rocuronium"
+          }
+        },
+        {
+          "message": "Med category 'ropivacaine': not present in data",
+          "details": {
+            "column": "ropivacaine",
+            "med_category": "ropivacaine"
+          }
+        },
+        {
+          "message": "Med category 'sodium_bicarbonate': not present in data",
+          "details": {
+            "column": "sodium_bicarbonate",
+            "med_category": "sodium_bicarbonate"
+          }
+        },
+        {
+          "message": "Med category 'sodium_chloride': not present in data",
+          "details": {
+            "column": "sodium_chloride",
+            "med_category": "sodium_chloride"
+          }
+        },
+        {
+          "message": "Med category 'tacrolimus': not present in data",
+          "details": {
+            "column": "tacrolimus",
+            "med_category": "tacrolimus"
+          }
+        },
+        {
+          "message": "Med category 'terbutaline': not present in data",
+          "details": {
+            "column": "terbutaline",
+            "med_category": "terbutaline"
+          }
+        },
+        {
+          "message": "Med category 'torsemide': not present in data",
+          "details": {
+            "column": "torsemide",
+            "med_category": "torsemide"
+          }
+        },
+        {
+          "message": "Med category 'tpn': not present in data",
+          "details": {
+            "column": "tpn",
+            "med_category": "tpn"
+          }
+        },
+        {
+          "message": "Med category 'treprostinil': not present in data",
+          "details": {
+            "column": "treprostinil",
+            "med_category": "treprostinil"
+          }
+        },
+        {
+          "message": "Med category 'vasopressin': not present in data",
+          "details": {
+            "column": "vasopressin",
+            "med_category": "vasopressin"
+          }
+        },
+        {
+          "message": "Med category 'vecuronium': dose units match schema",
+          "details": {
+            "column": "vecuronium",
+            "med_category": "vecuronium",
+            "expected_units": [
+              "mcg"
+            ],
+            "match_mode": "numerator",
+            "matched_records": 50,
+            "mismatched_records": 0
+          }
+        },
+        {
+          "message": "Med category 'zidovudine': not present in data",
+          "details": {
+            "column": "zidovudine",
+            "med_category": "zidovudine"
+          }
+        },
+        {
+          "message": "1 med categories in data have no expected dose unit in the schema mapping (skipped)",
+          "details": {
+            "med_categories": [
+              "alteplase"
+            ]
+          }
+        },
+        {
+          "message": "Column 'volume_infusion_rate_unit': no non-null values to check",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "total_records": 14391,
+        "unknown_categories": [
+          {
+            "med_category": "alteplase",
+            "count": 3
+          }
+        ],
+        "categories_checked": 28,
+        "categories_with_mismatch": 3,
+        "mismatched_records": 40,
+        "mismatch_percent": 0.28
+      },
+      "atomic_total": 75,
+      "atomic_passed": 75
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "1 invalid categorical values",
+          "details": {
+            "column": "med_category",
+            "top_invalid": [
+              {
+                "value": "alteplase",
+                "count": 27
+              }
+            ],
+            "permissible_values": [
+              "albumin_5",
+              "albumin_25",
+              "albuterol",
+              "alprostadil",
+              "aminocaproic_acid",
+              "aminophylline",
+              "amiodarone",
+              "angiotensin",
+              "argatroban",
+              "baclofen",
+              "bivalirudin",
+              "bumetanide",
+              "bupivacaine",
+              "cangrelor",
+              "cisatracurium",
+              "clevidipine",
+              "dexmedetomidine",
+              "dextrose_10_water",
+              "dextrose_5_water",
+              "dextrose_other",
+              "diltiazem",
+              "dobutamine",
+              "dopamine",
+              "epinephrine",
+              "epoprostenol",
+              "eptifibatide",
+              "esmolol",
+              "esomeprazole",
+              "fentanyl",
+              "furosemide",
+              "heparin",
+              "hydromorphone",
+              "insulin",
+              "ipratropium",
+              "isoproterenol",
+              "ketamine",
+              "labetalol",
+              "lactated_ringers_solution",
+              "levothyroxine",
+              "lidocaine",
+              "liothyronine",
+              "lorazepam",
+              "magnesium_sulfate",
+              "midazolam",
+              "milrinone",
+              "morphine",
+              "naloxone",
+              "nicardipine",
+              "nitric_oxide",
+              "nitroglycerin",
+              "nitroprusside",
+              "norepinephrine",
+              "octreotide",
+              "pantoprazole",
+              "papaverine",
+              "pentobarbital",
+              "phentolamine",
+              "phenylephrine",
+              "pitocin",
+              "plasma_lyte",
+              "procainamide",
+              "propofol",
+              "remifentanil",
+              "rocuronium",
+              "ropivacaine",
+              "sodium_bicarbonate",
+              "sodium_chloride",
+              "tacrolimus",
+              "terbutaline",
+              "torsemide",
+              "tpn",
+              "treprostinil",
+              "vasopressin",
+              "vecuronium",
+              "zidovudine"
+            ]
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Column 'med_route_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "med_route_category"
+          }
+        },
+        {
+          "message": "Column 'mar_action_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "mar_action_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "columns_with_invalid_values": 1
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Category 'dextrose_other': group mismatch (expected 'others')",
+          "details": {
+            "column": "dextrose_other",
+            "category_column": "med_category",
+            "group_column": "med_group",
+            "mismatched_pairs": [
+              {
+                "category": "dextrose_other",
+                "actual_group": "fluids_electrolytes",
+                "expected_group": "others",
+                "count": 50
+              }
+            ]
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Category 'albumin_5': not present in data",
+          "details": {
+            "column": "albumin_5",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'albumin_25': not present in data",
+          "details": {
+            "column": "albumin_25",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'albuterol': not present in data",
+          "details": {
+            "column": "albuterol",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'alprostadil': not present in data",
+          "details": {
+            "column": "alprostadil",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'aminocaproic_acid': group mapping correct",
+          "details": {
+            "column": "aminocaproic_acid",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'aminophylline': not present in data",
+          "details": {
+            "column": "aminophylline",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'amiodarone': group mapping correct",
+          "details": {
+            "column": "amiodarone",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'angiotensin': not present in data",
+          "details": {
+            "column": "angiotensin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'argatroban': not present in data",
+          "details": {
+            "column": "argatroban",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'baclofen': not present in data",
+          "details": {
+            "column": "baclofen",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'bivalirudin': not present in data",
+          "details": {
+            "column": "bivalirudin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'bumetanide': group mapping correct",
+          "details": {
+            "column": "bumetanide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'bupivacaine': not present in data",
+          "details": {
+            "column": "bupivacaine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'cangrelor': not present in data",
+          "details": {
+            "column": "cangrelor",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'cisatracurium': group mapping correct",
+          "details": {
+            "column": "cisatracurium",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'clevidipine': not present in data",
+          "details": {
+            "column": "clevidipine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'dexmedetomidine': group mapping correct",
+          "details": {
+            "column": "dexmedetomidine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'dextrose_10_water': not present in data",
+          "details": {
+            "column": "dextrose_10_water",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'dextrose_5_water': group mapping correct",
+          "details": {
+            "column": "dextrose_5_water",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'diltiazem': group mapping correct",
+          "details": {
+            "column": "diltiazem",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'dobutamine': group mapping correct",
+          "details": {
+            "column": "dobutamine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'dopamine': group mapping correct",
+          "details": {
+            "column": "dopamine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'epinephrine': group mapping correct",
+          "details": {
+            "column": "epinephrine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'epoprostenol': not present in data",
+          "details": {
+            "column": "epoprostenol",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'eptifibatide': group mapping correct",
+          "details": {
+            "column": "eptifibatide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'esmolol': group mapping correct",
+          "details": {
+            "column": "esmolol",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'esomeprazole': not present in data",
+          "details": {
+            "column": "esomeprazole",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'fentanyl': group mapping correct",
+          "details": {
+            "column": "fentanyl",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'furosemide': group mapping correct",
+          "details": {
+            "column": "furosemide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'heparin': group mapping correct",
+          "details": {
+            "column": "heparin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'hydromorphone': group mapping correct",
+          "details": {
+            "column": "hydromorphone",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'insulin': group mapping correct",
+          "details": {
+            "column": "insulin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'ipratropium': not present in data",
+          "details": {
+            "column": "ipratropium",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'isoproterenol': group mapping correct",
+          "details": {
+            "column": "isoproterenol",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'ketamine': not present in data",
+          "details": {
+            "column": "ketamine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'labetalol': group mapping correct",
+          "details": {
+            "column": "labetalol",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'lactated_ringers_solution': group mapping correct",
+          "details": {
+            "column": "lactated_ringers_solution",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'levothyroxine': not present in data",
+          "details": {
+            "column": "levothyroxine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'lidocaine': group mapping correct",
+          "details": {
+            "column": "lidocaine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'liothyronine': not present in data",
+          "details": {
+            "column": "liothyronine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'lorazepam': group mapping correct",
+          "details": {
+            "column": "lorazepam",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'magnesium_sulfate': group mapping correct",
+          "details": {
+            "column": "magnesium_sulfate",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'midazolam': group mapping correct",
+          "details": {
+            "column": "midazolam",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'milrinone': group mapping correct",
+          "details": {
+            "column": "milrinone",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'morphine': group mapping correct",
+          "details": {
+            "column": "morphine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'naloxone': not present in data",
+          "details": {
+            "column": "naloxone",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'nicardipine': group mapping correct",
+          "details": {
+            "column": "nicardipine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'nitric_oxide': not present in data",
+          "details": {
+            "column": "nitric_oxide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'nitroglycerin': group mapping correct",
+          "details": {
+            "column": "nitroglycerin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'nitroprusside': group mapping correct",
+          "details": {
+            "column": "nitroprusside",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'norepinephrine': group mapping correct",
+          "details": {
+            "column": "norepinephrine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'octreotide': group mapping correct",
+          "details": {
+            "column": "octreotide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'pantoprazole': group mapping correct",
+          "details": {
+            "column": "pantoprazole",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'papaverine': not present in data",
+          "details": {
+            "column": "papaverine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'pentobarbital': not present in data",
+          "details": {
+            "column": "pentobarbital",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'phentolamine': not present in data",
+          "details": {
+            "column": "phentolamine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'phenylephrine': group mapping correct",
+          "details": {
+            "column": "phenylephrine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'pitocin': not present in data",
+          "details": {
+            "column": "pitocin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'plasma_lyte': not present in data",
+          "details": {
+            "column": "plasma_lyte",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'procainamide': not present in data",
+          "details": {
+            "column": "procainamide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'propofol': group mapping correct",
+          "details": {
+            "column": "propofol",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'remifentanil': not present in data",
+          "details": {
+            "column": "remifentanil",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'rocuronium': not present in data",
+          "details": {
+            "column": "rocuronium",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'ropivacaine': not present in data",
+          "details": {
+            "column": "ropivacaine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'sodium_bicarbonate': group mapping correct",
+          "details": {
+            "column": "sodium_bicarbonate",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'sodium_chloride': group mapping correct",
+          "details": {
+            "column": "sodium_chloride",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'tacrolimus': not present in data",
+          "details": {
+            "column": "tacrolimus",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'terbutaline': not present in data",
+          "details": {
+            "column": "terbutaline",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'torsemide': not present in data",
+          "details": {
+            "column": "torsemide",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'tpn': group mapping correct",
+          "details": {
+            "column": "tpn",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'treprostinil': not present in data",
+          "details": {
+            "column": "treprostinil",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'vasopressin': group mapping correct",
+          "details": {
+            "column": "vasopressin",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'vecuronium': group mapping correct",
+          "details": {
+            "column": "vecuronium",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        },
+        {
+          "message": "Category 'zidovudine': not present in data",
+          "details": {
+            "column": "zidovudine",
+            "category_column": "med_category",
+            "group_column": "med_group"
+          }
+        }
+      ],
+      "metrics": {
+        "med_category_to_group_mapping_total_records": 36347,
+        "med_category_to_group_mapping_mismatch_count": 1
+      },
+      "atomic_total": 75,
+      "atomic_passed": 74
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'med_dose_unit' has 60.41% missing values",
+          "details": {
+            "column": "med_dose_unit",
+            "percent_missing": 60.41,
+            "severity": "error"
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'med_dose': 0.43% missing (below thresholds)",
+          "details": {
+            "column": "med_dose",
+            "percent_missing": 0.43,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'admin_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "admin_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'med_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "med_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'med_group': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "med_group",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'med_route_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "med_route_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'mar_action_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "mar_action_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'mar_action_group': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "mar_action_group",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 36347,
+        "required_columns_checked": 9,
+        "missingness_stats": [
+          {
+            "column": "med_dose_unit",
+            "null_count": 21956,
+            "total_rows": 36347,
+            "percent_missing": 60.41
+          },
+          {
+            "column": "med_dose",
+            "null_count": 158,
+            "total_rows": 36347,
+            "percent_missing": 0.43
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "admin_dttm",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "med_category",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "med_group",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "med_route_category",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "mar_action_category",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "mar_action_group",
+            "null_count": 0,
+            "total_rows": 36347,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 9,
+      "atomic_passed": 8
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 35 mCIDE values: albumin_5, albumin_25, albuterol, alprostadil, aminophylline, angiotensin, argatroban, baclofen, bivalirudin, bupivacaine, cangrelor, clevidipine, dextrose_10_water, epoprostenol, esomeprazole, ipratropium, ketamine, levothyroxine, liothyronine, naloxone, nitric_oxide, papaverine, pentobarbital, phentolamine, pitocin, plasma_lyte, procainamide, remifentanil, rocuronium, ropivacaine, tacrolimus, terbutaline, torsemide, treprostinil, zidovudine",
+          "details": {
+            "column": "med_category",
+            "missing_values": [
+              "albumin_5",
+              "albumin_25",
+              "albuterol",
+              "alprostadil",
+              "aminophylline",
+              "angiotensin",
+              "argatroban",
+              "baclofen",
+              "bivalirudin",
+              "bupivacaine",
+              "cangrelor",
+              "clevidipine",
+              "dextrose_10_water",
+              "epoprostenol",
+              "esomeprazole",
+              "ipratropium",
+              "ketamine",
+              "levothyroxine",
+              "liothyronine",
+              "naloxone",
+              "nitric_oxide",
+              "papaverine",
+              "pentobarbital",
+              "phentolamine",
+              "pitocin",
+              "plasma_lyte",
+              "procainamide",
+              "remifentanil",
+              "rocuronium",
+              "ropivacaine",
+              "tacrolimus",
+              "terbutaline",
+              "torsemide",
+              "treprostinil",
+              "zidovudine"
+            ],
+            "coverage_percent": 53.33
+          }
+        },
+        {
+          "message": "Missing 2 mCIDE values: im, inhaled",
+          "details": {
+            "column": "med_route_category",
+            "missing_values": [
+              "im",
+              "inhaled"
+            ],
+            "coverage_percent": 33.33
+          }
+        },
+        {
+          "message": "Missing 5 mCIDE values: dose_change, start, stop, verify, other",
+          "details": {
+            "column": "mar_action_category",
+            "missing_values": [
+              "dose_change",
+              "start",
+              "stop",
+              "verify",
+              "other"
+            ],
+            "coverage_percent": 16.67
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'med_category': 40/75 mCIDE values present",
+          "details": {
+            "column": "med_category",
+            "found_values": 40,
+            "expected_values": 75,
+            "coverage_percent": 53.33,
+            "atomic_count": 40
+          }
+        },
+        {
+          "message": "Column 'med_route_category': 1/3 mCIDE values present",
+          "details": {
+            "column": "med_route_category",
+            "found_values": 1,
+            "expected_values": 3,
+            "coverage_percent": 33.33,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'mar_action_category': 1/6 mCIDE values present",
+          "details": {
+            "column": "mar_action_category",
+            "found_values": 1,
+            "expected_values": 6,
+            "coverage_percent": 16.67,
+            "atomic_count": 1
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "coverage_by_column": {
+          "med_category": {
+            "expected_values": 75,
+            "found_values": 40,
+            "missing_values": [
+              "albumin_5",
+              "albumin_25",
+              "albuterol",
+              "alprostadil",
+              "aminophylline",
+              "angiotensin",
+              "argatroban",
+              "baclofen",
+              "bivalirudin",
+              "bupivacaine",
+              "cangrelor",
+              "clevidipine",
+              "dextrose_10_water",
+              "epoprostenol",
+              "esomeprazole",
+              "ipratropium",
+              "ketamine",
+              "levothyroxine",
+              "liothyronine",
+              "naloxone",
+              "nitric_oxide",
+              "papaverine",
+              "pentobarbital",
+              "phentolamine",
+              "pitocin",
+              "plasma_lyte",
+              "procainamide",
+              "remifentanil",
+              "rocuronium",
+              "ropivacaine",
+              "tacrolimus",
+              "terbutaline",
+              "torsemide",
+              "treprostinil",
+              "zidovudine"
+            ],
+            "coverage_percent": 53.33
+          },
+          "med_route_category": {
+            "expected_values": 3,
+            "found_values": 1,
+            "missing_values": [
+              "im",
+              "inhaled"
+            ],
+            "coverage_percent": 33.33
+          },
+          "mar_action_category": {
+            "expected_values": 6,
+            "found_values": 1,
+            "missing_values": [
+              "dose_change",
+              "start",
+              "stop",
+              "verify",
+              "other"
+            ],
+            "coverage_percent": 16.67
+          }
+        }
+      },
+      "atomic_total": 84,
+      "atomic_passed": 42
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "medication_admin_continuous<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "1485/2174 hospitalization_id values in hospitalization not found in medication_admin_continuous (31.7% coverage)",
+          "details": {
+            "orphan_count": 1485,
+            "coverage_percent": 31.69,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 31.69,
+        "forward_orphan_ids": 1485,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 689
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'med_dose' (epinephrine, mcg/kg/min): 4/4 values (100.0%) outside range [0.0, 2.0]",
+          "details": {
+            "column": "med_dose",
+            "category": "epinephrine",
+            "unit": "mcg/kg/min",
+            "percent": 100.0
+          }
+        }
+      ],
+      "warnings": [
+        {
+          "message": "Column 'med_dose' (norepinephrine, mcg/min): 1/2360 values (0.0%) outside range [0.0, 200.0]",
+          "details": {
+            "column": "med_dose",
+            "category": "norepinephrine",
+            "unit": "mcg/min",
+            "percent": 0.04
+          }
+        },
+        {
+          "message": "Column 'med_dose' (midazolam, mg/hr): 1/1217 values (0.1%) outside range [0.0, 20.0]",
+          "details": {
+            "column": "med_dose",
+            "category": "midazolam",
+            "unit": "mg/hr",
+            "percent": 0.08
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "columns_checked": 1,
+        "out_of_range_summary": {
+          "med_dose": {
+            "total_non_null": 11581,
+            "out_of_range": 6,
+            "out_of_range_percent": 0.05
+          }
+        }
+      },
+      "atomic_total": 42,
+      "atomic_passed": 41
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "medication_dose_unit_consistency": {
+      "check_type": "medication_dose_unit_consistency",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "All med_dose_unit values use rate-based units (e.g. mcg/kg/min) appropriate for continuous administration",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "total_rows": 14391,
+        "unit_pattern_violations": 0,
+        "violation_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "med_category: alteplase absent in 1/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "alteplase",
+            "absent_years": [
+              2014
+            ],
+            "total_years": 2,
+            "yearly_counts": {
+              "2014": 0,
+              "2015": 3
+            }
+          }
+        },
+        {
+          "message": "med_category: dextrose_5_water absent in 1/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "dextrose_5_water",
+            "absent_years": [
+              2014
+            ],
+            "total_years": 2,
+            "yearly_counts": {
+              "2014": 0,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "med_category: sodium_bicarbonate absent in 1/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "sodium_bicarbonate",
+            "absent_years": [
+              2014
+            ],
+            "total_years": 2,
+            "yearly_counts": {
+              "2014": 0,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "med_category: vecuronium absent in 1/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "vecuronium",
+            "absent_years": [
+              2015
+            ],
+            "total_years": 2,
+            "yearly_counts": {
+              "2014": 1,
+              "2015": 0
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "med_category: aminocaproic_acid present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "aminocaproic_acid",
+            "yearly_counts": {
+              "2014": 5,
+              "2015": 4
+            }
+          }
+        },
+        {
+          "message": "med_category: amiodarone present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "amiodarone",
+            "yearly_counts": {
+              "2014": 35,
+              "2015": 51
+            }
+          }
+        },
+        {
+          "message": "med_category: bumetanide present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "bumetanide",
+            "yearly_counts": {
+              "2014": 2,
+              "2015": 7
+            }
+          }
+        },
+        {
+          "message": "med_category: cisatracurium present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "cisatracurium",
+            "yearly_counts": {
+              "2014": 1,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "med_category: dexmedetomidine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "dexmedetomidine",
+            "yearly_counts": {
+              "2014": 31,
+              "2015": 22
+            }
+          }
+        },
+        {
+          "message": "med_category: dextrose_other present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "dextrose_other",
+            "yearly_counts": {
+              "2014": 3,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "med_category: diltiazem present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "diltiazem",
+            "yearly_counts": {
+              "2014": 34,
+              "2015": 46
+            }
+          }
+        },
+        {
+          "message": "med_category: dobutamine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "dobutamine",
+            "yearly_counts": {
+              "2014": 8,
+              "2015": 13
+            }
+          }
+        },
+        {
+          "message": "med_category: dopamine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "dopamine",
+            "yearly_counts": {
+              "2014": 16,
+              "2015": 25
+            }
+          }
+        },
+        {
+          "message": "med_category: epinephrine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "epinephrine",
+            "yearly_counts": {
+              "2014": 13,
+              "2015": 14
+            }
+          }
+        },
+        {
+          "message": "med_category: eptifibatide present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "eptifibatide",
+            "yearly_counts": {
+              "2014": 5,
+              "2015": 6
+            }
+          }
+        },
+        {
+          "message": "med_category: esmolol present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "esmolol",
+            "yearly_counts": {
+              "2014": 3,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "med_category: fentanyl present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "fentanyl",
+            "yearly_counts": {
+              "2014": 51,
+              "2015": 38
+            }
+          }
+        },
+        {
+          "message": "med_category: furosemide present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "furosemide",
+            "yearly_counts": {
+              "2014": 3,
+              "2015": 7
+            }
+          }
+        },
+        {
+          "message": "med_category: heparin present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "heparin",
+            "yearly_counts": {
+              "2014": 44,
+              "2015": 40
+            }
+          }
+        },
+        {
+          "message": "med_category: hydromorphone present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "hydromorphone",
+            "yearly_counts": {
+              "2014": 2,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "med_category: insulin present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "insulin",
+            "yearly_counts": {
+              "2014": 52,
+              "2015": 85
+            }
+          }
+        },
+        {
+          "message": "med_category: isoproterenol present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "isoproterenol",
+            "yearly_counts": {
+              "2014": 1,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "med_category: labetalol present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "labetalol",
+            "yearly_counts": {
+              "2014": 4,
+              "2015": 1
+            }
+          }
+        },
+        {
+          "message": "med_category: lactated_ringers_solution present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "lactated_ringers_solution",
+            "yearly_counts": {
+              "2014": 4,
+              "2015": 7
+            }
+          }
+        },
+        {
+          "message": "med_category: lidocaine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "lidocaine",
+            "yearly_counts": {
+              "2014": 1,
+              "2015": 3
+            }
+          }
+        },
+        {
+          "message": "med_category: lorazepam present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "lorazepam",
+            "yearly_counts": {
+              "2014": 4,
+              "2015": 4
+            }
+          }
+        },
+        {
+          "message": "med_category: magnesium_sulfate present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "magnesium_sulfate",
+            "yearly_counts": {
+              "2014": 5,
+              "2015": 2
+            }
+          }
+        },
+        {
+          "message": "med_category: midazolam present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "midazolam",
+            "yearly_counts": {
+              "2014": 29,
+              "2015": 16
+            }
+          }
+        },
+        {
+          "message": "med_category: milrinone present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "milrinone",
+            "yearly_counts": {
+              "2014": 9,
+              "2015": 6
+            }
+          }
+        },
+        {
+          "message": "med_category: morphine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "morphine",
+            "yearly_counts": {
+              "2014": 7,
+              "2015": 8
+            }
+          }
+        },
+        {
+          "message": "med_category: nicardipine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "nicardipine",
+            "yearly_counts": {
+              "2014": 15,
+              "2015": 24
+            }
+          }
+        },
+        {
+          "message": "med_category: nitroglycerin present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "nitroglycerin",
+            "yearly_counts": {
+              "2014": 28,
+              "2015": 22
+            }
+          }
+        },
+        {
+          "message": "med_category: nitroprusside present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "nitroprusside",
+            "yearly_counts": {
+              "2014": 6,
+              "2015": 5
+            }
+          }
+        },
+        {
+          "message": "med_category: norepinephrine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "norepinephrine",
+            "yearly_counts": {
+              "2014": 79,
+              "2015": 104
+            }
+          }
+        },
+        {
+          "message": "med_category: octreotide present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "octreotide",
+            "yearly_counts": {
+              "2014": 7,
+              "2015": 9
+            }
+          }
+        },
+        {
+          "message": "med_category: pantoprazole present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "pantoprazole",
+            "yearly_counts": {
+              "2014": 21,
+              "2015": 24
+            }
+          }
+        },
+        {
+          "message": "med_category: phenylephrine present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "phenylephrine",
+            "yearly_counts": {
+              "2014": 34,
+              "2015": 34
+            }
+          }
+        },
+        {
+          "message": "med_category: propofol present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "propofol",
+            "yearly_counts": {
+              "2014": 77,
+              "2015": 81
+            }
+          }
+        },
+        {
+          "message": "med_category: sodium_chloride present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "sodium_chloride",
+            "yearly_counts": {
+              "2014": 11,
+              "2015": 16
+            }
+          }
+        },
+        {
+          "message": "med_category: tpn present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "tpn",
+            "yearly_counts": {
+              "2014": 2,
+              "2015": 5
+            }
+          }
+        },
+        {
+          "message": "med_category: vasopressin present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_category",
+            "value": "vasopressin",
+            "yearly_counts": {
+              "2014": 17,
+              "2015": 17
+            }
+          }
+        },
+        {
+          "message": "med_route_category: iv present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "med_route_category",
+            "value": "iv",
+            "yearly_counts": {
+              "2014": 313,
+              "2015": 377
+            }
+          }
+        },
+        {
+          "message": "mar_action_category: going present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "mar_action_category",
+            "value": "going",
+            "yearly_counts": {
+              "2014": 313,
+              "2015": 377
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "yearly_distributions": {
+          "med_category": {
+            "2014": {
+              "aminocaproic_acid": 5,
+              "amiodarone": 35,
+              "bumetanide": 2,
+              "cisatracurium": 1,
+              "dexmedetomidine": 31,
+              "dextrose_other": 3,
+              "diltiazem": 34,
+              "dobutamine": 8,
+              "dopamine": 16,
+              "epinephrine": 13,
+              "eptifibatide": 5,
+              "esmolol": 3,
+              "fentanyl": 51,
+              "furosemide": 3,
+              "heparin": 44,
+              "hydromorphone": 2,
+              "insulin": 52,
+              "isoproterenol": 1,
+              "labetalol": 4,
+              "lactated_ringers_solution": 4,
+              "lidocaine": 1,
+              "lorazepam": 4,
+              "magnesium_sulfate": 5,
+              "midazolam": 29,
+              "milrinone": 9,
+              "morphine": 7,
+              "nicardipine": 15,
+              "nitroglycerin": 28,
+              "nitroprusside": 6,
+              "norepinephrine": 79,
+              "octreotide": 7,
+              "pantoprazole": 21,
+              "phenylephrine": 34,
+              "propofol": 77,
+              "sodium_chloride": 11,
+              "tpn": 2,
+              "vasopressin": 17,
+              "vecuronium": 1
+            },
+            "2015": {
+              "alteplase": 3,
+              "aminocaproic_acid": 4,
+              "amiodarone": 51,
+              "bumetanide": 7,
+              "cisatracurium": 1,
+              "dexmedetomidine": 22,
+              "dextrose_5_water": 1,
+              "dextrose_other": 2,
+              "diltiazem": 46,
+              "dobutamine": 13,
+              "dopamine": 25,
+              "epinephrine": 14,
+              "eptifibatide": 6,
+              "esmolol": 2,
+              "fentanyl": 38,
+              "furosemide": 7,
+              "heparin": 40,
+              "hydromorphone": 2,
+              "insulin": 85,
+              "isoproterenol": 1,
+              "labetalol": 1,
+              "lactated_ringers_solution": 7,
+              "lidocaine": 3,
+              "lorazepam": 4,
+              "magnesium_sulfate": 2,
+              "midazolam": 16,
+              "milrinone": 6,
+              "morphine": 8,
+              "nicardipine": 24,
+              "nitroglycerin": 22,
+              "nitroprusside": 5,
+              "norepinephrine": 104,
+              "octreotide": 9,
+              "pantoprazole": 24,
+              "phenylephrine": 34,
+              "propofol": 81,
+              "sodium_bicarbonate": 1,
+              "sodium_chloride": 16,
+              "tpn": 5,
+              "vasopressin": 17
+            }
+          },
+          "med_route_category": {
+            "2014": {
+              "iv": 313
+            },
+            "2015": {
+              "iv": 377
+            }
+          },
+          "mar_action_category": {
+            "2014": {
+              "going": 313
+            },
+            "2015": {
+              "going": 377
+            }
+          }
+        },
+        "missing_in_years": {
+          "med_category": {
+            "sodium_bicarbonate": [
+              2014
+            ],
+            "dextrose_5_water": [
+              2014
+            ],
+            "alteplase": [
+              2014
+            ],
+            "vecuronium": [
+              2015
+            ]
+          }
+        },
+        "monthly_trends": {
+          "med_category": [
+            {
+              "month_year": "2014-01",
+              "med_category": "aminocaproic_acid",
+              "med_dose_unit": null,
+              "n": 5,
+              "avg": 23.026315789473685
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "amiodarone",
+              "med_dose_unit": null,
+              "n": 24,
+              "avg": 31.301502347418023
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "amiodarone",
+              "med_dose_unit": "mg/min",
+              "n": 11,
+              "avg": 1.2340625
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "bumetanide",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 13.105319148936172
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "cisatracurium",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 1,
+              "avg": 5.597560975609756
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dexmedetomidine",
+              "med_dose_unit": null,
+              "n": 15,
+              "avg": 14.344971428571412
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dexmedetomidine",
+              "med_dose_unit": "mcg/kg/hr",
+              "n": 18,
+              "avg": 0.4524384236453199
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dextrose_other",
+              "med_dose_unit": null,
+              "n": 3,
+              "avg": 89.07407407407408
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "diltiazem",
+              "med_dose_unit": null,
+              "n": 18,
+              "avg": 29.62469565217392
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "diltiazem",
+              "med_dose_unit": "mg/hr",
+              "n": 17,
+              "avg": 8.075208913649025
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dobutamine",
+              "med_dose_unit": null,
+              "n": 3,
+              "avg": 7.9562318840579715
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dobutamine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 5,
+              "avg": 3.917391304347826
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dopamine",
+              "med_dose_unit": null,
+              "n": 10,
+              "avg": 18.75059523809524
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "dopamine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 7,
+              "avg": 4.508490566037736
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "epinephrine",
+              "med_dose_unit": null,
+              "n": 8,
+              "avg": 24.50803921568627
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "epinephrine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 1,
+              "avg": 10.0
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "epinephrine",
+              "med_dose_unit": "mcg/min",
+              "n": 4,
+              "avg": 1.15625
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "eptifibatide",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 54.78181818181818
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "eptifibatide",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 3,
+              "avg": 5.4045000000000005
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "esmolol",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 23.15793103448275
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "esmolol",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 2,
+              "avg": 214.96262295081965
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": null,
+              "n": 35,
+              "avg": 9.64114462490332
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": "mcg/hr",
+              "n": 17,
+              "avg": 87.42655367231639
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": "mcg/kg/hr",
+              "n": 2,
+              "avg": 0.365
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "furosemide",
+              "med_dose_unit": "mg/hr",
+              "n": 3,
+              "avg": 9.681818181818182
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "heparin",
+              "med_dose_unit": null,
+              "n": 43,
+              "avg": 170.96690642799015
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "hydromorphone",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 0.9264309764309764
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "insulin",
+              "med_dose_unit": null,
+              "n": 52,
+              "avg": 3.702039397450753
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "isoproterenol",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 18.076923076923077
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "labetalol",
+              "med_dose_unit": null,
+              "n": 3,
+              "avg": 18.1375
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "labetalol",
+              "med_dose_unit": "mg/min",
+              "n": 1,
+              "avg": 4.879310344827586
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "lactated_ringers_solution",
+              "med_dose_unit": null,
+              "n": 4,
+              "avg": 96.9047619047619
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "lidocaine",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 181.875
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "lorazepam",
+              "med_dose_unit": null,
+              "n": 3,
+              "avg": 3.410689655172414
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "lorazepam",
+              "med_dose_unit": "mg/hr",
+              "n": 1,
+              "avg": 1.5894097222222223
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "magnesium_sulfate",
+              "med_dose_unit": null,
+              "n": 5,
+              "avg": 55.8125
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "midazolam",
+              "med_dose_unit": null,
+              "n": 17,
+              "avg": 4.289203007518791
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "midazolam",
+              "med_dose_unit": "mcg/kg/hr",
+              "n": 1,
+              "avg": 0.0
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "midazolam",
+              "med_dose_unit": "mg/hr",
+              "n": 14,
+              "avg": 6.1377588466579285
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "milrinone",
+              "med_dose_unit": null,
+              "n": 7,
+              "avg": 16.531844660194178
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "milrinone",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 2,
+              "avg": 0.0825
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "morphine",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 0.0
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "morphine",
+              "med_dose_unit": "mg/hr",
+              "n": 6,
+              "avg": 2.3275862068965516
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "nicardipine",
+              "med_dose_unit": null,
+              "n": 6,
+              "avg": 25.306842105263158
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "nicardipine",
+              "med_dose_unit": "mg/hr",
+              "n": 9,
+              "avg": 5.150442477876106
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "nitroglycerin",
+              "med_dose_unit": null,
+              "n": 13,
+              "avg": 10.398699186991857
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "nitroglycerin",
+              "med_dose_unit": "mcg/min",
+              "n": 15,
+              "avg": 9.24042857142857
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "nitroprusside",
+              "med_dose_unit": null,
+              "n": 3,
+              "avg": 12.12
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "nitroprusside",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 3,
+              "avg": 0.8538888888888889
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "norepinephrine",
+              "med_dose_unit": null,
+              "n": 43,
+              "avg": 24.2622099447514
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "norepinephrine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 2,
+              "avg": 0.026363636363636363
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "norepinephrine",
+              "med_dose_unit": "mcg/min",
+              "n": 39,
+              "avg": 9.659318357862123
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "octreotide",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 46.3
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "octreotide",
+              "med_dose_unit": "mcg/hr",
+              "n": 6,
+              "avg": 11261.516853932584
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "pantoprazole",
+              "med_dose_unit": null,
+              "n": 12,
+              "avg": 18.406209912536443
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "pantoprazole",
+              "med_dose_unit": "mg/hr",
+              "n": 10,
+              "avg": 8.873684210526315
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "phenylephrine",
+              "med_dose_unit": null,
+              "n": 26,
+              "avg": 43.09511695906435
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "phenylephrine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 2,
+              "avg": 0.95
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "phenylephrine",
+              "med_dose_unit": "mcg/min",
+              "n": 7,
+              "avg": 81.4074074074074
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "propofol",
+              "med_dose_unit": null,
+              "n": 38,
+              "avg": 28.3223253588517
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "propofol",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 36,
+              "avg": 24.50645746164576
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "propofol",
+              "med_dose_unit": "mg/kg/min",
+              "n": 2,
+              "avg": 19.375
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "sodium_chloride",
+              "med_dose_unit": null,
+              "n": 10,
+              "avg": 49.47115384615385
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "tpn",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 47.30769230769231
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "vasopressin",
+              "med_dose_unit": null,
+              "n": 17,
+              "avg": 8.264999999999993
+            },
+            {
+              "month_year": "2014-01",
+              "med_category": "vecuronium",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 1,
+              "avg": 0.9479999999999998
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "amiodarone",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 5.5
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "dexmedetomidine",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 15.430434782608698
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "fentanyl",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 9.076086956521738
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "heparin",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 12.407035175879388
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "norepinephrine",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 16.779562043795615
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "propofol",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 12.589285714285714
+            },
+            {
+              "month_year": "2014-02",
+              "med_category": "propofol",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 1,
+              "avg": 28.524590163934427
+            },
+            {
+              "month_year": "2014-12",
+              "med_category": "heparin",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 1000.0
+            },
+            {
+              "month_year": "2014-12",
+              "med_category": "sodium_chloride",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 33.57142857142857
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "alteplase",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 26.041666666666668
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "alteplase",
+              "med_dose_unit": "mg/hr",
+              "n": 1,
+              "avg": 0.5
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "aminocaproic_acid",
+              "med_dose_unit": null,
+              "n": 4,
+              "avg": 173.46666666666667
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "amiodarone",
+              "med_dose_unit": null,
+              "n": 36,
+              "avg": 46.67927125506094
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "amiodarone",
+              "med_dose_unit": "mg/min",
+              "n": 16,
+              "avg": 0.7360325153374233
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "bumetanide",
+              "med_dose_unit": null,
+              "n": 4,
+              "avg": 16.289333333333335
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "bumetanide",
+              "med_dose_unit": "mg/hr",
+              "n": 4,
+              "avg": 0.8186440677966101
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "cisatracurium",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 11.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dexmedetomidine",
+              "med_dose_unit": null,
+              "n": 11,
+              "avg": 23.504213592232983
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dexmedetomidine",
+              "med_dose_unit": "mcg/kg/hr",
+              "n": 12,
+              "avg": 0.5554541832669323
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dextrose_5_water",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 60.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dextrose_other",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 93.47826086956522
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "diltiazem",
+              "med_dose_unit": null,
+              "n": 27,
+              "avg": 13.252926267281106
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "diltiazem",
+              "med_dose_unit": "mg/hr",
+              "n": 21,
+              "avg": 4.816
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dobutamine",
+              "med_dose_unit": null,
+              "n": 6,
+              "avg": 15.929079999999992
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dobutamine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 8,
+              "avg": 4.500133928571428
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dopamine",
+              "med_dose_unit": null,
+              "n": 16,
+              "avg": 34.54577405857732
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "dopamine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 10,
+              "avg": 5.11194375
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "epinephrine",
+              "med_dose_unit": null,
+              "n": 8,
+              "avg": 50.641290322580645
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "epinephrine",
+              "med_dose_unit": "mcg/min",
+              "n": 5,
+              "avg": 4.462666666666666
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "epinephrine",
+              "med_dose_unit": "mg/kg/min",
+              "n": 1,
+              "avg": 0.15
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "eptifibatide",
+              "med_dose_unit": null,
+              "n": 6,
+              "avg": 36.66414634146346
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "esmolol",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 2,
+              "avg": 117.85714285714286
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": null,
+              "n": 23,
+              "avg": 9.321024000000001
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": "mcg/hr",
+              "n": 16,
+              "avg": 122.81611754229742
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": "mcg/kg/hr",
+              "n": 2,
+              "avg": 1.7933333333333332
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "fentanyl",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 1,
+              "avg": 0.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "furosemide",
+              "med_dose_unit": null,
+              "n": 5,
+              "avg": 24.237272727272728
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "furosemide",
+              "med_dose_unit": "mg/hr",
+              "n": 3,
+              "avg": 4.8618421052631575
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "heparin",
+              "med_dose_unit": null,
+              "n": 40,
+              "avg": 406.9052992277997
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "hydromorphone",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 2.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "hydromorphone",
+              "med_dose_unit": "mg/hr",
+              "n": 1,
+              "avg": 0.5
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "insulin",
+              "med_dose_unit": null,
+              "n": 85,
+              "avg": 6.174982806759731
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "isoproterenol",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 17.3125
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "labetalol",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 106.67
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "lactated_ringers_solution",
+              "med_dose_unit": null,
+              "n": 7,
+              "avg": 107.3045267489712
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "lidocaine",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 29.710526315789473
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "lidocaine",
+              "med_dose_unit": "mg/min",
+              "n": 2,
+              "avg": 1.75
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "lorazepam",
+              "med_dose_unit": null,
+              "n": 3,
+              "avg": 21.237368421052633
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "lorazepam",
+              "med_dose_unit": "mg/hr",
+              "n": 1,
+              "avg": 2.3
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "magnesium_sulfate",
+              "med_dose_unit": null,
+              "n": 2,
+              "avg": 61.19200000000001
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "midazolam",
+              "med_dose_unit": null,
+              "n": 8,
+              "avg": 3.620660377358492
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "midazolam",
+              "med_dose_unit": "mg/hr",
+              "n": 8,
+              "avg": 10.415198237885463
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "milrinone",
+              "med_dose_unit": null,
+              "n": 4,
+              "avg": 7.666060606060603
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "milrinone",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 2,
+              "avg": 0.3911345454545456
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "morphine",
+              "med_dose_unit": null,
+              "n": 6,
+              "avg": 22.949130434782607
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "morphine",
+              "med_dose_unit": "mg/hr",
+              "n": 2,
+              "avg": 3.5
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "nicardipine",
+              "med_dose_unit": null,
+              "n": 14,
+              "avg": 40.36280442804427
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "nicardipine",
+              "med_dose_unit": "mg/hr",
+              "n": 10,
+              "avg": 4.288721804511278
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "nitroglycerin",
+              "med_dose_unit": null,
+              "n": 11,
+              "avg": 11.135194805194804
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "nitroglycerin",
+              "med_dose_unit": "mcg/min",
+              "n": 12,
+              "avg": 13.08411214953271
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "nitroprusside",
+              "med_dose_unit": null,
+              "n": 4,
+              "avg": 10.817234042553187
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "nitroprusside",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 1,
+              "avg": 2.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "norepinephrine",
+              "med_dose_unit": null,
+              "n": 59,
+              "avg": 34.12999222395044
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "norepinephrine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 6,
+              "avg": 0.11184357541899446
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "norepinephrine",
+              "med_dose_unit": "mcg/min",
+              "n": 42,
+              "avg": 10.233347053320859
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "octreotide",
+              "med_dose_unit": null,
+              "n": 6,
+              "avg": 13.768861788617887
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "octreotide",
+              "med_dose_unit": "mcg/hr",
+              "n": 3,
+              "avg": 25.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "pantoprazole",
+              "med_dose_unit": null,
+              "n": 13,
+              "avg": 20.000782608695648
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "pantoprazole",
+              "med_dose_unit": "mg/hr",
+              "n": 11,
+              "avg": 19.823418803418804
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "phenylephrine",
+              "med_dose_unit": null,
+              "n": 23,
+              "avg": 31.386550218340606
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "phenylephrine",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 3,
+              "avg": 0.14457831325301204
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "phenylephrine",
+              "med_dose_unit": "mcg/min",
+              "n": 9,
+              "avg": 72.01388888888889
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "propofol",
+              "med_dose_unit": null,
+              "n": 59,
+              "avg": 28.449020432692386
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "propofol",
+              "med_dose_unit": "mcg/kg/min",
+              "n": 23,
+              "avg": 21.887605227492735
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "propofol",
+              "med_dose_unit": "mg/kg/min",
+              "n": 2,
+              "avg": 14.311724137931035
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "sodium_bicarbonate",
+              "med_dose_unit": null,
+              "n": 1,
+              "avg": 160.0
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "sodium_chloride",
+              "med_dose_unit": null,
+              "n": 16,
+              "avg": 82.51926040061633
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "tpn",
+              "med_dose_unit": null,
+              "n": 5,
+              "avg": 56.19043478260869
+            },
+            {
+              "month_year": "2015-01",
+              "med_category": "vasopressin",
+              "med_dose_unit": null,
+              "n": 17,
+              "avg": 9.174495114006504
+            }
+          ],
+          "med_route_category": [
+            {
+              "month_year": "2014-01",
+              "med_route_category": "iv",
+              "n": 311
+            },
+            {
+              "month_year": "2014-02",
+              "med_route_category": "iv",
+              "n": 4
+            },
+            {
+              "month_year": "2014-12",
+              "med_route_category": "iv",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "med_route_category": "iv",
+              "n": 377
+            }
+          ],
+          "mar_action_category": [
+            {
+              "month_year": "2014-01",
+              "mar_action_category": "going",
+              "n": 311
+            },
+            {
+              "month_year": "2014-02",
+              "mar_action_category": "going",
+              "n": 4
+            },
+            {
+              "month_year": "2014-12",
+              "mar_action_category": "going",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "mar_action_category": "going",
+              "n": 377
+            }
+          ]
+        }
+      },
+      "atomic_total": 43,
+      "atomic_passed": 43
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "medication_admin_continuous",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "75 duplicate records (0.2%) on composite key (hospitalization_id, admin_dttm, med_category, mar_action_category) in medication_admin_continuous",
+          "details": {
+            "duplicate_records": 75,
+            "percent": 0.21,
+            "keys": [
+              "hospitalization_id",
+              "admin_dttm",
+              "med_category",
+              "mar_action_category"
+            ]
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "admin_dttm",
+          "med_category",
+          "mar_action_category"
+        ],
+        "total_records": 36347,
+        "unique_records": 36272,
+        "duplicate_records": 75,
+        "duplicate_percent": 0.21
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "medication_admin_continuous",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'admin_dttm': 1793/36347 records (4.9%) outside admission-to-discharge window (86 before admission, 1707 after discharge)",
+          "details": {
+            "column": "admin_dttm",
+            "before_admission": 86,
+            "after_discharge": 1707,
+            "percent": 4.93
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "admin_dttm"
+        ],
+        "violations_by_column": {
+          "admin_dttm": {
+            "total_joined": 36347,
+            "before_admission": 86,
+            "after_discharge": 1707,
+            "violation_count": 1793,
+            "violation_percent": 4.93
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 689,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "med_order_id",
+      "dtype": "VARCHAR",
+      "null_count": 36347,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "administering_provider_id",
+      "dtype": "VARCHAR",
+      "null_count": 36347,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "admin_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 6994,
+      "min": "2014-01-01 01:00",
+      "max": "2015-01-21 03:12"
+    },
+    {
+      "column": "med_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 163,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "med_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 41,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "med_group",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 10,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "med_route_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "med_route_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "med_dose",
+      "dtype": "FLOAT",
+      "null_count": 158,
+      "null_pct": 0.4,
+      "unique": 2221,
+      "min": "0.0",
+      "max": "500000.0"
+    },
+    {
+      "column": "med_dose_unit",
+      "dtype": "VARCHAR",
+      "null_count": 21956,
+      "null_pct": 60.4,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "rx_norm_code",
+      "dtype": "VARCHAR",
+      "null_count": 36347,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "volume_infusion_rate",
+      "dtype": "FLOAT",
+      "null_count": 21004,
+      "null_pct": 57.8,
+      "unique": 395,
+      "min": "0.0",
+      "max": "47812.5"
+    },
+    {
+      "column": "volume_infusion_rate_unit",
+      "dtype": "VARCHAR",
+      "null_count": 36347,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "mar_action_name",
+      "dtype": "VARCHAR",
+      "null_count": 36347,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "mar_action_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "mar_action_group",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 36347
+}

@@ -1,0 +1,129 @@
+{
+  "data_info": {
+    "row_count": 2520,
+    "column_count": 10,
+    "columns": [
+      "hospitalization_id",
+      "hospital_id",
+      "hospital_type",
+      "in_dttm",
+      "out_dttm",
+      "location_name",
+      "location_category",
+      "location_type",
+      "room_id",
+      "bed_id"
+    ],
+    "unique_hospitalizations": 2174,
+    "unique_locations": 1,
+    "first_event_year": 2013,
+    "last_event_year": 2015,
+    "icu_hospitalizations": 2174,
+    "icu_only_hospitalizations": 2174,
+    "ed_only_hospitalizations": 0,
+    "ward_only_hospitalizations": 0
+  },
+  "missingness": {
+    "total_rows": 2520,
+    "total_columns": 10,
+    "total_cells": 25200,
+    "columns_with_missing": [
+      {
+        "column": "bed_id",
+        "missing_count": 2520,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "hospital_id",
+      "hospital_type",
+      "in_dttm",
+      "out_dttm",
+      "location_name",
+      "location_category",
+      "location_type",
+      "room_id"
+    ],
+    "complete_columns_count": 9,
+    "columns_with_missing_count": 1,
+    "missing_cells": 2520,
+    "complete_cells": 22680,
+    "overall_missing_percentage": 10.0,
+    "overall_complete_percentage": 90.0,
+    "complete_rows": 0,
+    "partial_rows": 2520,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {
+    "location_category": {
+      "values": [
+        "icu"
+      ],
+      "counts": [
+        2520
+      ],
+      "percentages": [
+        100.0
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 1,
+      "total_rows": 2520
+    },
+    "location_type": {
+      "values": [
+        "general_icu",
+        "medical_icu",
+        "cardiac_icu",
+        "cardiothoracic_surgical_icu",
+        "surgical_icu",
+        "mixed_cardiothoracic_icu",
+        "neuro_icu"
+      ],
+      "counts": [
+        1898,
+        142,
+        133,
+        117,
+        83,
+        82,
+        65
+      ],
+      "percentages": [
+        75.32,
+        5.63,
+        5.28,
+        4.64,
+        3.29,
+        3.25,
+        2.58
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 7,
+      "total_rows": 2520
+    },
+    "hospital_type": {
+      "values": [
+        "community",
+        "academic"
+      ],
+      "counts": [
+        2285,
+        235
+      ],
+      "percentages": [
+        90.67,
+        9.33
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 2,
+      "total_rows": 2520
+    }
+  }
+}

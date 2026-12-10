@@ -1,0 +1,1899 @@
+{
+  "table_name": "patient_assessments",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'patient_assessments' present with 157275 rows and 9 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 157275,
+        "column_count": 9
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': present",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        },
+        {
+          "message": "Column 'assessment_category': present",
+          "details": {
+            "column": "assessment_category"
+          }
+        },
+        {
+          "message": "Column 'numerical_value': present",
+          "details": {
+            "column": "numerical_value"
+          }
+        },
+        {
+          "message": "Column 'categorical_value': present",
+          "details": {
+            "column": "categorical_value"
+          }
+        },
+        {
+          "message": "Column 'text_value': present",
+          "details": {
+            "column": "text_value"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 6,
+        "total_present": 6,
+        "total_missing": 0
+      },
+      "atomic_total": 6,
+      "atomic_passed": 6
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'documenting_provider_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "documenting_provider_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "recorded_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'assessment_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "assessment_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'assessment_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "assessment_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'assessment_group': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "assessment_group",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'numerical_value': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "numerical_value",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'categorical_value': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "categorical_value",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'text_value': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "text_value",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 9,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 9,
+      "atomic_passed": 9
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'recorded_dttm': datetime format valid",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 1
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'assessment_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "assessment_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Category 'am_pac': not present in data",
+          "details": {
+            "column": "am_pac",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'ams': not present in data",
+          "details": {
+            "column": "ams",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'apgar': not present in data",
+          "details": {
+            "column": "apgar",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'avpu': not present in data",
+          "details": {
+            "column": "avpu",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'bps': not present in data",
+          "details": {
+            "column": "bps",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_activity': not present in data",
+          "details": {
+            "column": "braden_activity",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_friction': not present in data",
+          "details": {
+            "column": "braden_friction",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_mobility': not present in data",
+          "details": {
+            "column": "braden_mobility",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_moisture': not present in data",
+          "details": {
+            "column": "braden_moisture",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_nutrition': not present in data",
+          "details": {
+            "column": "braden_nutrition",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_sensory': not present in data",
+          "details": {
+            "column": "braden_sensory",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'braden_total': not present in data",
+          "details": {
+            "column": "braden_total",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cam_inattention': not present in data",
+          "details": {
+            "column": "cam_inattention",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cam_loc': not present in data",
+          "details": {
+            "column": "cam_loc",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cam_mental': not present in data",
+          "details": {
+            "column": "cam_mental",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cam_thinking': not present in data",
+          "details": {
+            "column": "cam_thinking",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cam_total': not present in data",
+          "details": {
+            "column": "cam_total",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'ciwa': not present in data",
+          "details": {
+            "column": "ciwa",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cows': not present in data",
+          "details": {
+            "column": "cows",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cpot_body': not present in data",
+          "details": {
+            "column": "cpot_body",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cpot_facial': not present in data",
+          "details": {
+            "column": "cpot_facial",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cpot_intubated': not present in data",
+          "details": {
+            "column": "cpot_intubated",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cpot_muscle': not present in data",
+          "details": {
+            "column": "cpot_muscle",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cpot_total': not present in data",
+          "details": {
+            "column": "cpot_total",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'cpot_vocalization': not present in data",
+          "details": {
+            "column": "cpot_vocalization",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'dvprs': not present in data",
+          "details": {
+            "column": "dvprs",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'gcs_eye': group mapping correct",
+          "details": {
+            "column": "gcs_eye",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'gcs_motor': group mapping correct",
+          "details": {
+            "column": "gcs_motor",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'gcs_total': group mapping correct",
+          "details": {
+            "column": "gcs_total",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'gcs_verbal': group mapping correct",
+          "details": {
+            "column": "gcs_verbal",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icans': not present in data",
+          "details": {
+            "column": "icans",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc': not present in data",
+          "details": {
+            "column": "icsdc",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_agitation': not present in data",
+          "details": {
+            "column": "icsdc_agitation",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_disorientation': not present in data",
+          "details": {
+            "column": "icsdc_disorientation",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_hallucination': not present in data",
+          "details": {
+            "column": "icsdc_hallucination",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_inattention': not present in data",
+          "details": {
+            "column": "icsdc_inattention",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_loc': not present in data",
+          "details": {
+            "column": "icsdc_loc",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_sleep': not present in data",
+          "details": {
+            "column": "icsdc_sleep",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_speech': not present in data",
+          "details": {
+            "column": "icsdc_speech",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_symptoms': not present in data",
+          "details": {
+            "column": "icsdc_symptoms",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'icsdc_total': not present in data",
+          "details": {
+            "column": "icsdc_total",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'ims': not present in data",
+          "details": {
+            "column": "ims",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'minds': not present in data",
+          "details": {
+            "column": "minds",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'morse_fall_scale': not present in data",
+          "details": {
+            "column": "morse_fall_scale",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'npi_l': not present in data",
+          "details": {
+            "column": "npi_l",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'npi_r': not present in data",
+          "details": {
+            "column": "npi_r",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'nrs': group mapping correct",
+          "details": {
+            "column": "nrs",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'nvps': not present in data",
+          "details": {
+            "column": "nvps",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'ot_discharge_recommend': not present in data",
+          "details": {
+            "column": "ot_discharge_recommend",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'painad': not present in data",
+          "details": {
+            "column": "painad",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'pt_discharge_recommend': not present in data",
+          "details": {
+            "column": "pt_discharge_recommend",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'pupil_reactive_l': not present in data",
+          "details": {
+            "column": "pupil_reactive_l",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'pupil_reactive_r': not present in data",
+          "details": {
+            "column": "pupil_reactive_r",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'pupil_size_l': not present in data",
+          "details": {
+            "column": "pupil_size_l",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'pupil_size_r': not present in data",
+          "details": {
+            "column": "pupil_size_r",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'rass': group mapping correct",
+          "details": {
+            "column": "rass",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sas': group mapping correct",
+          "details": {
+            "column": "sas",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_delivery_pass_fail': not present in data",
+          "details": {
+            "column": "sat_delivery_pass_fail",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_delivery_performed': not present in data",
+          "details": {
+            "column": "sat_delivery_performed",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_escalating_sedation': not present in data",
+          "details": {
+            "column": "sat_escalating_sedation",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_intracranial_pressure': not present in data",
+          "details": {
+            "column": "sat_intracranial_pressure",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_myocardial_ischemia': not present in data",
+          "details": {
+            "column": "sat_myocardial_ischemia",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_neuromuscular_blockers': not present in data",
+          "details": {
+            "column": "sat_neuromuscular_blockers",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_screen_pass_fail': not present in data",
+          "details": {
+            "column": "sat_screen_pass_fail",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_screen_performed': not present in data",
+          "details": {
+            "column": "sat_screen_performed",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sat_sedative_infusion': not present in data",
+          "details": {
+            "column": "sat_sedative_infusion",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_agitation': not present in data",
+          "details": {
+            "column": "sbt_agitation",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_delivery_pass_fail': not present in data",
+          "details": {
+            "column": "sbt_delivery_pass_fail",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_delivery_performed': not present in data",
+          "details": {
+            "column": "sbt_delivery_performed",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_fail_reason': not present in data",
+          "details": {
+            "column": "sbt_fail_reason",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_inadequate_oxygenation': not present in data",
+          "details": {
+            "column": "sbt_inadequate_oxygenation",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_intracranial_pressure': not present in data",
+          "details": {
+            "column": "sbt_intracranial_pressure",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_no_spontaneous_effort': not present in data",
+          "details": {
+            "column": "sbt_no_spontaneous_effort",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_screen_pass_fail': not present in data",
+          "details": {
+            "column": "sbt_screen_pass_fail",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_screen_performed': not present in data",
+          "details": {
+            "column": "sbt_screen_performed",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'sbt_vasopressor_use': not present in data",
+          "details": {
+            "column": "sbt_vasopressor_use",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'tof': not present in data",
+          "details": {
+            "column": "tof",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'vas': not present in data",
+          "details": {
+            "column": "vas",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        },
+        {
+          "message": "Category 'wat': not present in data",
+          "details": {
+            "column": "wat",
+            "category_column": "assessment_category",
+            "group_column": "assessment_group"
+          }
+        }
+      ],
+      "metrics": {
+        "assessment_category_to_group_mapping_total_records": 157275,
+        "assessment_category_to_group_mapping_mismatch_count": 0
+      },
+      "atomic_total": 79,
+      "atomic_passed": 79
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'numerical_value' has 14.27% missing values",
+          "details": {
+            "column": "numerical_value",
+            "percent_missing": 14.27,
+            "severity": "warning"
+          }
+        },
+        {
+          "message": "Column 'categorical_value' has 87.23% missing values",
+          "details": {
+            "column": "categorical_value",
+            "percent_missing": 87.23,
+            "severity": "warning"
+          }
+        },
+        {
+          "message": "Column 'text_value' has 100.0% missing values",
+          "details": {
+            "column": "text_value",
+            "percent_missing": 100.0,
+            "severity": "warning"
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "recorded_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'assessment_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "assessment_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 157275,
+        "required_columns_checked": 6,
+        "missingness_stats": [
+          {
+            "column": "text_value",
+            "null_count": 157275,
+            "total_rows": 157275,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "categorical_value",
+            "null_count": 137197,
+            "total_rows": 157275,
+            "percent_missing": 87.23
+          },
+          {
+            "column": "numerical_value",
+            "null_count": 22444,
+            "total_rows": 157275,
+            "percent_missing": 14.27
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 157275,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "recorded_dttm",
+            "null_count": 0,
+            "total_rows": 157275,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "assessment_category",
+            "null_count": 0,
+            "total_rows": 157275,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 6,
+      "atomic_passed": 6
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 72 mCIDE values: am_pac, ams, apgar, avpu, bps, braden_activity, braden_friction, braden_mobility, braden_moisture, braden_nutrition, braden_sensory, braden_total, cam_inattention, cam_loc, cam_mental, cam_thinking, cam_total, ciwa, cows, cpot_body, cpot_facial, cpot_intubated, cpot_muscle, cpot_total, cpot_vocalization, dvprs, icans, icsdc, icsdc_agitation, icsdc_disorientation, icsdc_hallucination, icsdc_inattention, icsdc_loc, icsdc_sleep, icsdc_speech, icsdc_symptoms, icsdc_total, ims, minds, morse_fall_scale, npi_l, npi_r, nvps, ot_discharge_recommend, painad, pt_discharge_recommend, pupil_reactive_l, pupil_reactive_r, pupil_size_l, pupil_size_r, sat_delivery_pass_fail, sat_delivery_performed, sat_escalating_sedation, sat_intracranial_pressure, sat_myocardial_ischemia, sat_neuromuscular_blockers, sat_screen_pass_fail, sat_screen_performed, sat_sedative_infusion, sbt_agitation, sbt_delivery_pass_fail, sbt_delivery_performed, sbt_fail_reason, sbt_inadequate_oxygenation, sbt_intracranial_pressure, sbt_no_spontaneous_effort, sbt_screen_pass_fail, sbt_screen_performed, sbt_vasopressor_use, tof, vas, wat",
+          "details": {
+            "column": "assessment_category",
+            "missing_values": [
+              "am_pac",
+              "ams",
+              "apgar",
+              "avpu",
+              "bps",
+              "braden_activity",
+              "braden_friction",
+              "braden_mobility",
+              "braden_moisture",
+              "braden_nutrition",
+              "braden_sensory",
+              "braden_total",
+              "cam_inattention",
+              "cam_loc",
+              "cam_mental",
+              "cam_thinking",
+              "cam_total",
+              "ciwa",
+              "cows",
+              "cpot_body",
+              "cpot_facial",
+              "cpot_intubated",
+              "cpot_muscle",
+              "cpot_total",
+              "cpot_vocalization",
+              "dvprs",
+              "icans",
+              "icsdc",
+              "icsdc_agitation",
+              "icsdc_disorientation",
+              "icsdc_hallucination",
+              "icsdc_inattention",
+              "icsdc_loc",
+              "icsdc_sleep",
+              "icsdc_speech",
+              "icsdc_symptoms",
+              "icsdc_total",
+              "ims",
+              "minds",
+              "morse_fall_scale",
+              "npi_l",
+              "npi_r",
+              "nvps",
+              "ot_discharge_recommend",
+              "painad",
+              "pt_discharge_recommend",
+              "pupil_reactive_l",
+              "pupil_reactive_r",
+              "pupil_size_l",
+              "pupil_size_r",
+              "sat_delivery_pass_fail",
+              "sat_delivery_performed",
+              "sat_escalating_sedation",
+              "sat_intracranial_pressure",
+              "sat_myocardial_ischemia",
+              "sat_neuromuscular_blockers",
+              "sat_screen_pass_fail",
+              "sat_screen_performed",
+              "sat_sedative_infusion",
+              "sbt_agitation",
+              "sbt_delivery_pass_fail",
+              "sbt_delivery_performed",
+              "sbt_fail_reason",
+              "sbt_inadequate_oxygenation",
+              "sbt_intracranial_pressure",
+              "sbt_no_spontaneous_effort",
+              "sbt_screen_pass_fail",
+              "sbt_screen_performed",
+              "sbt_vasopressor_use",
+              "tof",
+              "vas",
+              "wat"
+            ],
+            "coverage_percent": 8.86
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'assessment_category': 7/79 mCIDE values present",
+          "details": {
+            "column": "assessment_category",
+            "found_values": 7,
+            "expected_values": 79,
+            "coverage_percent": 8.86,
+            "atomic_count": 7
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "coverage_by_column": {
+          "assessment_category": {
+            "expected_values": 79,
+            "found_values": 7,
+            "missing_values": [
+              "am_pac",
+              "ams",
+              "apgar",
+              "avpu",
+              "bps",
+              "braden_activity",
+              "braden_friction",
+              "braden_mobility",
+              "braden_moisture",
+              "braden_nutrition",
+              "braden_sensory",
+              "braden_total",
+              "cam_inattention",
+              "cam_loc",
+              "cam_mental",
+              "cam_thinking",
+              "cam_total",
+              "ciwa",
+              "cows",
+              "cpot_body",
+              "cpot_facial",
+              "cpot_intubated",
+              "cpot_muscle",
+              "cpot_total",
+              "cpot_vocalization",
+              "dvprs",
+              "icans",
+              "icsdc",
+              "icsdc_agitation",
+              "icsdc_disorientation",
+              "icsdc_hallucination",
+              "icsdc_inattention",
+              "icsdc_loc",
+              "icsdc_sleep",
+              "icsdc_speech",
+              "icsdc_symptoms",
+              "icsdc_total",
+              "ims",
+              "minds",
+              "morse_fall_scale",
+              "npi_l",
+              "npi_r",
+              "nvps",
+              "ot_discharge_recommend",
+              "painad",
+              "pt_discharge_recommend",
+              "pupil_reactive_l",
+              "pupil_reactive_r",
+              "pupil_size_l",
+              "pupil_size_r",
+              "sat_delivery_pass_fail",
+              "sat_delivery_performed",
+              "sat_escalating_sedation",
+              "sat_intracranial_pressure",
+              "sat_myocardial_ischemia",
+              "sat_neuromuscular_blockers",
+              "sat_screen_pass_fail",
+              "sat_screen_performed",
+              "sat_sedative_infusion",
+              "sbt_agitation",
+              "sbt_delivery_pass_fail",
+              "sbt_delivery_performed",
+              "sbt_fail_reason",
+              "sbt_inadequate_oxygenation",
+              "sbt_intracranial_pressure",
+              "sbt_no_spontaneous_effort",
+              "sbt_screen_pass_fail",
+              "sbt_screen_performed",
+              "sbt_vasopressor_use",
+              "tof",
+              "vas",
+              "wat"
+            ],
+            "coverage_percent": 8.86
+          }
+        }
+      },
+      "atomic_total": 79,
+      "atomic_passed": 7
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "patient_assessments<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "394/2174 hospitalization_id values in hospitalization not found in patient_assessments (81.9% coverage)",
+          "details": {
+            "orphan_count": 394,
+            "coverage_percent": 81.88,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 81.88,
+        "forward_orphan_ids": 394,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 1780
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'numerical_value' (NRS): 98/22264 values (0.4%) outside range [0, 10]",
+          "details": {
+            "column": "numerical_value",
+            "category": "NRS",
+            "percent": 0.44
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "columns_checked": 1,
+        "out_of_range_summary": {
+          "numerical_value": {
+            "total_non_null": 134831,
+            "out_of_range": 98,
+            "out_of_range_percent": 0.07
+          }
+        }
+      },
+      "atomic_total": 66,
+      "atomic_passed": 66
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "assessment_category: sas absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "sas",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 50,
+              "2015": 95
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "assessment_category: gcs_eye present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "gcs_eye",
+            "yearly_counts": {
+              "2013": 14,
+              "2014": 680,
+              "2015": 802
+            }
+          }
+        },
+        {
+          "message": "assessment_category: gcs_motor present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "gcs_motor",
+            "yearly_counts": {
+              "2013": 14,
+              "2014": 702,
+              "2015": 816
+            }
+          }
+        },
+        {
+          "message": "assessment_category: gcs_total present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "gcs_total",
+            "yearly_counts": {
+              "2013": 13,
+              "2014": 718,
+              "2015": 901
+            }
+          }
+        },
+        {
+          "message": "assessment_category: gcs_verbal present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "gcs_verbal",
+            "yearly_counts": {
+              "2013": 14,
+              "2014": 701,
+              "2015": 815
+            }
+          }
+        },
+        {
+          "message": "assessment_category: nrs present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "nrs",
+            "yearly_counts": {
+              "2013": 14,
+              "2014": 368,
+              "2015": 395
+            }
+          }
+        },
+        {
+          "message": "assessment_category: rass present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "assessment_category",
+            "value": "rass",
+            "yearly_counts": {
+              "2013": 1,
+              "2014": 128,
+              "2015": 240
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "yearly_distributions": {
+          "assessment_category": {
+            "2013": {
+              "gcs_eye": 14,
+              "gcs_motor": 14,
+              "gcs_total": 13,
+              "gcs_verbal": 14,
+              "nrs": 14,
+              "rass": 1
+            },
+            "2014": {
+              "gcs_eye": 680,
+              "gcs_motor": 702,
+              "gcs_total": 718,
+              "gcs_verbal": 701,
+              "nrs": 368,
+              "rass": 128,
+              "sas": 50
+            },
+            "2015": {
+              "gcs_eye": 802,
+              "gcs_motor": 816,
+              "gcs_total": 901,
+              "gcs_verbal": 815,
+              "nrs": 395,
+              "rass": 240,
+              "sas": 95
+            }
+          }
+        },
+        "missing_in_years": {
+          "assessment_category": {
+            "sas": [
+              2013
+            ]
+          }
+        },
+        "monthly_trends": {
+          "assessment_category": [
+            {
+              "month_year": "2013-12",
+              "assessment_category": "gcs_eye",
+              "n": 14,
+              "avg": 3.619047619047619
+            },
+            {
+              "month_year": "2013-12",
+              "assessment_category": "gcs_motor",
+              "n": 14,
+              "avg": 5.523809523809524
+            },
+            {
+              "month_year": "2013-12",
+              "assessment_category": "gcs_total",
+              "n": 13,
+              "avg": 13.318181818181818
+            },
+            {
+              "month_year": "2013-12",
+              "assessment_category": "gcs_verbal",
+              "n": 14,
+              "avg": 3.85
+            },
+            {
+              "month_year": "2013-12",
+              "assessment_category": "nrs",
+              "n": 14,
+              "avg": 5.903225806451613
+            },
+            {
+              "month_year": "2013-12",
+              "assessment_category": "rass",
+              "n": 1,
+              "avg": 0.0
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "gcs_eye",
+              "n": 668,
+              "avg": 3.641497227356747
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "gcs_motor",
+              "n": 690,
+              "avg": 5.635912698412699
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "gcs_total",
+              "n": 697,
+              "avg": 13.019156793352824
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "gcs_verbal",
+              "n": 689,
+              "avg": 3.8591102654706897
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "nrs",
+              "n": 346,
+              "avg": 2.257857142857143
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "rass",
+              "n": 124,
+              "avg": -1.3371062992125984
+            },
+            {
+              "month_year": "2014-01",
+              "assessment_category": "sas",
+              "n": 50,
+              "avg": 1.4918518518518518
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "gcs_eye",
+              "n": 13,
+              "avg": 3.6923076923076925
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "gcs_motor",
+              "n": 13,
+              "avg": 4.9743589743589745
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "gcs_total",
+              "n": 11,
+              "avg": 11.919093851132686
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "gcs_verbal",
+              "n": 13,
+              "avg": 2.9411764705882355
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "nrs",
+              "n": 3,
+              "avg": 0.5956284153005464
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "rass",
+              "n": 1,
+              "avg": -1.2307692307692308
+            },
+            {
+              "month_year": "2014-02",
+              "assessment_category": "sas",
+              "n": 1,
+              "avg": 1.0
+            },
+            {
+              "month_year": "2014-03",
+              "assessment_category": "gcs_eye",
+              "n": 1,
+              "avg": 4.0
+            },
+            {
+              "month_year": "2014-03",
+              "assessment_category": "gcs_motor",
+              "n": 1,
+              "avg": 6.0
+            },
+            {
+              "month_year": "2014-03",
+              "assessment_category": "gcs_total",
+              "n": 1,
+              "avg": 15.0
+            },
+            {
+              "month_year": "2014-03",
+              "assessment_category": "gcs_verbal",
+              "n": 1,
+              "avg": 5.0
+            },
+            {
+              "month_year": "2014-12",
+              "assessment_category": "gcs_eye",
+              "n": 12,
+              "avg": 3.9183673469387754
+            },
+            {
+              "month_year": "2014-12",
+              "assessment_category": "gcs_motor",
+              "n": 12,
+              "avg": 5.959183673469388
+            },
+            {
+              "month_year": "2014-12",
+              "assessment_category": "gcs_total",
+              "n": 21,
+              "avg": 14.474576271186441
+            },
+            {
+              "month_year": "2014-12",
+              "assessment_category": "gcs_verbal",
+              "n": 12,
+              "avg": 4.653061224489796
+            },
+            {
+              "month_year": "2014-12",
+              "assessment_category": "nrs",
+              "n": 22,
+              "avg": 3.370967741935484
+            },
+            {
+              "month_year": "2014-12",
+              "assessment_category": "rass",
+              "n": 4,
+              "avg": -0.44
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "gcs_eye",
+              "n": 800,
+              "avg": 3.593319238900634
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "gcs_motor",
+              "n": 814,
+              "avg": 5.576376108415593
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "gcs_total",
+              "n": 899,
+              "avg": 13.200798664918345
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "gcs_verbal",
+              "n": 813,
+              "avg": 4.021629355327386
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "nrs",
+              "n": 393,
+              "avg": 2.3942383238760367
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "rass",
+              "n": 239,
+              "avg": -0.8662146518935009
+            },
+            {
+              "month_year": "2015-01",
+              "assessment_category": "sas",
+              "n": 95,
+              "avg": 1.8165760869565217
+            },
+            {
+              "month_year": "2015-02",
+              "assessment_category": "gcs_eye",
+              "n": 9,
+              "avg": 3.339080459770115
+            },
+            {
+              "month_year": "2015-02",
+              "assessment_category": "gcs_motor",
+              "n": 9,
+              "avg": 5.695402298850575
+            },
+            {
+              "month_year": "2015-02",
+              "assessment_category": "gcs_total",
+              "n": 9,
+              "avg": 13.171875
+            },
+            {
+              "month_year": "2015-02",
+              "assessment_category": "gcs_verbal",
+              "n": 9,
+              "avg": 3.9482758620689653
+            },
+            {
+              "month_year": "2015-02",
+              "assessment_category": "nrs",
+              "n": 1,
+              "avg": 4.0
+            },
+            {
+              "month_year": "2015-02",
+              "assessment_category": "rass",
+              "n": 1,
+              "avg": -4.0
+            },
+            {
+              "month_year": "2015-03",
+              "assessment_category": "gcs_eye",
+              "n": 1,
+              "avg": 4.0
+            },
+            {
+              "month_year": "2015-03",
+              "assessment_category": "gcs_motor",
+              "n": 1,
+              "avg": 6.0
+            },
+            {
+              "month_year": "2015-03",
+              "assessment_category": "gcs_total",
+              "n": 1,
+              "avg": 15.0
+            },
+            {
+              "month_year": "2015-03",
+              "assessment_category": "gcs_verbal",
+              "n": 1,
+              "avg": 5.0
+            },
+            {
+              "month_year": "2015-04",
+              "assessment_category": "gcs_eye",
+              "n": 1,
+              "avg": 4.0
+            },
+            {
+              "month_year": "2015-04",
+              "assessment_category": "gcs_motor",
+              "n": 1,
+              "avg": 6.0
+            },
+            {
+              "month_year": "2015-04",
+              "assessment_category": "gcs_total",
+              "n": 1,
+              "avg": 15.0
+            },
+            {
+              "month_year": "2015-04",
+              "assessment_category": "gcs_verbal",
+              "n": 1,
+              "avg": 5.0
+            },
+            {
+              "month_year": "2015-06",
+              "assessment_category": "gcs_eye",
+              "n": 1,
+              "avg": 4.0
+            },
+            {
+              "month_year": "2015-06",
+              "assessment_category": "gcs_motor",
+              "n": 1,
+              "avg": 6.0
+            },
+            {
+              "month_year": "2015-06",
+              "assessment_category": "gcs_total",
+              "n": 1,
+              "avg": 15.0
+            },
+            {
+              "month_year": "2015-06",
+              "assessment_category": "gcs_verbal",
+              "n": 1,
+              "avg": 5.0
+            },
+            {
+              "month_year": "2015-06",
+              "assessment_category": "nrs",
+              "n": 1,
+              "avg": 4.0
+            },
+            {
+              "month_year": "2015-06",
+              "assessment_category": "rass",
+              "n": 1,
+              "avg": -0.21428571428571427
+            }
+          ]
+        }
+      },
+      "atomic_total": 7,
+      "atomic_passed": 7
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "patient_assessments",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "3737 duplicate records (2.4%) on composite key (hospitalization_id, recorded_dttm, assessment_category) in patient_assessments",
+          "details": {
+            "duplicate_records": 3737,
+            "percent": 2.38,
+            "keys": [
+              "hospitalization_id",
+              "recorded_dttm",
+              "assessment_category"
+            ]
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "recorded_dttm",
+          "assessment_category"
+        ],
+        "total_records": 157275,
+        "unique_records": 153538,
+        "duplicate_records": 3737,
+        "duplicate_percent": 2.38
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "patient_assessments",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'recorded_dttm': 12440/157275 records (7.9%) outside admission-to-discharge window (1964 before admission, 10476 after discharge)",
+          "details": {
+            "column": "recorded_dttm",
+            "before_admission": 1964,
+            "after_discharge": 10476,
+            "percent": 7.91
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "recorded_dttm"
+        ],
+        "violations_by_column": {
+          "recorded_dttm": {
+            "total_joined": 157275,
+            "before_admission": 1964,
+            "after_discharge": 10476,
+            "violation_count": 12440,
+            "violation_percent": 7.91
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1780,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "documenting_provider_id",
+      "dtype": "VARCHAR",
+      "null_count": 157275,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "recorded_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 22089,
+      "min": "2013-12-29 21:30",
+      "max": "2015-06-29 13:00"
+    },
+    {
+      "column": "assessment_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 11,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "assessment_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "assessment_group",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 3,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "numerical_value",
+      "dtype": "FLOAT",
+      "null_count": 22444,
+      "null_pct": 14.3,
+      "unique": 27,
+      "min": "-5.0",
+      "max": "1600.0"
+    },
+    {
+      "column": "categorical_value",
+      "dtype": "VARCHAR",
+      "null_count": 137197,
+      "null_pct": 87.2,
+      "unique": 37,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "text_value",
+      "dtype": "VARCHAR",
+      "null_count": 157275,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 157275
+}

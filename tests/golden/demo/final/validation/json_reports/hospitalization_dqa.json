@@ -1,0 +1,1174 @@
+{
+  "table_name": "hospitalization",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'hospitalization' present with 2174 rows and 18 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 2174,
+        "column_count": 18
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': present",
+          "details": {
+            "column": "patient_id"
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'admission_dttm': present",
+          "details": {
+            "column": "admission_dttm"
+          }
+        },
+        {
+          "message": "Column 'discharge_dttm': present",
+          "details": {
+            "column": "discharge_dttm"
+          }
+        },
+        {
+          "message": "Column 'age_at_admission': present",
+          "details": {
+            "column": "age_at_admission"
+          }
+        },
+        {
+          "message": "Column 'admission_type_category': present",
+          "details": {
+            "column": "admission_type_category"
+          }
+        },
+        {
+          "message": "Column 'discharge_category': present",
+          "details": {
+            "column": "discharge_category"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 7,
+        "total_present": 7,
+        "total_missing": 0
+      },
+      "atomic_total": 7,
+      "atomic_passed": 7
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'patient_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "patient_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'hospitalization_joined_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_joined_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'admission_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "admission_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'discharge_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "discharge_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'age_at_admission': dtype matches schema (INT)",
+          "details": {
+            "column": "age_at_admission",
+            "expected": "INT"
+          }
+        },
+        {
+          "message": "Column 'admission_type_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "admission_type_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'admission_type_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "admission_type_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'discharge_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "discharge_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'discharge_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "discharge_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'zipcode_nine_digit': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "zipcode_nine_digit",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'zipcode_five_digit': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "zipcode_five_digit",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'census_block_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "census_block_code",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'census_block_group_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "census_block_group_code",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'census_tract': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "census_tract",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'state_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "state_code",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'county_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "county_code",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'fips_version': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "fips_version",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 18,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 18,
+      "atomic_passed": 18
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'admission_dttm': datetime format valid",
+          "details": {
+            "column": "admission_dttm"
+          }
+        },
+        {
+          "message": "Column 'discharge_dttm': datetime format valid",
+          "details": {
+            "column": "discharge_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 2
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'admission_type_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "admission_type_category"
+          }
+        },
+        {
+          "message": "Column 'discharge_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "discharge_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 2,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'age_at_admission': 0.18% missing (below thresholds)",
+          "details": {
+            "column": "age_at_admission",
+            "percent_missing": 0.18,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'patient_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "patient_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'admission_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "admission_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'discharge_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "discharge_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'admission_type_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "admission_type_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'discharge_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "discharge_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 2174,
+        "required_columns_checked": 7,
+        "missingness_stats": [
+          {
+            "column": "age_at_admission",
+            "null_count": 4,
+            "total_rows": 2174,
+            "percent_missing": 0.18
+          },
+          {
+            "column": "patient_id",
+            "null_count": 0,
+            "total_rows": 2174,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 2174,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "admission_dttm",
+            "null_count": 0,
+            "total_rows": 2174,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "discharge_dttm",
+            "null_count": 0,
+            "total_rows": 2174,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "admission_type_category",
+            "null_count": 0,
+            "total_rows": 2174,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "discharge_category",
+            "null_count": 0,
+            "total_rows": 2174,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 7,
+      "atomic_passed": 7
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 10 mCIDE values: hospice, ltach, group_home, chemical_dependency, ama, assisted_living, still_admitted, mental_health_hosp, shelter, jail",
+          "details": {
+            "column": "discharge_category",
+            "missing_values": [
+              "hospice",
+              "ltach",
+              "group_home",
+              "chemical_dependency",
+              "ama",
+              "assisted_living",
+              "still_admitted",
+              "mental_health_hosp",
+              "shelter",
+              "jail"
+            ],
+            "coverage_percent": 41.18
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'admission_type_category': 6/6 mCIDE values present",
+          "details": {
+            "column": "admission_type_category",
+            "found_values": 6,
+            "expected_values": 6,
+            "coverage_percent": 100.0,
+            "atomic_count": 6
+          }
+        },
+        {
+          "message": "Column 'discharge_category': 7/17 mCIDE values present",
+          "details": {
+            "column": "discharge_category",
+            "found_values": 7,
+            "expected_values": 17,
+            "coverage_percent": 41.18,
+            "atomic_count": 7
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 2,
+        "coverage_by_column": {
+          "admission_type_category": {
+            "expected_values": 6,
+            "found_values": 6,
+            "missing_values": [],
+            "coverage_percent": 100.0
+          },
+          "discharge_category": {
+            "expected_values": 17,
+            "found_values": 7,
+            "missing_values": [
+              "hospice",
+              "ltach",
+              "group_home",
+              "chemical_dependency",
+              "ama",
+              "assisted_living",
+              "still_admitted",
+              "mental_health_hosp",
+              "shelter",
+              "jail"
+            ],
+            "coverage_percent": 41.18
+          }
+        }
+      },
+      "atomic_total": 23,
+      "atomic_passed": 13
+    },
+    "patient_id": {
+      "check_type": "relational_integrity",
+      "table_name": "hospitalization<->patient",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Full bidirectional coverage for patient_id between hospitalization and patient",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "forward_coverage_percent": 100.0,
+        "forward_orphan_ids": 0,
+        "forward_reference_unique_ids": 1841,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 1841
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Chronological order satisfied: Admission must be strictly before discharge \u2014 2,174/2,174 rows valid (100%)",
+          "details": {
+            "column": "admission_dttm, discharge_dttm",
+            "rows_checked": 2174,
+            "rows_valid": 2174,
+            "percent_valid": 100.0
+          }
+        }
+      ],
+      "metrics": {
+        "pairs_checked": 1,
+        "violations_by_pair": {
+          "admission_dttm->discharge_dttm": {
+            "total_applicable": 2174,
+            "violations": 0,
+            "violation_percent": 0.0,
+            "description": "Admission must be strictly before discharge"
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'age_at_admission': all 2,170 values within range [0, 120]",
+          "details": {
+            "column": "age_at_admission",
+            "total": 2170,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "All numeric values within plausible ranges (age_at_admission)",
+          "details": {
+            "columns_checked": [
+              "age_at_admission"
+            ]
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 1,
+        "out_of_range_summary": {
+          "age_at_admission": {
+            "total_non_null": 2170,
+            "out_of_range": 0,
+            "out_of_range_percent": 0.0,
+            "below_min": 0,
+            "above_max": 0,
+            "min": 0,
+            "max": 120
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Field plausibility satisfied: Discharged patients (discharge_dttm not null) should not have discharge_category 'Still Admitted' \u2014 2,174/2,174 rows valid (100%)",
+          "details": {
+            "column": "discharge_category",
+            "rows_checked": 2174,
+            "rows_valid": 2174,
+            "percent_valid": 100.0
+          }
+        }
+      ],
+      "metrics": {
+        "rules_checked": 1,
+        "violations_by_rule": {},
+        "empty_string_columns": {}
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "admission_type_category: direct present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "admission_type_category",
+            "value": "direct",
+            "yearly_counts": {
+              "2014": 146,
+              "2015": 196
+            }
+          }
+        },
+        {
+          "message": "admission_type_category: ed present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "admission_type_category",
+            "value": "ed",
+            "yearly_counts": {
+              "2014": 487,
+              "2015": 552
+            }
+          }
+        },
+        {
+          "message": "admission_type_category: elective present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "admission_type_category",
+            "value": "elective",
+            "yearly_counts": {
+              "2014": 114,
+              "2015": 105
+            }
+          }
+        },
+        {
+          "message": "admission_type_category: facility present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "admission_type_category",
+            "value": "facility",
+            "yearly_counts": {
+              "2014": 23,
+              "2015": 9
+            }
+          }
+        },
+        {
+          "message": "admission_type_category: osh present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "admission_type_category",
+            "value": "osh",
+            "yearly_counts": {
+              "2014": 15,
+              "2015": 4
+            }
+          }
+        },
+        {
+          "message": "admission_type_category: other present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "admission_type_category",
+            "value": "other",
+            "yearly_counts": {
+              "2014": 262,
+              "2015": 261
+            }
+          }
+        },
+        {
+          "message": "discharge_category: acute_care_hosp present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "acute_care_hosp",
+            "yearly_counts": {
+              "2014": 59,
+              "2015": 70
+            }
+          }
+        },
+        {
+          "message": "discharge_category: acute_ip_rehab present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "acute_ip_rehab",
+            "yearly_counts": {
+              "2014": 42,
+              "2015": 37
+            }
+          }
+        },
+        {
+          "message": "discharge_category: expired present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "expired",
+            "yearly_counts": {
+              "2014": 91,
+              "2015": 91
+            }
+          }
+        },
+        {
+          "message": "discharge_category: home present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "home",
+            "yearly_counts": {
+              "2014": 628,
+              "2015": 661
+            }
+          }
+        },
+        {
+          "message": "discharge_category: missing present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "missing",
+            "yearly_counts": {
+              "2014": 13,
+              "2015": 16
+            }
+          }
+        },
+        {
+          "message": "discharge_category: other present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "other",
+            "yearly_counts": {
+              "2014": 81,
+              "2015": 94
+            }
+          }
+        },
+        {
+          "message": "discharge_category: snf present in 2/2 years (2014-2015)",
+          "details": {
+            "column": "discharge_category",
+            "value": "snf",
+            "yearly_counts": {
+              "2014": 133,
+              "2015": 158
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 2,
+        "yearly_distributions": {
+          "admission_type_category": {
+            "2014": {
+              "direct": 146,
+              "ed": 487,
+              "elective": 114,
+              "facility": 23,
+              "osh": 15,
+              "other": 262
+            },
+            "2015": {
+              "direct": 196,
+              "ed": 552,
+              "elective": 105,
+              "facility": 9,
+              "osh": 4,
+              "other": 261
+            }
+          },
+          "discharge_category": {
+            "2014": {
+              "acute_care_hosp": 59,
+              "acute_ip_rehab": 42,
+              "expired": 91,
+              "home": 628,
+              "missing": 13,
+              "other": 81,
+              "snf": 133
+            },
+            "2015": {
+              "acute_care_hosp": 70,
+              "acute_ip_rehab": 37,
+              "expired": 91,
+              "home": 661,
+              "missing": 16,
+              "other": 94,
+              "snf": 158
+            }
+          }
+        },
+        "missing_in_years": {},
+        "monthly_trends": {
+          "admission_type_category": [
+            {
+              "month_year": "2014-01",
+              "admission_type_category": "direct",
+              "n": 146
+            },
+            {
+              "month_year": "2014-01",
+              "admission_type_category": "ed",
+              "n": 487
+            },
+            {
+              "month_year": "2014-01",
+              "admission_type_category": "elective",
+              "n": 114
+            },
+            {
+              "month_year": "2014-01",
+              "admission_type_category": "facility",
+              "n": 23
+            },
+            {
+              "month_year": "2014-01",
+              "admission_type_category": "osh",
+              "n": 15
+            },
+            {
+              "month_year": "2014-01",
+              "admission_type_category": "other",
+              "n": 262
+            },
+            {
+              "month_year": "2015-01",
+              "admission_type_category": "direct",
+              "n": 196
+            },
+            {
+              "month_year": "2015-01",
+              "admission_type_category": "ed",
+              "n": 552
+            },
+            {
+              "month_year": "2015-01",
+              "admission_type_category": "elective",
+              "n": 105
+            },
+            {
+              "month_year": "2015-01",
+              "admission_type_category": "facility",
+              "n": 9
+            },
+            {
+              "month_year": "2015-01",
+              "admission_type_category": "osh",
+              "n": 4
+            },
+            {
+              "month_year": "2015-01",
+              "admission_type_category": "other",
+              "n": 261
+            }
+          ],
+          "discharge_category": [
+            {
+              "month_year": "2014-01",
+              "discharge_category": "acute_care_hosp",
+              "n": 59
+            },
+            {
+              "month_year": "2014-01",
+              "discharge_category": "acute_ip_rehab",
+              "n": 42
+            },
+            {
+              "month_year": "2014-01",
+              "discharge_category": "expired",
+              "n": 91
+            },
+            {
+              "month_year": "2014-01",
+              "discharge_category": "home",
+              "n": 628
+            },
+            {
+              "month_year": "2014-01",
+              "discharge_category": "missing",
+              "n": 13
+            },
+            {
+              "month_year": "2014-01",
+              "discharge_category": "other",
+              "n": 81
+            },
+            {
+              "month_year": "2014-01",
+              "discharge_category": "snf",
+              "n": 133
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "acute_care_hosp",
+              "n": 70
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "acute_ip_rehab",
+              "n": 37
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "expired",
+              "n": 91
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "home",
+              "n": 661
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "missing",
+              "n": 16
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "other",
+              "n": 94
+            },
+            {
+              "month_year": "2015-01",
+              "discharge_category": "snf",
+              "n": 158
+            }
+          ]
+        }
+      },
+      "atomic_total": 13,
+      "atomic_passed": 13
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "hospitalization",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No duplicate composite keys found",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id"
+        ],
+        "total_records": 2174,
+        "unique_records": 2174,
+        "duplicate_records": 0,
+        "duplicate_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "patient_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1841,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2174,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "hospitalization_joined_id",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "admission_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1678,
+      "min": "2014-01-01 00:00",
+      "max": "2015-01-01 23:59"
+    },
+    {
+      "column": "discharge_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2108,
+      "min": "2014-01-01 03:45",
+      "max": "2015-04-11 06:01"
+    },
+    {
+      "column": "age_at_admission",
+      "dtype": "INTEGER",
+      "null_count": 4,
+      "null_pct": 0.2,
+      "unique": 76,
+      "min": "15",
+      "max": "90"
+    },
+    {
+      "column": "admission_type_name",
+      "dtype": "VARCHAR",
+      "null_count": 523,
+      "null_pct": 24.1,
+      "unique": 13,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "admission_type_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 6,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "discharge_name",
+      "dtype": "VARCHAR",
+      "null_count": 29,
+      "null_pct": 1.3,
+      "unique": 8,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "discharge_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "zipcode_nine_digit",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "zipcode_five_digit",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "census_block_code",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "census_block_group_code",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "census_tract",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "state_code",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "county_code",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "fips_version",
+      "dtype": "VARCHAR",
+      "null_count": 2174,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 2174
+}

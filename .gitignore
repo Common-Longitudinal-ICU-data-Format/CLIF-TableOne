@@ -83,3 +83,9 @@ TABLEONE_VIEWER_GUIDE.md
 # Legacy code/ directory shadows Python's stdlib 'code' module.
 code/
 _archived/
+
+# --- polars migration tooling ---
+bench/
+!tests/golden/
+!tests/golden/demo/
+!tests/golden/demo/**

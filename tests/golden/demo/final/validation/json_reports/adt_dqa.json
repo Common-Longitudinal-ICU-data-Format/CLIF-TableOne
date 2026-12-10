@@ -1,0 +1,1271 @@
+{
+  "table_name": "adt",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'adt' present with 2520 rows and 10 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 2520,
+        "column_count": 10
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'hospital_id': present",
+          "details": {
+            "column": "hospital_id"
+          }
+        },
+        {
+          "message": "Column 'hospital_type': present",
+          "details": {
+            "column": "hospital_type"
+          }
+        },
+        {
+          "message": "Column 'in_dttm': present",
+          "details": {
+            "column": "in_dttm"
+          }
+        },
+        {
+          "message": "Column 'out_dttm': present",
+          "details": {
+            "column": "out_dttm"
+          }
+        },
+        {
+          "message": "Column 'location_category': present",
+          "details": {
+            "column": "location_category"
+          }
+        },
+        {
+          "message": "Column 'location_type': present",
+          "details": {
+            "column": "location_type"
+          }
+        },
+        {
+          "message": "Column 'room_id': present",
+          "details": {
+            "column": "room_id"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 8,
+        "total_present": 8,
+        "total_missing": 0
+      },
+      "atomic_total": 8,
+      "atomic_passed": 8
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'hospital_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospital_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'hospital_type': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospital_type",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'in_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "in_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'out_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "out_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'location_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "location_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'location_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "location_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'location_type': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "location_type",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'room_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "room_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'bed_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "bed_id",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 10,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 10,
+      "atomic_passed": 10
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'in_dttm': datetime format valid",
+          "details": {
+            "column": "in_dttm"
+          }
+        },
+        {
+          "message": "Column 'out_dttm': datetime format valid",
+          "details": {
+            "column": "out_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 2
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospital_type': all values match mCIDE permissible values",
+          "details": {
+            "column": "hospital_type"
+          }
+        },
+        {
+          "message": "Column 'location_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "location_category"
+          }
+        },
+        {
+          "message": "Column 'location_type': all values match mCIDE permissible values",
+          "details": {
+            "column": "location_type"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'hospital_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospital_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'hospital_type': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospital_type",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'in_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "in_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'out_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "out_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'location_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "location_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'room_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "room_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 2520,
+        "required_columns_checked": 7,
+        "missingness_stats": [
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "hospital_id",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "hospital_type",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "in_dttm",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "out_dttm",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "location_category",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "room_id",
+            "null_count": 0,
+            "total_rows": 2520,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 8,
+      "atomic_passed": 8
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Conditional requirement satisfied: ICU locations must have location_type specified \u2014 2,520/2,520 rows present (100%)",
+          "details": {
+            "column": "location_type",
+            "condition": "location_category IN ['icu']",
+            "rows_meeting_condition": 2520,
+            "rows_present": 2520,
+            "percent_present": 100.0
+          }
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 1 mCIDE values: ltach",
+          "details": {
+            "column": "hospital_type",
+            "missing_values": [
+              "ltach"
+            ],
+            "coverage_percent": 66.67
+          }
+        },
+        {
+          "message": "Missing 11 mCIDE values: ed, ward, stepdown, procedural, l_and_d, hospice, psych, rehab, radiology, dialysis, other",
+          "details": {
+            "column": "location_category",
+            "missing_values": [
+              "ed",
+              "ward",
+              "stepdown",
+              "procedural",
+              "l_and_d",
+              "hospice",
+              "psych",
+              "rehab",
+              "radiology",
+              "dialysis",
+              "other"
+            ],
+            "coverage_percent": 8.33
+          }
+        },
+        {
+          "message": "Missing 3 mCIDE values: burn_icu, neurosurgical_icu, mixed_neuro_icu",
+          "details": {
+            "column": "location_type",
+            "missing_values": [
+              "burn_icu",
+              "neurosurgical_icu",
+              "mixed_neuro_icu"
+            ],
+            "coverage_percent": 70.0
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospital_type': 2/3 mCIDE values present",
+          "details": {
+            "column": "hospital_type",
+            "found_values": 2,
+            "expected_values": 3,
+            "coverage_percent": 66.67,
+            "atomic_count": 2
+          }
+        },
+        {
+          "message": "Column 'location_category': 1/12 mCIDE values present",
+          "details": {
+            "column": "location_category",
+            "found_values": 1,
+            "expected_values": 12,
+            "coverage_percent": 8.33,
+            "atomic_count": 1
+          }
+        },
+        {
+          "message": "Column 'location_type': 7/10 mCIDE values present",
+          "details": {
+            "column": "location_type",
+            "found_values": 7,
+            "expected_values": 10,
+            "coverage_percent": 70.0,
+            "atomic_count": 7
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "coverage_by_column": {
+          "hospital_type": {
+            "expected_values": 3,
+            "found_values": 2,
+            "missing_values": [
+              "ltach"
+            ],
+            "coverage_percent": 66.67
+          },
+          "location_category": {
+            "expected_values": 12,
+            "found_values": 1,
+            "missing_values": [
+              "ed",
+              "ward",
+              "stepdown",
+              "procedural",
+              "l_and_d",
+              "hospice",
+              "psych",
+              "rehab",
+              "radiology",
+              "dialysis",
+              "other"
+            ],
+            "coverage_percent": 8.33
+          },
+          "location_type": {
+            "expected_values": 10,
+            "found_values": 7,
+            "missing_values": [
+              "burn_icu",
+              "neurosurgical_icu",
+              "mixed_neuro_icu"
+            ],
+            "coverage_percent": 70.0
+          }
+        }
+      },
+      "atomic_total": 25,
+      "atomic_passed": 10
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "adt<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Full bidirectional coverage for hospitalization_id between adt and hospitalization",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "forward_coverage_percent": 100.0,
+        "forward_orphan_ids": 0,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 2174
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Chronological order violation: ADT in_dttm must be strictly before out_dttm \u2014 12/2520 rows (0.5%)",
+          "details": {
+            "column": "in_dttm, out_dttm",
+            "pair": "in_dttm->out_dttm",
+            "violations": 12,
+            "total": 2520,
+            "percent": 0.48
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "pairs_checked": 1,
+        "violations_by_pair": {
+          "in_dttm->out_dttm": {
+            "total_applicable": 2520,
+            "violations": 12,
+            "violation_percent": 0.48,
+            "description": "ADT in_dttm must be strictly before out_dttm"
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "rules_checked": 1,
+        "violations_by_rule": {},
+        "empty_string_columns": {}
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "overlapping_periods": {
+      "check_type": "overlapping_periods",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "4 overlapping time periods detected (0.2% of records)",
+          "details": {
+            "column": "in_dttm, out_dttm",
+            "overlapping_records": 4,
+            "percent": 0.16
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "total_records": 2520,
+        "entities_checked": 2174,
+        "overlapping_records": 4,
+        "overlap_percent": 0.16
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "hospital_type: academic absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "hospital_type",
+            "value": "academic",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 110,
+              "2015": 97
+            }
+          }
+        },
+        {
+          "message": "location_type: cardiac_icu absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "cardiac_icu",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 64,
+              "2015": 60
+            }
+          }
+        },
+        {
+          "message": "location_type: cardiothoracic_surgical_icu absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "cardiothoracic_surgical_icu",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 48,
+              "2015": 43
+            }
+          }
+        },
+        {
+          "message": "location_type: medical_icu absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "medical_icu",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 46,
+              "2015": 78
+            }
+          }
+        },
+        {
+          "message": "location_type: mixed_cardiothoracic_icu absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "mixed_cardiothoracic_icu",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 44,
+              "2015": 37
+            }
+          }
+        },
+        {
+          "message": "location_type: neuro_icu absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "neuro_icu",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 23,
+              "2015": 32
+            }
+          }
+        },
+        {
+          "message": "location_type: surgical_icu absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "surgical_icu",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 32,
+              "2015": 39
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "hospital_type: community present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "hospital_type",
+            "value": "community",
+            "yearly_counts": {
+              "2013": 4,
+              "2014": 935,
+              "2015": 1028
+            }
+          }
+        },
+        {
+          "message": "location_category: icu present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "location_category",
+            "value": "icu",
+            "yearly_counts": {
+              "2013": 4,
+              "2014": 1045,
+              "2015": 1125
+            }
+          }
+        },
+        {
+          "message": "location_type: general_icu present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "location_type",
+            "value": "general_icu",
+            "yearly_counts": {
+              "2013": 4,
+              "2014": 799,
+              "2015": 849
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 3,
+        "yearly_distributions": {
+          "hospital_type": {
+            "2013": {
+              "community": 4
+            },
+            "2014": {
+              "academic": 110,
+              "community": 935
+            },
+            "2015": {
+              "academic": 97,
+              "community": 1028
+            }
+          },
+          "location_category": {
+            "2013": {
+              "icu": 4
+            },
+            "2014": {
+              "icu": 1045
+            },
+            "2015": {
+              "icu": 1125
+            }
+          },
+          "location_type": {
+            "2013": {
+              "general_icu": 4
+            },
+            "2014": {
+              "cardiac_icu": 64,
+              "cardiothoracic_surgical_icu": 48,
+              "general_icu": 799,
+              "medical_icu": 46,
+              "mixed_cardiothoracic_icu": 44,
+              "neuro_icu": 23,
+              "surgical_icu": 32
+            },
+            "2015": {
+              "cardiac_icu": 60,
+              "cardiothoracic_surgical_icu": 43,
+              "general_icu": 849,
+              "medical_icu": 78,
+              "mixed_cardiothoracic_icu": 37,
+              "neuro_icu": 32,
+              "surgical_icu": 39
+            }
+          }
+        },
+        "missing_in_years": {
+          "hospital_type": {
+            "academic": [
+              2013
+            ]
+          },
+          "location_type": {
+            "mixed_cardiothoracic_icu": [
+              2013
+            ],
+            "surgical_icu": [
+              2013
+            ],
+            "cardiac_icu": [
+              2013
+            ],
+            "cardiothoracic_surgical_icu": [
+              2013
+            ],
+            "medical_icu": [
+              2013
+            ],
+            "neuro_icu": [
+              2013
+            ]
+          }
+        },
+        "monthly_trends": {
+          "hospital_type": [
+            {
+              "month_year": "2013-12",
+              "hospital_type": "community",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "hospital_type": "academic",
+              "n": 109
+            },
+            {
+              "month_year": "2014-01",
+              "hospital_type": "community",
+              "n": 933
+            },
+            {
+              "month_year": "2014-02",
+              "hospital_type": "academic",
+              "n": 1
+            },
+            {
+              "month_year": "2014-02",
+              "hospital_type": "community",
+              "n": 2
+            },
+            {
+              "month_year": "2014-12",
+              "hospital_type": "academic",
+              "n": 1
+            },
+            {
+              "month_year": "2014-12",
+              "hospital_type": "community",
+              "n": 1
+            },
+            {
+              "month_year": "2015-01",
+              "hospital_type": "academic",
+              "n": 96
+            },
+            {
+              "month_year": "2015-01",
+              "hospital_type": "community",
+              "n": 1027
+            },
+            {
+              "month_year": "2015-02",
+              "hospital_type": "community",
+              "n": 4
+            },
+            {
+              "month_year": "2015-06",
+              "hospital_type": "academic",
+              "n": 1
+            }
+          ],
+          "location_category": [
+            {
+              "month_year": "2013-12",
+              "location_category": "icu",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "location_category": "icu",
+              "n": 1042
+            },
+            {
+              "month_year": "2014-02",
+              "location_category": "icu",
+              "n": 3
+            },
+            {
+              "month_year": "2014-12",
+              "location_category": "icu",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "location_category": "icu",
+              "n": 1123
+            },
+            {
+              "month_year": "2015-02",
+              "location_category": "icu",
+              "n": 4
+            },
+            {
+              "month_year": "2015-06",
+              "location_category": "icu",
+              "n": 1
+            }
+          ],
+          "location_type": [
+            {
+              "month_year": "2013-12",
+              "location_type": "general_icu",
+              "n": 4
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "cardiac_icu",
+              "n": 64
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "cardiothoracic_surgical_icu",
+              "n": 48
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "general_icu",
+              "n": 796
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "medical_icu",
+              "n": 46
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "mixed_cardiothoracic_icu",
+              "n": 44
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "neuro_icu",
+              "n": 22
+            },
+            {
+              "month_year": "2014-01",
+              "location_type": "surgical_icu",
+              "n": 32
+            },
+            {
+              "month_year": "2014-02",
+              "location_type": "general_icu",
+              "n": 2
+            },
+            {
+              "month_year": "2014-02",
+              "location_type": "neuro_icu",
+              "n": 1
+            },
+            {
+              "month_year": "2014-12",
+              "location_type": "general_icu",
+              "n": 2
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "cardiac_icu",
+              "n": 60
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "cardiothoracic_surgical_icu",
+              "n": 42
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "general_icu",
+              "n": 848
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "medical_icu",
+              "n": 78
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "mixed_cardiothoracic_icu",
+              "n": 37
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "neuro_icu",
+              "n": 32
+            },
+            {
+              "month_year": "2015-01",
+              "location_type": "surgical_icu",
+              "n": 39
+            },
+            {
+              "month_year": "2015-02",
+              "location_type": "general_icu",
+              "n": 3
+            },
+            {
+              "month_year": "2015-02",
+              "location_type": "medical_icu",
+              "n": 1
+            },
+            {
+              "month_year": "2015-06",
+              "location_type": "cardiothoracic_surgical_icu",
+              "n": 1
+            }
+          ]
+        }
+      },
+      "atomic_total": 10,
+      "atomic_passed": 10
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "adt",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "8 duplicate records (0.3%) on composite key (hospitalization_id, in_dttm) in adt",
+          "details": {
+            "duplicate_records": 8,
+            "percent": 0.32,
+            "keys": [
+              "hospitalization_id",
+              "in_dttm"
+            ]
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "in_dttm"
+        ],
+        "total_records": 2520,
+        "unique_records": 2512,
+        "duplicate_records": 8,
+        "duplicate_percent": 0.32
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "adt",
+      "clif_version": null,
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'out_dttm': 770/2520 records (30.6%) outside admission-to-discharge window (7 before admission, 763 after discharge)",
+          "details": {
+            "column": "out_dttm",
+            "before_admission": 7,
+            "after_discharge": 763,
+            "percent": 30.56
+          }
+        }
+      ],
+      "warnings": [
+        {
+          "message": "Column 'in_dttm': 155/2520 records (6.2%) outside admission-to-discharge window (15 before admission, 140 after discharge)",
+          "details": {
+            "column": "in_dttm",
+            "before_admission": 15,
+            "after_discharge": 140,
+            "percent": 6.15
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "in_dttm",
+          "out_dttm"
+        ],
+        "violations_by_column": {
+          "in_dttm": {
+            "total_joined": 2520,
+            "before_admission": 15,
+            "after_discharge": 140,
+            "violation_count": 155,
+            "violation_percent": 6.15
+          },
+          "out_dttm": {
+            "total_joined": 2520,
+            "before_admission": 7,
+            "after_discharge": 763,
+            "violation_count": 770,
+            "violation_percent": 30.56
+          }
+        }
+      },
+      "atomic_total": 2,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2174,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "hospital_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 186,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "hospital_type",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "in_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2171,
+      "min": "2013-12-26 14:32",
+      "max": "2015-06-24 14:36"
+    },
+    {
+      "column": "out_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2330,
+      "min": "2013-12-28 17:10",
+      "max": "2015-06-29 17:47"
+    },
+    {
+      "column": "location_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 8,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "location_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "location_type",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 7,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "room_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 292,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "bed_id",
+      "dtype": "VARCHAR",
+      "null_count": 2520,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 2520
+}

@@ -1,0 +1,81 @@
+{
+  "data_info": {
+    "row_count": 2967,
+    "column_count": 4,
+    "columns": [
+      "patient_id",
+      "start_dttm",
+      "code_status_name",
+      "code_status_category"
+    ],
+    "unique_patients": 1748,
+    "unique_code_statuses": 5,
+    "first_year": 2013,
+    "last_year": 2015,
+    "duration_years": 3
+  },
+  "missingness": {
+    "total_rows": 2967,
+    "total_columns": 4,
+    "total_cells": 11868,
+    "columns_with_missing": [],
+    "complete_columns": [
+      "patient_id",
+      "start_dttm",
+      "code_status_name",
+      "code_status_category"
+    ],
+    "complete_columns_count": 4,
+    "columns_with_missing_count": 0,
+    "missing_cells": 0,
+    "complete_cells": 11868,
+    "overall_missing_percentage": 0.0,
+    "overall_complete_percentage": 100.0,
+    "complete_rows": 2967,
+    "partial_rows": 0,
+    "empty_rows": 0,
+    "complete_rows_percentage": 100.0
+  },
+  "distributions": {
+    "code_status_category": {
+      "values": [
+        "full",
+        "other",
+        "dnr",
+        "dni_only",
+        "and"
+      ],
+      "counts": [
+        2162,
+        511,
+        141,
+        103,
+        50
+      ],
+      "percentages": [
+        72.87,
+        17.22,
+        4.75,
+        3.47,
+        1.69
+      ],
+      "missing_count": 0,
+      "missing_percentage": 0.0,
+      "unique_values": 5,
+      "total_rows": 2967
+    },
+    "year_distribution": {
+      "years": [
+        2013,
+        2014,
+        2015
+      ],
+      "counts": [
+        7,
+        1368,
+        1592
+      ],
+      "total": 2967
+    }
+  }
+}

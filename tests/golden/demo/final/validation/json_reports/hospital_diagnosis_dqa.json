@@ -1,0 +1,469 @@
+{
+  "table_name": "hospital_diagnosis",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'hospital_diagnosis' present with 7192 rows and 5 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 7192,
+        "column_count": 5
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_code': present",
+          "details": {
+            "column": "diagnosis_code"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_code_format': present",
+          "details": {
+            "column": "diagnosis_code_format"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_primary': present",
+          "details": {
+            "column": "diagnosis_primary"
+          }
+        },
+        {
+          "message": "Column 'poa_present': present",
+          "details": {
+            "column": "poa_present"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 5,
+        "total_present": 5,
+        "total_missing": 0
+      },
+      "atomic_total": 5,
+      "atomic_passed": 5
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_code': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "diagnosis_code",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_code_format': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "diagnosis_code_format",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_primary': dtype matches schema (INT)",
+          "details": {
+            "column": "diagnosis_primary",
+            "expected": "INT"
+          }
+        },
+        {
+          "message": "Column 'poa_present': dtype matches schema (INT)",
+          "details": {
+            "column": "poa_present",
+            "expected": "INT"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 5,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 5,
+      "atomic_passed": 5
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "datetime_columns_checked": 0
+      },
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "category_columns_checked": 0,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'diagnosis_code' has 12.72% missing values",
+          "details": {
+            "column": "diagnosis_code",
+            "percent_missing": 12.72,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'diagnosis_code_format' has 12.72% missing values",
+          "details": {
+            "column": "diagnosis_code_format",
+            "percent_missing": 12.72,
+            "severity": "error"
+          }
+        },
+        {
+          "message": "Column 'poa_present' has 100.0% missing values",
+          "details": {
+            "column": "poa_present",
+            "percent_missing": 100.0,
+            "severity": "error"
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'diagnosis_primary': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "diagnosis_primary",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 7192,
+        "required_columns_checked": 5,
+        "missingness_stats": [
+          {
+            "column": "poa_present",
+            "null_count": 7192,
+            "total_rows": 7192,
+            "percent_missing": 100.0
+          },
+          {
+            "column": "diagnosis_code",
+            "null_count": 915,
+            "total_rows": 7192,
+            "percent_missing": 12.72
+          },
+          {
+            "column": "diagnosis_code_format",
+            "null_count": 915,
+            "total_rows": 7192,
+            "percent_missing": 12.72
+          },
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 7192,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "diagnosis_primary",
+            "null_count": 0,
+            "total_rows": 7192,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 5,
+      "atomic_passed": 2
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "category_columns_checked": 0,
+        "coverage_by_column": {}
+      },
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "hospital_diagnosis<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "157/2174 hospitalization_id values in hospitalization not found in hospital_diagnosis (92.8% coverage)",
+          "details": {
+            "orphan_count": 157,
+            "coverage_percent": 92.78,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 92.78,
+        "forward_orphan_ids": 157,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 2017
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No suitable datetime column found for temporal consistency check",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "hospital_diagnosis",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No duplicate composite keys found",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "diagnosis_code"
+        ],
+        "total_records": 7192,
+        "unique_records": 7192,
+        "duplicate_records": 0,
+        "duplicate_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2017,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "diagnosis_code",
+      "dtype": "VARCHAR",
+      "null_count": 915,
+      "null_pct": 12.7,
+      "unique": 434,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "diagnosis_code_format",
+      "dtype": "VARCHAR",
+      "null_count": 915,
+      "null_pct": 12.7,
+      "unique": 2,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "diagnosis_primary",
+      "dtype": "INTEGER",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2,
+      "min": "0",
+      "max": "1"
+    },
+    {
+      "column": "poa_present",
+      "dtype": "INTEGER",
+      "null_count": 7192,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 7192
+}

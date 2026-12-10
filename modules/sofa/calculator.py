@@ -78,17 +78,23 @@ def _create_resp_support_episodes(
     # mode ('pressure support/cpap' in 2.1, 'ps_or_cpap' in 3.0) does NOT match here
     # (it contains 'cpap' and lacks the 'pressure support' substring), so this only
     # fires on non-permissible bare 'pressure support' values — same as the 2.1 behavior.
-    resp_df = resp_df.with_columns([
-        pl.when(
-            pl.col('device_category').is_null() &
-            pl.col('mode_category').is_not_null() &
-            pl.col('mode_name').str.to_lowercase().str.contains(r"(?:ps|pressure_support)") &
-            ~pl.col('mode_name').str.to_lowercase().str.contains(r"cpap")
-        )
-        .then(pl.lit('nippv'))
-        .otherwise(pl.col('device_category'))
-        .alias('device_category')
-    ])
+    # Guarded the same way as the lpm_set block below: a site whose
+    # respiratory_support lacks mode_name loses this one heuristic rather than
+    # failing the whole SOFA computation.
+    if 'mode_name' in resp_df.columns:
+        resp_df = resp_df.with_columns([
+            pl.when(
+                pl.col('device_category').is_null() &
+                pl.col('mode_category').is_not_null() &
+                pl.col('mode_name').str.to_lowercase().str.contains(r"(?:ps|pressure_support)") &
+                ~pl.col('mode_name').str.to_lowercase().str.contains(r"cpap")
+            )
+            .then(pl.lit('nippv'))
+            .otherwise(pl.col('device_category'))
+            .alias('device_category')
+        ])
+    else:
+        logger.warning("mode_name absent — skipping NIPPV detection heuristic")
 
     # === HEURISTIC 3: Room air FiO2 default ===
     # Set FiO2 = 0.21 for room air when missing
@@ -274,67 +280,99 @@ def _load_labs(
         Filtered labs data in long format (not pivoted) with columns:
         id columns, lab_result_dttm, lab_category, lab_value_numeric
     """
+    import pandas as pd
+
     file_path = Path(data_directory) / f"clif_labs.{filetype}"
 
     if not file_path.exists():
         logger.warning(f"Labs file not found: {file_path}")
-        return pl.DataFrame()
+        return pl.LazyFrame(schema={
+            'hospitalization_id': pl.Utf8,
+            'lab_result_dttm': pl.Datetime,
+            'lab_category': pl.Utf8,
+            'lab_value_numeric': pl.Float64,
+        })
 
     # Define columns to load
-    load_columns = ['hospitalization_id', 'lab_result_dttm', 'lab_category', 'lab_value', 'lab_value_numeric']
+    load_columns = ['hospitalization_id', 'lab_result_dttm', 'lab_category',
+                    'lab_value_numeric']
 
-    # Load labs with filters
+    # Stream the parquet via DuckDB with cohort + category filter applied at
+    # scan time. The prior pl.scan_parquet(...).filter(is_in(big_list)) path
+    # silently aborts at JHU scale (109M-row labs parquet × 1000+ hosp_ids):
+    # same polars streaming-engine cache-lifecycle bug we already worked
+    # around in _load_patient_assessments, _load_respiratory_support, and
+    # _load_and_convert_medications. load_filtered_clif_table pushes both
+    # filters into the parquet read and LOWER()s lab_category for the match.
     if filetype == 'parquet':
-        labs = pl.scan_parquet(str(file_path)).select(load_columns)
-    else:
-        labs = pl.scan_csv(str(file_path)).select(load_columns)
-
-    # Normalize hospitalization_id to Utf8 for consistent type matching
-    labs = labs.with_columns([
-        pl.col('hospitalization_id').cast(pl.Utf8).alias('hospitalization_id')
-    ])
-
-    # Normalize lab_category to lowercase for consistent matching with REQUIRED_LABS
-    labs = labs.with_columns(pl.col('lab_category').str.to_lowercase())
-
-    # Filter for required categories and hospitalization_ids
-    labs = labs.filter(
-        pl.col('lab_category').is_in(REQUIRED_LABS) &
-        pl.col('hospitalization_id').is_in(hospitalization_ids)
-    )
-
-    # Standardize datetime column to consistent timezone and time unit BEFORE join
-    if timezone:
-        labs = standardize_datetime_columns(
-            labs,
-            target_timezone=timezone,
-            target_time_unit='ns',
-            datetime_columns=['lab_result_dttm']
+        from modules.utils.clif_loader import load_filtered_clif_table
+        logger.info("Loading labs via DuckDB scan...")
+        labs_pd = load_filtered_clif_table(
+            file_path,
+            columns=load_columns,
+            hosp_ids=hospitalization_ids,
+            category_column='lab_category',
+            category_values=REQUIRED_LABS,
+            return_as='pandas',
         )
+    else:
+        logger.info("Loading labs with pandas (CSV)...")
+        labs_pd = pd.read_csv(file_path, usecols=load_columns)
+        labs_pd['hospitalization_id'] = labs_pd['hospitalization_id'].astype(str)
+        labs_pd['lab_category'] = labs_pd['lab_category'].str.lower()
+        labs_pd = labs_pd[
+            labs_pd['lab_category'].isin(REQUIRED_LABS) &
+            labs_pd['hospitalization_id'].isin(hospitalization_ids)
+        ]
+    logger.info(f"✓ Loaded {len(labs_pd)} lab rows for target hospitalizations")
 
-    # Join with cohort to apply time window filter
-    labs = labs.join(
-        cohort_df.lazy(),
+    # Convert datetime and timezone with pandas
+    if timezone:
+        logger.info("Converting timezone with pandas...")
+        labs_pd['lab_result_dttm'] = pd.to_datetime(labs_pd['lab_result_dttm'])
+        if labs_pd['lab_result_dttm'].dt.tz is None:
+            labs_pd['lab_result_dttm'] = labs_pd['lab_result_dttm'].dt.tz_localize('UTC')
+        labs_pd['lab_result_dttm'] = labs_pd['lab_result_dttm'].dt.tz_convert(timezone)
+        logger.info("✓ Timezone conversion complete")
+
+    # Join with cohort using pandas
+    logger.info("Performing pandas merge...")
+    cohort_pd = cohort_df.to_pandas()
+    labs_pd = labs_pd.merge(
+        cohort_pd,
         on='hospitalization_id',
         how='inner'
-    ).filter(
-        (pl.col('lab_result_dttm') >= pl.col('start_dttm')) &
-        (pl.col('lab_result_dttm') <= pl.col('end_dttm'))
     )
+    logger.info(f"✓ Merge complete: {len(labs_pd)} rows")
+
+    # Apply date filter
+    logger.info("Applying date filters...")
+    labs_pd = labs_pd[
+        (labs_pd['lab_result_dttm'] >= labs_pd['start_dttm']) &
+        (labs_pd['lab_result_dttm'] <= labs_pd['end_dttm'])
+    ]
+    logger.info(f"✓ Filtered to {len(labs_pd)} rows within time windows")
 
     # Select relevant columns (keep in long format for memory efficiency)
     id_cols = [col for col in cohort_df.columns if col not in ['start_dttm', 'end_dttm']]
+    labs_pd = labs_pd[[*id_cols, 'lab_result_dttm', 'lab_category', 'lab_value_numeric']]
 
-    labs = labs.select([
-        *id_cols,
-        'lab_result_dttm',
-        'lab_category',
-        'lab_value_numeric'
-    ])
+    # Convert to polars
+    logger.info("Converting to polars...")
+    labs = pl.from_pandas(labs_pd)
 
-    # Return LazyFrame (no collect, no pivot)
-    # Pivoting will happen later in the pipeline after all data is combined
-    return labs
+    # Re-standardize datetime after pandas → polars conversion so the time
+    # unit / tz dtype matches every other source the SOFA pipeline collects.
+    labs = standardize_datetime_columns(
+        labs,
+        target_timezone=timezone,
+        target_time_unit='ns',
+        datetime_columns=['lab_result_dttm']
+    )
+    logger.info("✓ Conversion to polars complete")
+
+    # Return as lazy for downstream processing (pivoting happens later)
+    return labs.lazy()
 
 
 def _load_vitals(
@@ -364,64 +402,95 @@ def _load_vitals(
         Filtered vitals data in long format (not pivoted) with columns:
         id columns, recorded_dttm, vital_category, vital_value
     """
+    import pandas as pd
+
     file_path = Path(data_directory) / f"clif_vitals.{filetype}"
 
     if not file_path.exists():
         logger.warning(f"Vitals file not found: {file_path}")
-        return pl.DataFrame()
+        return pl.LazyFrame(schema={
+            'hospitalization_id': pl.Utf8,
+            'recorded_dttm': pl.Datetime,
+            'vital_category': pl.Utf8,
+            'vital_value': pl.Float64,
+        })
 
     # Define columns to load
     load_columns = ['hospitalization_id', 'recorded_dttm', 'vital_category', 'vital_value']
 
-    # Load vitals with filters
+    # Stream the parquet via DuckDB with cohort + category filter applied at
+    # scan time. The prior pl.scan_parquet(...).filter(is_in(big_list)) path
+    # silently aborts on the 383M-row vitals parquet at JHU — same polars
+    # streaming-engine cache-lifecycle bug as _load_labs. load_filtered_clif_table
+    # pushes both filters into the parquet read and LOWER()s vital_category.
     if filetype == 'parquet':
-        vitals = pl.scan_parquet(str(file_path)).select(load_columns)
-    else:
-        vitals = pl.scan_csv(str(file_path)).select(load_columns)
-
-    # Normalize hospitalization_id to Utf8 for consistent type matching
-    vitals = vitals.with_columns([
-        pl.col('hospitalization_id').cast(pl.Utf8).alias('hospitalization_id')
-    ])
-
-    # Filter for required categories and hospitalization_ids
-    vitals = vitals.filter(
-        pl.col('vital_category').is_in(REQUIRED_VITALS) &
-        pl.col('hospitalization_id').is_in(hospitalization_ids)
-    )
-
-    # Standardize datetime column to consistent timezone and time unit BEFORE join
-    if timezone:
-        vitals = standardize_datetime_columns(
-            vitals,
-            target_timezone=timezone,
-            target_time_unit='ns',
-            datetime_columns=['recorded_dttm']
+        from modules.utils.clif_loader import load_filtered_clif_table
+        logger.info("Loading vitals via DuckDB scan...")
+        vitals_pd = load_filtered_clif_table(
+            file_path,
+            columns=load_columns,
+            hosp_ids=hospitalization_ids,
+            category_column='vital_category',
+            category_values=REQUIRED_VITALS,
+            return_as='pandas',
         )
+    else:
+        logger.info("Loading vitals with pandas (CSV)...")
+        vitals_pd = pd.read_csv(file_path, usecols=load_columns)
+        vitals_pd['hospitalization_id'] = vitals_pd['hospitalization_id'].astype(str)
+        vitals_pd = vitals_pd[
+            vitals_pd['vital_category'].isin(REQUIRED_VITALS) &
+            vitals_pd['hospitalization_id'].isin(hospitalization_ids)
+        ]
+    logger.info(f"✓ Loaded {len(vitals_pd)} vital rows for target hospitalizations")
 
-    # Join with cohort to apply time window filter
-    vitals = vitals.join(
-        cohort_df.lazy(),
+    # Convert datetime and timezone with pandas
+    if timezone:
+        logger.info("Converting timezone with pandas...")
+        vitals_pd['recorded_dttm'] = pd.to_datetime(vitals_pd['recorded_dttm'])
+        if vitals_pd['recorded_dttm'].dt.tz is None:
+            vitals_pd['recorded_dttm'] = vitals_pd['recorded_dttm'].dt.tz_localize('UTC')
+        vitals_pd['recorded_dttm'] = vitals_pd['recorded_dttm'].dt.tz_convert(timezone)
+        logger.info("✓ Timezone conversion complete")
+
+    # Join with cohort using pandas
+    logger.info("Performing pandas merge...")
+    cohort_pd = cohort_df.to_pandas()
+    vitals_pd = vitals_pd.merge(
+        cohort_pd,
         on='hospitalization_id',
         how='inner'
-    ).filter(
-        (pl.col('recorded_dttm') >= pl.col('start_dttm')) &
-        (pl.col('recorded_dttm') <= pl.col('end_dttm'))
     )
+    logger.info(f"✓ Merge complete: {len(vitals_pd)} rows")
+
+    # Apply date filter
+    logger.info("Applying date filters...")
+    vitals_pd = vitals_pd[
+        (vitals_pd['recorded_dttm'] >= vitals_pd['start_dttm']) &
+        (vitals_pd['recorded_dttm'] <= vitals_pd['end_dttm'])
+    ]
+    logger.info(f"✓ Filtered to {len(vitals_pd)} rows within time windows")
 
     # Select relevant columns (keep in long format for memory efficiency)
     id_cols = [col for col in cohort_df.columns if col not in ['start_dttm', 'end_dttm']]
+    vitals_pd = vitals_pd[[*id_cols, 'recorded_dttm', 'vital_category', 'vital_value']]
 
-    vitals = vitals.select([
-        *id_cols,
-        'recorded_dttm',
-        'vital_category',
-        'vital_value'
-    ])
+    # Convert to polars
+    logger.info("Converting to polars...")
+    vitals = pl.from_pandas(vitals_pd)
 
-    # Return LazyFrame (no collect, no pivot)
-    # Pivoting will happen later in the pipeline after all data is combined
-    return vitals
+    # Re-standardize datetime after pandas → polars conversion so the time
+    # unit / tz dtype matches every other source the SOFA pipeline collects.
+    vitals = standardize_datetime_columns(
+        vitals,
+        target_timezone=timezone,
+        target_time_unit='ns',
+        datetime_columns=['recorded_dttm']
+    )
+    logger.info("✓ Conversion to polars complete")
+
+    # Return as lazy for downstream processing (pivoting happens later)
+    return vitals.lazy()
 
 
 def _load_patient_assessments(
@@ -449,28 +518,34 @@ def _load_patient_assessments(
         })
 
     # Define columns to load
-    load_columns = ['hospitalization_id', 'recorded_dttm', 'assessment_category', 
+    load_columns = ['hospitalization_id', 'recorded_dttm', 'assessment_category',
                     'numerical_value', 'categorical_value']
 
-    logger.info("Loading patient assessments with pandas...")
-    
-    # Load with pandas instead of polars
+    # Stream the parquet via DuckDB with cohort + category filter applied at
+    # scan time. The prior pd.read_parquet path loaded the full table (8M+
+    # rows at large sites) into pandas before filtering, repeated per SOFA
+    # batch. load_filtered_clif_table pushes both filters into the scan and
+    # casts hospitalization_id to VARCHAR (replaces the .astype(str) below).
     if filetype == 'parquet':
-        assessments_pd = pd.read_parquet(file_path, columns=load_columns)
+        from modules.utils.clif_loader import load_filtered_clif_table
+        logger.info("Loading patient assessments via DuckDB scan...")
+        assessments_pd = load_filtered_clif_table(
+            file_path,
+            columns=load_columns,
+            hosp_ids=hospitalization_ids,
+            category_column='assessment_category',
+            category_values=REQUIRED_ASSESSMENTS,
+            return_as='pandas',
+        )
     else:
+        logger.info("Loading patient assessments with pandas (CSV)...")
         assessments_pd = pd.read_csv(file_path, usecols=load_columns)
-    
-    logger.info(f"✓ Loaded {len(assessments_pd)} assessment rows with pandas")
-    
-    # Convert hospitalization_id to string
-    assessments_pd['hospitalization_id'] = assessments_pd['hospitalization_id'].astype(str)
-    
-    # Filter for required categories and hospitalization_ids
-    assessments_pd = assessments_pd[
-        assessments_pd['assessment_category'].isin(REQUIRED_ASSESSMENTS) &
-        assessments_pd['hospitalization_id'].isin(hospitalization_ids)
-    ]
-    logger.info(f"✓ Filtered to {len(assessments_pd)} rows for target hospitalizations")
+        assessments_pd['hospitalization_id'] = assessments_pd['hospitalization_id'].astype(str)
+        assessments_pd = assessments_pd[
+            assessments_pd['assessment_category'].isin(REQUIRED_ASSESSMENTS) &
+            assessments_pd['hospitalization_id'].isin(hospitalization_ids)
+        ]
+    logger.info(f"✓ Loaded {len(assessments_pd)} assessment rows for target hospitalizations")
     
     # Convert datetime and timezone with pandas
     if timezone:
@@ -552,25 +627,33 @@ def _load_respiratory_support(
         })
 
     # Define columns to load
+    # mode_name is required by the NIPPV heuristic in
+    # _create_resp_support_episodes (3.0 puts bare "pressure support" in
+    # mode_name, since mode_category only holds permissible values); lpm_set
+    # drives the nasal-cannula FiO2 imputation. Both must survive the column
+    # narrowing further down or those heuristics break.
     load_columns = ['hospitalization_id', 'recorded_dttm', 'device_category', 'mode_category',
-                    'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
+                    'mode_name', 'fio2_set', 'lpm_set', 'tidal_volume_set', 'resp_rate_set']
 
-    logger.info("Loading respiratory support with pandas...")
-    
-    # Load with pandas instead of polars
+    # Stream the parquet via DuckDB with the cohort filter applied at scan
+    # time. The prior pd.read_parquet path loaded the full table (77M rows at
+    # JHU) into pandas per SOFA batch. load_filtered_clif_table reads only
+    # matching rows and casts hospitalization_id to VARCHAR.
     if filetype == 'parquet':
-        resp_pd = pd.read_parquet(file_path, columns=load_columns)
+        from modules.utils.clif_loader import load_filtered_clif_table
+        logger.info("Loading respiratory support via DuckDB scan...")
+        resp_pd = load_filtered_clif_table(
+            file_path,
+            columns=load_columns,
+            hosp_ids=hospitalization_ids,
+            return_as='pandas',
+        )
     else:
+        logger.info("Loading respiratory support with pandas (CSV)...")
         resp_pd = pd.read_csv(file_path, usecols=load_columns)
-    
-    logger.info(f"✓ Loaded {len(resp_pd)} rows with pandas")
-    
-    # Convert hospitalization_id to string
-    resp_pd['hospitalization_id'] = resp_pd['hospitalization_id'].astype(str)
-    
-    # Filter for hospitalization_ids
-    resp_pd = resp_pd[resp_pd['hospitalization_id'].isin(hospitalization_ids)]
-    logger.info(f"✓ Filtered to {len(resp_pd)} rows for target hospitalizations")
+        resp_pd['hospitalization_id'] = resp_pd['hospitalization_id'].astype(str)
+        resp_pd = resp_pd[resp_pd['hospitalization_id'].isin(hospitalization_ids)]
+    logger.info(f"✓ Loaded {len(resp_pd)} rows for target hospitalizations")
     
     # Convert datetime
     if timezone:
@@ -608,8 +691,15 @@ def _load_respiratory_support(
     
     # Select columns
     id_cols = [col for col in cohort_df.columns if col not in ['start_dttm', 'end_dttm']]
-    resp_pd = resp_pd[[*id_cols, 'recorded_dttm', 'device_category', 'mode_category', 
-                       'fio2_set', 'start_dttm', 'end_dttm']]
+    _keep = [*id_cols, 'recorded_dttm', 'device_category', 'mode_category',
+             'mode_name', 'fio2_set', 'lpm_set', 'start_dttm', 'end_dttm']
+    _missing = [c for c in _keep if c not in resp_pd.columns]
+    if _missing:
+        logger.warning(
+            f"respiratory_support missing column(s) {_missing}; the heuristics that "
+            f"use them will be skipped"
+        )
+    resp_pd = resp_pd[[c for c in _keep if c in resp_pd.columns]]
     
     # Convert to polars for the rest of processing
     logger.info("Converting to polars for episode processing...")
@@ -685,9 +775,17 @@ def _load_and_convert_medications(
     cohort_df: pl.DataFrame,
     vitals_df: pl.DataFrame,
     timezone: Optional[str] = None,
-    time_unit: str = 'ns'
+    time_unit: str = 'ns',
+    preloaded_weights: Optional[pl.LazyFrame] = None,
 ) -> pl.LazyFrame:
-    """Load medication data using pandas for Windows stability."""
+    """Load medication data using pandas for Windows stability.
+
+    ``preloaded_weights`` (optional): a LazyFrame with columns
+    ``[hospitalization_id, recorded_dttm, weight_kg]`` already filtered to a
+    superset of ``hospitalization_ids``. When provided, replaces the full
+    ``clif_vitals.parquet`` re-read that this function otherwise does per
+    batch — the bottleneck that hangs JHU once it gets past SOFA preload.
+    """
     
     import pandas as pd
     
@@ -705,25 +803,30 @@ def _load_and_convert_medications(
     # Define columns to load
     load_columns = ['hospitalization_id', 'admin_dttm', 'med_category', 'med_dose', 'med_dose_unit']
 
-    logger.info("Loading medications with pandas...")
-    
-    # Load with pandas
+    # Stream the parquet via DuckDB with cohort + med-category filter applied
+    # at scan time. The prior pd.read_parquet path loaded the full meds table
+    # (15M+ rows at JHU) into pandas per SOFA batch — wasted work since only
+    # REQUIRED_MEDS for the batch's hospitalization_ids are kept.
     if filetype == 'parquet':
-        meds_pd = pd.read_parquet(file_path, columns=load_columns)
+        from modules.utils.clif_loader import load_filtered_clif_table
+        logger.info("Loading medications via DuckDB scan...")
+        meds_pd = load_filtered_clif_table(
+            file_path,
+            columns=load_columns,
+            hosp_ids=hospitalization_ids,
+            category_column='med_category',
+            category_values=REQUIRED_MEDS,
+            return_as='pandas',
+        )
     else:
+        logger.info("Loading medications with pandas (CSV)...")
         meds_pd = pd.read_csv(file_path, usecols=load_columns)
-    
-    logger.info(f"✓ Loaded {len(meds_pd)} medication rows")
-    
-    # Convert types
-    meds_pd['hospitalization_id'] = meds_pd['hospitalization_id'].astype(str)
-    
-    # Filter for required meds and hospitalizations
-    meds_pd = meds_pd[
-        meds_pd['med_category'].isin(REQUIRED_MEDS) &
-        meds_pd['hospitalization_id'].isin(hospitalization_ids)
-    ]
-    logger.info(f"✓ Filtered to {len(meds_pd)} rows")
+        meds_pd['hospitalization_id'] = meds_pd['hospitalization_id'].astype(str)
+        meds_pd = meds_pd[
+            meds_pd['med_category'].isin(REQUIRED_MEDS) &
+            meds_pd['hospitalization_id'].isin(hospitalization_ids)
+        ]
+    logger.info(f"✓ Loaded {len(meds_pd)} medication rows for target hospitalizations")
     
     # Convert datetime and timezone
     if timezone:
@@ -760,46 +863,48 @@ def _load_and_convert_medications(
         _clean_dose_unit(pl.col('med_dose_unit')).alias('dose_unit_clean')
     ])
     
-    # Load weight data with pandas
-    logger.info("Loading weight data with pandas...")
-    weight_file = Path(data_directory) / f"clif_vitals.{filetype}"
-    if weight_file.exists():
-        if filetype == 'parquet':
-            weight_pd = pd.read_parquet(weight_file)
+    # Load weight data — prefer the preloaded cache, fall back to a streaming
+    # DuckDB scan of clif_vitals.parquet. The old pd.read_parquet(clif_vitals)
+    # path read the entire vitals file (all categories, all hospitalizations)
+    # into pandas per SOFA batch — multi-GB at large sites (JHU). Both branches
+    # below avoid that full materialization.
+    if preloaded_weights is not None:
+        logger.info("Using preloaded weight data")
+        weight_data = (
+            preloaded_weights
+            .filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+            .collect()
+        )
+        logger.info(f"✓ Loaded {len(weight_data)} weight records (preloaded)")
+    else:
+        weight_file = Path(data_directory) / f"clif_vitals.{filetype}"
+        if weight_file.exists():
+            from modules.utils.clif_loader import load_filtered_clif_table
+            logger.info("Loading weight data via DuckDB scan...")
+            weight_data = load_filtered_clif_table(
+                weight_file,
+                columns=['hospitalization_id', 'recorded_dttm', 'vital_category', 'vital_value'],
+                hosp_ids=hospitalization_ids,
+                category_column='vital_category',
+                category_values=['weight_kg'],
+            ).rename({'vital_value': 'weight_kg'}).drop('vital_category')
+            logger.info(f"✓ Loaded {len(weight_data)} weight records")
         else:
-            weight_pd = pd.read_csv(weight_file)
-        
-        weight_pd['hospitalization_id'] = weight_pd['hospitalization_id'].astype(str)
-        weight_pd = weight_pd[
-            weight_pd['hospitalization_id'].isin(hospitalization_ids) &
-            (weight_pd['vital_category'] == 'weight_kg')
-        ][['hospitalization_id', 'recorded_dttm', 'vital_value']].copy()
-        
-        weight_pd.rename(columns={'vital_value': 'weight_kg'}, inplace=True)
-        weight_pd['recorded_dttm'] = pd.to_datetime(weight_pd['recorded_dttm'])
-        
-        if timezone:
-            if weight_pd['recorded_dttm'].dt.tz is None:
-                weight_pd['recorded_dttm'] = weight_pd['recorded_dttm'].dt.tz_localize('UTC')
-            weight_pd['recorded_dttm'] = weight_pd['recorded_dttm'].dt.tz_convert(timezone)
-        
-        logger.info(f"✓ Loaded {len(weight_pd)} weight records")
-        weight_data = pl.from_pandas(weight_pd)
+            logger.warning(f"Weight data file not found: {weight_file}")
+            weight_data = pl.DataFrame({
+                'hospitalization_id': [],
+                'recorded_dttm': [],
+                'weight_kg': []
+            })
 
-        # ADD THIS: Standardize weight_data datetime columns
+    # Standardize weight_data datetime columns to match the meds frame
+    if 'recorded_dttm' in weight_data.columns and weight_data.height > 0 and timezone:
         weight_data = standardize_datetime_columns(
             weight_data,
             target_timezone=timezone,
-            target_time_unit='ns',  # Match meds time unit
+            target_time_unit='ns',
             datetime_columns=['recorded_dttm']
         )
-    else:
-        logger.warning(f"Weight data file not found: {weight_file}")
-        weight_data = pl.DataFrame({
-            'hospitalization_id': [],
-            'recorded_dttm': [],
-            'weight_kg': []
-        })
     
     # Sort for join_asof
     meds = meds.sort(['hospitalization_id', 'admin_dttm'])
@@ -1234,7 +1339,13 @@ def compute_sofa_polars(
     fill_na_scores_with_zero: bool = True,
     remove_outliers: bool = True,
     timezone: Optional[str] = None,
-    time_unit: str = 'us'
+    time_unit: str = 'us',
+    preloaded_labs: Optional[pl.LazyFrame] = None,
+    preloaded_vitals: Optional[pl.LazyFrame] = None,
+    preloaded_assessments: Optional[pl.LazyFrame] = None,
+    preloaded_resp: Optional[pl.LazyFrame] = None,
+    preloaded_meds: Optional[pl.LazyFrame] = None,
+    preloaded_weights: Optional[pl.LazyFrame] = None,
 ) -> pl.DataFrame:
     """
     Compute SOFA scores using optimized Polars operations.
@@ -1328,21 +1439,81 @@ def compute_sofa_polars(
     hospitalization_ids = cohort_df_local['hospitalization_id'].unique().to_list()
     logger.info(f"Loading data for {len(hospitalization_ids)} unique hospitalization(s)")
 
-    # Load all required tables (using local timezone cohort for consistent filtering)
-    logger.info("Loading labs data...")
-    labs_df = _load_labs(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
+    # Load all required tables — use preloaded data if provided (avoids
+    # re-scanning massive parquet files on every batch/call).
+    # Cohort id columns (excluding the time window columns) — used to align
+    # both preloaded and non-preloaded paths to the same output shape.
+    _cohort_id_cols = [c for c in cohort_df_local.columns if c not in ('start_dttm', 'end_dttm')]
 
-    logger.info("Loading vitals data...")
-    vitals_df = _load_vitals(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
+    if preloaded_labs is not None:
+        logger.info("Using preloaded labs data")
+        labs_df = preloaded_labs.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+        # Match _load_labs's downstream steps (tz/time_unit standardization +
+        # cohort join + time-window filter + column projection) so the
+        # preloaded path returns the same shape as the non-preloaded path.
+        # Without this, sites with non-UTC config tz hit a tz-mismatch at the
+        # downstream pl.concat, and id columns like encounter_block are missing.
+        if timezone:
+            labs_df = standardize_datetime_columns(
+                labs_df,
+                target_timezone=timezone,
+                target_time_unit='ns',
+                datetime_columns=['lab_result_dttm']
+            )
+        labs_df = labs_df.join(
+            cohort_df_local.lazy(), on='hospitalization_id', how='inner'
+        ).filter(
+            (pl.col('lab_result_dttm') >= pl.col('start_dttm')) &
+            (pl.col('lab_result_dttm') <= pl.col('end_dttm'))
+        ).select([*_cohort_id_cols, 'lab_result_dttm', 'lab_category', 'lab_value_numeric'])
+    else:
+        logger.info("Loading labs data...")
+        labs_df = _load_labs(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
 
-    logger.info("Loading patient assessments data...")
-    assessments_df = _load_patient_assessments(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
+    if preloaded_vitals is not None:
+        logger.info("Using preloaded vitals data")
+        vitals_df = preloaded_vitals.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+        if timezone:
+            vitals_df = standardize_datetime_columns(
+                vitals_df,
+                target_timezone=timezone,
+                target_time_unit='ns',
+                datetime_columns=['recorded_dttm']
+            )
+        vitals_df = vitals_df.join(
+            cohort_df_local.lazy(), on='hospitalization_id', how='inner'
+        ).filter(
+            (pl.col('recorded_dttm') >= pl.col('start_dttm')) &
+            (pl.col('recorded_dttm') <= pl.col('end_dttm'))
+        ).select([*_cohort_id_cols, 'recorded_dttm', 'vital_category', 'vital_value'])
+    else:
+        logger.info("Loading vitals data...")
+        vitals_df = _load_vitals(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
 
-    logger.info("Loading respiratory support data...")
-    resp_df = _load_respiratory_support(data_directory, filetype, hospitalization_ids, cohort_df_local, lookback_hours=24, timezone=timezone)
+    if preloaded_assessments is not None:
+        logger.info("Using preloaded assessments data")
+        assessments_df = preloaded_assessments.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+    else:
+        logger.info("Loading patient assessments data...")
+        assessments_df = _load_patient_assessments(data_directory, filetype, hospitalization_ids, cohort_df_local, timezone)
 
-    logger.info("Loading and converting medication data...")
-    meds_df = _load_and_convert_medications(data_directory, filetype, hospitalization_ids, cohort_df_local, vitals_df, timezone, time_unit)
+    if preloaded_resp is not None:
+        logger.info("Using preloaded respiratory data")
+        resp_df = preloaded_resp.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+    else:
+        logger.info("Loading respiratory support data...")
+        resp_df = _load_respiratory_support(data_directory, filetype, hospitalization_ids, cohort_df_local, lookback_hours=24, timezone=timezone)
+
+    if preloaded_meds is not None:
+        logger.info("Using preloaded medication data")
+        meds_df = preloaded_meds.filter(pl.col('hospitalization_id').is_in(hospitalization_ids))
+    else:
+        logger.info("Loading and converting medication data...")
+        meds_df = _load_and_convert_medications(
+            data_directory, filetype, hospitalization_ids, cohort_df_local,
+            vitals_df, timezone, time_unit,
+            preloaded_weights=preloaded_weights,
+        )
 
     # ==================================================================================
     # CRITICAL: Collect each data source BEFORE combining to avoid Windows crash

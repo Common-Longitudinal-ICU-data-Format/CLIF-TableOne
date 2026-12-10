@@ -7,13 +7,14 @@ import logging
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse, Response
 from server import session
+from modules.utils.output_paths import OUTPUT_ROOT
 
 logger = logging.getLogger("clif.reports")
 
 router = APIRouter(prefix="/api", tags=["reports"])
 
 ALL_TABLES = [
-    'patient', 'hospitalization', 'adt', 'code_status', 'crrt_therapy', 
+    'patient', 'hospitalization', 'adt', 'code_status',
     'hospital_diagnosis', 'labs', 'medication_admin_continuous', 'medication_admin_intermittent',
     'microbiology_culture', 'microbiology_susceptibility',
     'patient_assessments', 'patient_procedures', 'position', 'respiratory_support', 'vitals',
@@ -28,7 +29,7 @@ def _regenerate_table_pdf(table_name: str, config: dict) -> bool:
     from modules.cli import ValidationPDFGenerator
     from modules.utils.output_paths import validation_json_reports_dir, validation_feedback_dir, PDF_REPORTS
 
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     clifpy_dir = str(validation_json_reports_dir())
     results_dir = str(validation_feedback_dir())
     reports_dir = str(PDF_REPORTS)
@@ -80,7 +81,7 @@ async def regenerate_single_report(name: str):
         raise HTTPException(404, f"Could not regenerate report for {name}")
 
     # Also regenerate combined report so it reflects the updated feedback
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     from modules.reports.combined_report_generator import generate_combined_report
     try:
         generate_combined_report(
@@ -101,7 +102,7 @@ async def download_table_report(name: str):
         raise HTTPException(400, "No config loaded")
 
     from modules.utils.output_paths import PDF_REPORTS
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     path = str(PDF_REPORTS / f'{name}_validation_report.pdf')
     if not os.path.exists(path):
         raise HTTPException(404, f"PDF report not found for {name}")
@@ -121,7 +122,7 @@ async def download_report(report_type: str):
         raise HTTPException(400, "No config loaded")
 
     from modules.utils.output_paths import PDF_REPORTS, validation_consolidated_dir
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
 
     if report_type == "pdf":
         path = str(PDF_REPORTS / 'combined_validation_report.pdf')

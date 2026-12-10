@@ -1,0 +1,13 @@
+{
+  "data_info": {
+    "row_count": 0,
+    "column_count": 6,
+    "unique_hospitalizations": 0
+  },
+  "missingness": {
+    "error": "No data available",
+    "total_rows": 0,
+    "total_columns": 0
+  },
+  "distributions": {}
+}

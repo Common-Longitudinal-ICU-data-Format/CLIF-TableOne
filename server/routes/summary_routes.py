@@ -30,14 +30,13 @@ async def get_chart(name: str, chart_type: str):
         if not columns_with_missing:
             return {"data": [], "layout": {}}
 
-        import pandas as pd
-        df = pd.DataFrame(columns_with_missing).head(10)
+        top = columns_with_missing[:10]
 
         return {
             "data": [{
                 "type": "bar",
-                "x": df["column"].tolist(),
-                "y": df["missing_percent"].tolist(),
+                "x": [c["column"] for c in top],
+                "y": [c["missing_percent"] for c in top],
                 "marker": {
                     "color": df["missing_percent"].tolist(),
                     "colorscale": "Reds",

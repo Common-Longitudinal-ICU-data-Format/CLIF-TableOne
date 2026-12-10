@@ -46,14 +46,19 @@ SOFA, ICU LOS, ICU episodes, IMV/ventilator settings, and the medication-from-IC
 plot, so ward output has fewer files than the critical-illness output.
 """
 
+import os
 from pathlib import Path
 from typing import Optional, Union
 
 # Project root is two levels up from this file (modules/utils/output_paths.py)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
+# Output root. Defaults to <repo>/output; override with CLIF_OUTPUT_ROOT so test,
+# golden-capture and benchmark runs never clobber a site's real output/ tree.
+OUTPUT_ROOT = Path(os.environ.get('CLIF_OUTPUT_ROOT') or (PROJECT_ROOT / 'output')).resolve()
+
 # Top-level directories
-FINAL = PROJECT_ROOT / 'output' / 'final'
+FINAL = OUTPUT_ROOT / 'final'
 OVERALL = FINAL / 'overall'
 OVERALL_WARD = FINAL / 'overall_ward'
 STRATA = FINAL / 'strata'
@@ -68,7 +73,7 @@ STATS = FINAL / 'stats'
 # counts here; the small-cell suppression step reads from here and writes
 # shareable (merged + cell-suppressed) CSVs under FINAL/... . The app and any
 # local analysis should read from here to see full-fidelity counts.
-INTERMEDIATE = PROJECT_ROOT / 'output' / 'intermediate'
+INTERMEDIATE = OUTPUT_ROOT / 'intermediate'
 TABLEONE_INTERMEDIATE = INTERMEDIATE / 'tableone'
 
 

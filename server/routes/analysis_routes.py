@@ -8,36 +8,10 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from server import session
 from server.services import cache_service
-from modules.tables import (
-    PatientAnalyzer, HospitalizationAnalyzer, ADTAnalyzer, CodeStatusAnalyzer,
-    CRRTTherapyAnalyzer, HospitalDiagnosisAnalyzer, LabsAnalyzer,
-    MedicationAdminContinuousAnalyzer, MedicationAdminIntermittentAnalyzer,
-    MicrobiologyCultureAnalyzer, 
-    MicrobiologySusceptibilityAnalyzer, PatientAssessmentsAnalyzer,
-    PatientProceduresAnalyzer, PositionAnalyzer, RespiratorySupportAnalyzer,
-    VitalsAnalyzer,
-)
+from modules.utils.output_paths import OUTPUT_ROOT
+from modules.tables import TABLE_ANALYZERS
 
 router = APIRouter(prefix="/api", tags=["analysis"])
-
-TABLE_ANALYZERS = {
-    'patient': PatientAnalyzer,
-    'hospitalization': HospitalizationAnalyzer,
-    'adt': ADTAnalyzer,
-    'code_status': CodeStatusAnalyzer,
-    'crrt_therapy': CRRTTherapyAnalyzer,
-    'hospital_diagnosis': HospitalDiagnosisAnalyzer,
-    'labs': LabsAnalyzer,
-    'medication_admin_continuous': MedicationAdminContinuousAnalyzer,
-    'medication_admin_intermittent': MedicationAdminIntermittentAnalyzer,
-    'microbiology_culture': MicrobiologyCultureAnalyzer,
-    'microbiology_susceptibility': MicrobiologySusceptibilityAnalyzer,
-    'patient_assessments': PatientAssessmentsAnalyzer,
-    'patient_procedures': PatientProceduresAnalyzer,
-    'position': PositionAnalyzer,
-    'respiratory_support': RespiratorySupportAnalyzer,
-    'vitals': VitalsAnalyzer,
-}
 
 ALL_TABLES = list(TABLE_ANALYZERS.keys())
 
@@ -61,20 +35,17 @@ def _build_analyzer(table_name: str, config: dict):
     data_dir = config.get('tables_path', './data')
     filetype = config.get('filetype') or config.get('file_type', 'parquet')
     timezone = config.get('timezone', 'UTC')
-    output_dir = config.get('output_dir', 'output')
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     return analyzer_class(data_dir, filetype, timezone, output_dir)
 
 
 def _inject_table_stats(validation_results, analyzer):
     """Add total_rows and table_stats to validation results."""
-    if (validation_results
-            and analyzer.table is not None
-            and hasattr(analyzer.table, 'df')
-            and analyzer.table.df is not None):
-        from modules.cli.pdf_generator import compute_table_stats
-        validation_results['total_rows'] = len(analyzer.table.df)
-        validation_results['table_stats'] = compute_table_stats(
-            analyzer.table.df, analyzer.table.schema,
+    if validation_results and analyzer.table is not None:
+        from modules.utils.polars_stats import table_stats
+        validation_results['total_rows'] = analyzer.table.row_count()
+        validation_results['table_stats'] = table_stats(
+            analyzer.table.data, analyzer.table.schema, analyzer.table.row_count(),
         )
 
 
@@ -183,9 +154,7 @@ def _run_bulk_analysis(task_id: str, config: dict,
         try:
             analyzer = _build_analyzer(table_name, config)
 
-            if (analyzer.table is None
-                    or not hasattr(analyzer.table, 'df')
-                    or analyzer.table.df is None):
+            if analyzer.table is None:
                 tasks = session.get("tasks") or {}
                 tasks[task_id]["results"]["skipped"].append(table_name)
                 session.set("tasks", tasks)
@@ -297,7 +266,7 @@ def _run_bulk_analysis(task_id: str, config: dict,
     # ---- Combined report ----
     try:
         from modules.reports.combined_report_generator import generate_combined_report
-        output_dir = config.get('output_dir', 'output')
+        output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
         generate_combined_report(
             output_dir, tables_to_run,
             config.get('site_name'), config.get('timezone', 'UTC'),
@@ -326,7 +295,6 @@ def _run_bulk_analysis(task_id: str, config: dict,
             'patient_assessments': collector.collect_patient_assessments,
             'patient_procedures': collector.collect_patient_procedures,
             'position': collector.collect_position,
-            'crrt_therapy': collector.collect_crrt_stats,
             'mcs': collector.collect_mcs_stats,
             'hospital_diagnosis': collector.collect_hospital_diagnosis,
             'code_status': collector.collect_code_status,

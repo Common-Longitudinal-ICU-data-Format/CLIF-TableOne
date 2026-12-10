@@ -1,0 +1,14 @@
+Metric,Value
+Total Hospitalizations,"2,174"
+Unique Patients,"1,841"
+Age (mean ± SD),62.8 ± 18.0
+Adult (≥18 years),"2,166 (99.8%)"
+Hospital LOS (median [IQR]),3.8 [1.8-6.8] days
+Discharge - home,"1,289 (59.3%)"
+Discharge - snf,291 (13.4%)
+Discharge - expired,182 (8.4%)
+Discharge - other,175 (8.0%)
+Discharge - acute_care_hosp,129 (5.9%)
+Admission Type - ed,"1,039 (47.8%)"
+Admission Type - other,523 (24.1%)
+Admission Type - direct,342 (15.7%)

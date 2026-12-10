@@ -9,6 +9,7 @@ from server import session
 
 logger = logging.getLogger("clif.feedback")
 from server.services import cache_service
+from modules.utils.output_paths import OUTPUT_ROOT
 from modules.utils.feedback import (
     create_feedback_structure,
     update_user_decision,
@@ -17,6 +18,7 @@ from modules.utils.feedback import (
     get_feedback_summary,
     create_error_id,
     ensure_mcide_subdecisions,
+    prune_orphan_decisions,
 )
 
 router = APIRouter(prefix="/api", tags=["feedback"])
@@ -65,7 +67,7 @@ def _get_pending_feedback() -> dict:
 
 def _resolve_feedback(name: str, config: dict):
     """Load feedback from: pending session → disk → validation cache → DQA JSON."""
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
 
     # 1. Check in-memory pending feedback (from PUT calls)
     pending = _get_pending_feedback()
@@ -81,6 +83,11 @@ def _resolve_feedback(name: str, config: dict):
         issues = _load_error_issues(name)
         if issues:
             ensure_mcide_subdecisions(feedback, issues)
+            # Drop decisions left over from a prior validation run whose
+            # message (and thus error_id) no longer matches any current
+            # issue — these are never rendered but still counted, showing up
+            # as a phantom, unclearable "pending" atom.
+            prune_orphan_decisions(feedback, issues)
         return feedback
 
     # 3. Try creating from validation cache
@@ -138,7 +145,7 @@ async def update_feedback(name: str, body: FeedbackUpdate):
 async def save_feedback_to_disk(name: str):
     """Persist current feedback to disk and regenerate the table's PDF report."""
     config = session.get("config") or {}
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
 
     feedback = _resolve_feedback(name, config)
     if feedback is None:
@@ -179,7 +186,7 @@ async def clear_all_feedback():
     """Delete all feedback files, clear session state, and regenerate combined report."""
     from modules.utils.output_paths import validation_feedback_dir
     config = session.get("config") or {}
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     results_dir = str(validation_feedback_dir())
 
     # 1. Delete all *_validation_response.json files from disk

@@ -13,6 +13,7 @@ from server.services import cache_service
 from modules.utils.feedback import load_feedback
 
 import yaml
+from modules.utils.output_paths import OUTPUT_ROOT
 
 logger = logging.getLogger(__name__)
 
@@ -53,12 +54,17 @@ def _get_clif_version(table_name: str) -> str | None:
     _clif_version_cache[table_name] = version
     return version
 
+# The 15 CLIF 3.0 beta tables. Every one must always render in the dashboard,
+# whether or not the site has a file for it — an absent beta table is itself a
+# finding, so the list is hardcoded rather than derived from what loaded.
+# crrt_therapy is deliberately absent: CLIF 3.0 merged continuous and
+# intermittent renal replacement into renal_replacement_therapy (an alpha
+# table), and clifpy dropped the 3.0 crrt_therapy schema in b185498.
 TABLE_DISPLAY_NAMES = {
     'patient': 'Patient',
     'hospitalization': 'Hospitalization',
     'adt': 'ADT',
     'code_status': 'Code Status',
-    'crrt_therapy': 'CRRT Therapy',
     'hospital_diagnosis': 'Hospital Diagnosis',
     'labs': 'Labs',
     'medication_admin_continuous': 'Medication Admin (Continuous)',
@@ -143,7 +149,7 @@ def _table_schema_meta(path: str, mtime: float, filetype: str) -> dict:
 
 def _save_file_metadata(tables: dict, config: dict) -> None:
     """Save file metadata snapshot to output/final/meta/file_metadata.json."""
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     filetype = config.get("file_type", "parquet")
     final_dir = Path(output_dir) / "final" / "meta"
     final_dir.mkdir(parents=True, exist_ok=True)
@@ -181,7 +187,7 @@ async def get_tables():
     """Return all 18 tables with status/timestamp info."""
     cache_service.init()
     config = session.get("config") or {}
-    output_dir = config.get("output_dir", "output")
+    output_dir = (config.get('output_dir') or str(OUTPUT_ROOT))
     tables = {}
     for name in ALL_TABLES:
         cached = cache_service.get(name)

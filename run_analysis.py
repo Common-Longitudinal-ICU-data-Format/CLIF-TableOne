@@ -106,8 +106,6 @@ Examples:
                             help='Analyze ADT table')
     table_group.add_argument('--code_status', action='store_true',
                             help='Analyze code status table')
-    table_group.add_argument('--crrt_therapy', action='store_true',
-                            help='Analyze CRRT therapy table')
     table_group.add_argument('--mcs', action='store_true',
                             help='Analyze MCS (mechanical circulatory support) table')
     table_group.add_argument('--hospital_diagnosis', action='store_true',
@@ -154,7 +152,7 @@ Examples:
     args = parser.parse_args()
 
     # Validate arguments
-    has_table = (args.patient or args.hospitalization or args.adt or args.code_status or args.crrt_therapy or
+    has_table = (args.patient or args.hospitalization or args.adt or args.code_status or
                  args.mcs or args.hospital_diagnosis or args.labs or args.medication_admin_continuous or
                  args.medication_admin_intermittent or args.microbiology_culture or
                  args.microbiology_susceptibility or args.patient_assessments or args.patient_procedures or
@@ -168,12 +166,8 @@ Examples:
     # Determine which tables to analyze
     tables = []
     if args.all:
-        from modules.tables import NEW_3_0_TABLES
-        tables = ['patient', 'hospitalization', 'adt', 'code_status', 'crrt_therapy', 'mcs',
-                  'hospital_diagnosis', 'labs', 'medication_admin_continuous', 'medication_admin_intermittent',
-                  'microbiology_culture',  'microbiology_susceptibility',
-                  'patient_assessments', 'patient_procedures', 'position', 'respiratory_support', 'vitals']
-        tables += list(NEW_3_0_TABLES)
+        from modules.tables import TABLE_ANALYZERS
+        tables = list(TABLE_ANALYZERS)
     else:
         if args.patient:
             tables.append('patient')
@@ -183,8 +177,6 @@ Examples:
             tables.append('adt')
         if args.code_status:
             tables.append('code_status')
-        if args.crrt_therapy:
-            tables.append('crrt_therapy')
         if args.mcs:
             tables.append('mcs')
         if args.hospital_diagnosis:

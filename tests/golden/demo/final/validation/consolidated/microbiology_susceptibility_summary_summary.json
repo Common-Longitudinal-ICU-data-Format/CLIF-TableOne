@@ -1,0 +1,56 @@
+{
+  "data_info": {
+    "row_count": 313,
+    "column_count": 6
+  },
+  "missingness": {
+    "total_rows": 313,
+    "total_columns": 6,
+    "total_cells": 1878,
+    "columns_with_missing": [
+      {
+        "column": "sensitivity_name",
+        "missing_count": 313,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "antimicrobial_category",
+        "missing_count": 182,
+        "missing_percent": 58.15,
+        "complete_count": 131,
+        "complete_percent": 41.85
+      },
+      {
+        "column": "susceptibility_name",
+        "missing_count": 177,
+        "missing_percent": 56.55,
+        "complete_count": 136,
+        "complete_percent": 43.45
+      },
+      {
+        "column": "antimicrobial_name",
+        "missing_count": 176,
+        "missing_percent": 56.23,
+        "complete_count": 137,
+        "complete_percent": 43.77
+      }
+    ],
+    "complete_columns": [
+      "organism_id",
+      "susceptibility_category"
+    ],
+    "complete_columns_count": 2,
+    "columns_with_missing_count": 4,
+    "missing_cells": 848,
+    "complete_cells": 1030,
+    "overall_missing_percentage": 45.15,
+    "overall_complete_percentage": 54.85,
+    "complete_rows": 0,
+    "partial_rows": 313,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {}
+}

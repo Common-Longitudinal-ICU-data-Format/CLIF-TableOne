@@ -1,0 +1,777 @@
+{
+  "table_name": "microbiology_susceptibility",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'microbiology_susceptibility' present with 313 rows and 6 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 313,
+        "column_count": 6
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'organism_id': present",
+          "details": {
+            "column": "organism_id"
+          }
+        },
+        {
+          "message": "Column 'antimicrobial_category': present",
+          "details": {
+            "column": "antimicrobial_category"
+          }
+        },
+        {
+          "message": "Column 'susceptibility_category': present",
+          "details": {
+            "column": "susceptibility_category"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 3,
+        "total_present": 3,
+        "total_missing": 0
+      },
+      "atomic_total": 3,
+      "atomic_passed": 3
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'organism_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "organism_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'antimicrobial_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "antimicrobial_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'antimicrobial_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "antimicrobial_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'sensitivity_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "sensitivity_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'susceptibility_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "susceptibility_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'susceptibility_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "susceptibility_category",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 6,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 6,
+      "atomic_passed": 6
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [],
+      "metrics": {
+        "datetime_columns_checked": 0
+      },
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'antimicrobial_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "antimicrobial_category"
+          }
+        },
+        {
+          "message": "Column 'susceptibility_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "susceptibility_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 2,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Column 'antimicrobial_category' has 58.15% missing values",
+          "details": {
+            "column": "antimicrobial_category",
+            "percent_missing": 58.15,
+            "severity": "error"
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'organism_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "organism_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'susceptibility_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "susceptibility_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 313,
+        "required_columns_checked": 3,
+        "missingness_stats": [
+          {
+            "column": "antimicrobial_category",
+            "null_count": 182,
+            "total_rows": 313,
+            "percent_missing": 58.15
+          },
+          {
+            "column": "organism_id",
+            "null_count": 0,
+            "total_rows": 313,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "susceptibility_category",
+            "null_count": 0,
+            "total_rows": 313,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 3,
+      "atomic_passed": 2
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 139 mCIDE values: actinomycin_d, acyclovir, amoxicillin, amphotericin_b, anidulafungin, azithromycin, baloxavir_marboxil, bedaquiline, beta_lactams, capreomycin, caspofungin, cefaclor, cefadroxil, cefamandole, cefdinir, cefditoren, cefiderocol, cefixime, cefmetazole, cefonicid, cefoperazone, cefotetan, cefpodoxime, cefprozil, ceftaroline, ceftazidime_avibactam, ceftazidime_clavulanate, ceftibuten, ceftizoxime, ceftolozane_tazobactam, cephalexin, cephalothin, cephapirin, cephradine, chloramphenicol, ciclopirox, cidofovir, cinoxacin, clarithromycin, clofazimine, clotrimazole, cloxacillin, colistin, cycloserine, dalbavancin, daptomycin, delamanid, dicloxacillin, dolutegravir, doripenem, doxycycline, efavirenz, efinaconazole, emtricitabine, entecavir, ethambutol, ethionamide, famciclovir, fidaxomicin, fluconazole, flucytosine, foscarnet, fosfomycin, fosmidomycin, fusidic_acid, ganciclovir, gatifloxacin, glecaprevir, griseofulvin, isavuconazole, isavuconazonium, isoniazid, itraconazole, kanamycin, ketoconazole, lamivudine, ledipasvir, lincomycin, lopinavir, macrolides, meropenem_vaborbactam, methicillin, metronidazole, mezlocillin, micafungin, miconazole, minocycline, moxalactam, moxifloxacin, mupirocin, nafcillin, norfloxacin, nystatin, ofloxacin, oritavancin, oseltamivir, para_aminosalicylic_acid, penicillin, peramivir, pibrentasvir, piperacillin, pivampicillin, polymyxin_b, posaconazole, pretomanid, pristinamycin, pyrazinamide, quinupristin_dalfopristin, raltegravir, ribavirin, rifabutin, rifampin, rifapentine, ritonavir, roxithromycin, sofosbuvir, spectinomycin, streptomycin, sulfadiazine, sulfamethoxazole, sulfisoxazole, tavaborole, tedizolid, telavancin, telithromycin, temocillin, tenofovir, terbinafine, ticarcillin, ticarcillin_clavulanate, tigecycline, trimethoprim, tylosin, valacyclovir, valganciclovir, velpatasvir, voriconazole, zanamivir, zidovudine",
+          "details": {
+            "column": "antimicrobial_category",
+            "missing_values": [
+              "actinomycin_d",
+              "acyclovir",
+              "amoxicillin",
+              "amphotericin_b",
+              "anidulafungin",
+              "azithromycin",
+              "baloxavir_marboxil",
+              "bedaquiline",
+              "beta_lactams",
+              "capreomycin",
+              "caspofungin",
+              "cefaclor",
+              "cefadroxil",
+              "cefamandole",
+              "cefdinir",
+              "cefditoren",
+              "cefiderocol",
+              "cefixime",
+              "cefmetazole",
+              "cefonicid",
+              "cefoperazone",
+              "cefotetan",
+              "cefpodoxime",
+              "cefprozil",
+              "ceftaroline",
+              "ceftazidime_avibactam",
+              "ceftazidime_clavulanate",
+              "ceftibuten",
+              "ceftizoxime",
+              "ceftolozane_tazobactam",
+              "cephalexin",
+              "cephalothin",
+              "cephapirin",
+              "cephradine",
+              "chloramphenicol",
+              "ciclopirox",
+              "cidofovir",
+              "cinoxacin",
+              "clarithromycin",
+              "clofazimine",
+              "clotrimazole",
+              "cloxacillin",
+              "colistin",
+              "cycloserine",
+              "dalbavancin",
+              "daptomycin",
+              "delamanid",
+              "dicloxacillin",
+              "dolutegravir",
+              "doripenem",
+              "doxycycline",
+              "efavirenz",
+              "efinaconazole",
+              "emtricitabine",
+              "entecavir",
+              "ethambutol",
+              "ethionamide",
+              "famciclovir",
+              "fidaxomicin",
+              "fluconazole",
+              "flucytosine",
+              "foscarnet",
+              "fosfomycin",
+              "fosmidomycin",
+              "fusidic_acid",
+              "ganciclovir",
+              "gatifloxacin",
+              "glecaprevir",
+              "griseofulvin",
+              "isavuconazole",
+              "isavuconazonium",
+              "isoniazid",
+              "itraconazole",
+              "kanamycin",
+              "ketoconazole",
+              "lamivudine",
+              "ledipasvir",
+              "lincomycin",
+              "lopinavir",
+              "macrolides",
+              "meropenem_vaborbactam",
+              "methicillin",
+              "metronidazole",
+              "mezlocillin",
+              "micafungin",
+              "miconazole",
+              "minocycline",
+              "moxalactam",
+              "moxifloxacin",
+              "mupirocin",
+              "nafcillin",
+              "norfloxacin",
+              "nystatin",
+              "ofloxacin",
+              "oritavancin",
+              "oseltamivir",
+              "para_aminosalicylic_acid",
+              "penicillin",
+              "peramivir",
+              "pibrentasvir",
+              "piperacillin",
+              "pivampicillin",
+              "polymyxin_b",
+              "posaconazole",
+              "pretomanid",
+              "pristinamycin",
+              "pyrazinamide",
+              "quinupristin_dalfopristin",
+              "raltegravir",
+              "ribavirin",
+              "rifabutin",
+              "rifampin",
+              "rifapentine",
+              "ritonavir",
+              "roxithromycin",
+              "sofosbuvir",
+              "spectinomycin",
+              "streptomycin",
+              "sulfadiazine",
+              "sulfamethoxazole",
+              "sulfisoxazole",
+              "tavaborole",
+              "tedizolid",
+              "telavancin",
+              "telithromycin",
+              "temocillin",
+              "tenofovir",
+              "terbinafine",
+              "ticarcillin",
+              "ticarcillin_clavulanate",
+              "tigecycline",
+              "trimethoprim",
+              "tylosin",
+              "valacyclovir",
+              "valganciclovir",
+              "velpatasvir",
+              "voriconazole",
+              "zanamivir",
+              "zidovudine"
+            ],
+            "coverage_percent": 16.77
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'antimicrobial_category': 28/167 mCIDE values present",
+          "details": {
+            "column": "antimicrobial_category",
+            "found_values": 28,
+            "expected_values": 167,
+            "coverage_percent": 16.77,
+            "atomic_count": 28
+          }
+        },
+        {
+          "message": "Column 'susceptibility_category': 4/4 mCIDE values present",
+          "details": {
+            "column": "susceptibility_category",
+            "found_values": 4,
+            "expected_values": 4,
+            "coverage_percent": 100.0,
+            "atomic_count": 4
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 2,
+        "coverage_by_column": {
+          "antimicrobial_category": {
+            "expected_values": 167,
+            "found_values": 28,
+            "missing_values": [
+              "actinomycin_d",
+              "acyclovir",
+              "amoxicillin",
+              "amphotericin_b",
+              "anidulafungin",
+              "azithromycin",
+              "baloxavir_marboxil",
+              "bedaquiline",
+              "beta_lactams",
+              "capreomycin",
+              "caspofungin",
+              "cefaclor",
+              "cefadroxil",
+              "cefamandole",
+              "cefdinir",
+              "cefditoren",
+              "cefiderocol",
+              "cefixime",
+              "cefmetazole",
+              "cefonicid",
+              "cefoperazone",
+              "cefotetan",
+              "cefpodoxime",
+              "cefprozil",
+              "ceftaroline",
+              "ceftazidime_avibactam",
+              "ceftazidime_clavulanate",
+              "ceftibuten",
+              "ceftizoxime",
+              "ceftolozane_tazobactam",
+              "cephalexin",
+              "cephalothin",
+              "cephapirin",
+              "cephradine",
+              "chloramphenicol",
+              "ciclopirox",
+              "cidofovir",
+              "cinoxacin",
+              "clarithromycin",
+              "clofazimine",
+              "clotrimazole",
+              "cloxacillin",
+              "colistin",
+              "cycloserine",
+              "dalbavancin",
+              "daptomycin",
+              "delamanid",
+              "dicloxacillin",
+              "dolutegravir",
+              "doripenem",
+              "doxycycline",
+              "efavirenz",
+              "efinaconazole",
+              "emtricitabine",
+              "entecavir",
+              "ethambutol",
+              "ethionamide",
+              "famciclovir",
+              "fidaxomicin",
+              "fluconazole",
+              "flucytosine",
+              "foscarnet",
+              "fosfomycin",
+              "fosmidomycin",
+              "fusidic_acid",
+              "ganciclovir",
+              "gatifloxacin",
+              "glecaprevir",
+              "griseofulvin",
+              "isavuconazole",
+              "isavuconazonium",
+              "isoniazid",
+              "itraconazole",
+              "kanamycin",
+              "ketoconazole",
+              "lamivudine",
+              "ledipasvir",
+              "lincomycin",
+              "lopinavir",
+              "macrolides",
+              "meropenem_vaborbactam",
+              "methicillin",
+              "metronidazole",
+              "mezlocillin",
+              "micafungin",
+              "miconazole",
+              "minocycline",
+              "moxalactam",
+              "moxifloxacin",
+              "mupirocin",
+              "nafcillin",
+              "norfloxacin",
+              "nystatin",
+              "ofloxacin",
+              "oritavancin",
+              "oseltamivir",
+              "para_aminosalicylic_acid",
+              "penicillin",
+              "peramivir",
+              "pibrentasvir",
+              "piperacillin",
+              "pivampicillin",
+              "polymyxin_b",
+              "posaconazole",
+              "pretomanid",
+              "pristinamycin",
+              "pyrazinamide",
+              "quinupristin_dalfopristin",
+              "raltegravir",
+              "ribavirin",
+              "rifabutin",
+              "rifampin",
+              "rifapentine",
+              "ritonavir",
+              "roxithromycin",
+              "sofosbuvir",
+              "spectinomycin",
+              "streptomycin",
+              "sulfadiazine",
+              "sulfamethoxazole",
+              "sulfisoxazole",
+              "tavaborole",
+              "tedizolid",
+              "telavancin",
+              "telithromycin",
+              "temocillin",
+              "tenofovir",
+              "terbinafine",
+              "ticarcillin",
+              "ticarcillin_clavulanate",
+              "tigecycline",
+              "trimethoprim",
+              "tylosin",
+              "valacyclovir",
+              "valganciclovir",
+              "velpatasvir",
+              "voriconazole",
+              "zanamivir",
+              "zidovudine"
+            ],
+            "coverage_percent": 16.77
+          },
+          "susceptibility_category": {
+            "expected_values": 4,
+            "found_values": 4,
+            "missing_values": [],
+            "coverage_percent": 100.0
+          }
+        }
+      },
+      "atomic_total": 171,
+      "atomic_passed": 32
+    },
+    "organism_id": {
+      "check_type": "relational_integrity",
+      "table_name": "microbiology_susceptibility<->microbiology_culture",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Full bidirectional coverage for organism_id between microbiology_susceptibility and microbiology_culture",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "forward_coverage_percent": 100.0,
+        "forward_orphan_ids": 0,
+        "forward_reference_unique_ids": 191,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 191
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No numeric range configuration for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No suitable datetime column found for temporal consistency check",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "microbiology_susceptibility",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No duplicate composite keys found",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "composite_keys": [
+          "organism_id",
+          "antimicrobial_category"
+        ],
+        "total_records": 313,
+        "unique_records": 313,
+        "duplicate_records": 0,
+        "duplicate_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "organism_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 191,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "antimicrobial_name",
+      "dtype": "VARCHAR",
+      "null_count": 176,
+      "null_pct": 56.2,
+      "unique": 29,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "antimicrobial_category",
+      "dtype": "VARCHAR",
+      "null_count": 182,
+      "null_pct": 58.1,
+      "unique": 28,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "sensitivity_name",
+      "dtype": "VARCHAR",
+      "null_count": 313,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "susceptibility_name",
+      "dtype": "VARCHAR",
+      "null_count": 177,
+      "null_pct": 56.5,
+      "unique": 3,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "susceptibility_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 4,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 313
+}

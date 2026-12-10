@@ -1,0 +1,1200 @@
+{
+  "table_name": "vitals",
+  "backend": "polars",
+  "conformance": {
+    "table_presence": {
+      "check_type": "table_presence",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Table 'vitals' present with 5263077 rows and 7 columns",
+          "details": {}
+        }
+      ],
+      "metrics": {
+        "row_count": 5263077,
+        "column_count": 7
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "required_columns": {
+      "check_type": "required_columns",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': present",
+          "details": {
+            "column": "hospitalization_id"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': present",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        },
+        {
+          "message": "Column 'vital_category': present",
+          "details": {
+            "column": "vital_category"
+          }
+        },
+        {
+          "message": "Column 'vital_value': present",
+          "details": {
+            "column": "vital_value"
+          }
+        }
+      ],
+      "metrics": {
+        "total_required": 4,
+        "total_present": 4,
+        "total_missing": 0
+      },
+      "atomic_total": 4,
+      "atomic_passed": 4
+    },
+    "column_dtypes": {
+      "check_type": "column_dtypes",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "hospitalization_id",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "recorded_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'measured_dttm': dtype matches schema (DATETIME)",
+          "details": {
+            "column": "measured_dttm",
+            "expected": "DATETIME"
+          }
+        },
+        {
+          "message": "Column 'vital_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "vital_name",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'vital_category': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "vital_category",
+            "expected": "VARCHAR"
+          }
+        },
+        {
+          "message": "Column 'vital_value': dtype matches schema (DOUBLE)",
+          "details": {
+            "column": "vital_value",
+            "expected": "DOUBLE"
+          }
+        },
+        {
+          "message": "Column 'meas_site_name': dtype matches schema (VARCHAR)",
+          "details": {
+            "column": "meas_site_name",
+            "expected": "VARCHAR"
+          }
+        }
+      ],
+      "metrics": {
+        "columns_checked": 7,
+        "dtype_errors": 0,
+        "dtype_warnings": 0
+      },
+      "atomic_total": 7,
+      "atomic_passed": 7
+    },
+    "datetime_format": {
+      "check_type": "datetime_format",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'recorded_dttm': datetime format valid",
+          "details": {
+            "column": "recorded_dttm"
+          }
+        },
+        {
+          "message": "Column 'measured_dttm': datetime format valid",
+          "details": {
+            "column": "measured_dttm"
+          }
+        }
+      ],
+      "metrics": {
+        "datetime_columns_checked": 2
+      },
+      "atomic_total": 2,
+      "atomic_passed": 2
+    },
+    "categorical_values": {
+      "check_type": "categorical_values",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'vital_category': all values match mCIDE permissible values",
+          "details": {
+            "column": "vital_category"
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "columns_with_invalid_values": 0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "category_group_mapping": {
+      "check_type": "category_group_mapping",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No category-to-group mappings defined in schema",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    }
+  },
+  "completeness": {
+    "missingness": {
+      "check_type": "missingness",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'hospitalization_id': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "hospitalization_id",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'recorded_dttm': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "recorded_dttm",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'vital_category': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "vital_category",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        },
+        {
+          "message": "Column 'vital_value': 0.0% missing (below thresholds)",
+          "details": {
+            "column": "vital_value",
+            "percent_missing": 0.0,
+            "error_threshold": 10.0,
+            "warning_threshold": 1.0
+          }
+        }
+      ],
+      "metrics": {
+        "total_rows": 5263077,
+        "required_columns_checked": 4,
+        "missingness_stats": [
+          {
+            "column": "hospitalization_id",
+            "null_count": 0,
+            "total_rows": 5263077,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "recorded_dttm",
+            "null_count": 0,
+            "total_rows": 5263077,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "vital_category",
+            "null_count": 0,
+            "total_rows": 5263077,
+            "percent_missing": 0.0
+          },
+          {
+            "column": "vital_value",
+            "null_count": 0,
+            "total_rows": 5263077,
+            "percent_missing": 0.0
+          }
+        ]
+      },
+      "atomic_total": 4,
+      "atomic_passed": 4
+    },
+    "conditional_requirements": {
+      "check_type": "conditional_requirements",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No conditional requirements defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "mcide_value_coverage": {
+      "check_type": "mcide_value_coverage",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": false,
+      "errors": [
+        {
+          "message": "Missing 1 mCIDE values: pulse_pressure_variation",
+          "details": {
+            "column": "vital_category",
+            "missing_values": [
+              "pulse_pressure_variation"
+            ],
+            "coverage_percent": 90.91
+          }
+        }
+      ],
+      "warnings": [],
+      "info": [
+        {
+          "message": "Column 'vital_category': 10/11 mCIDE values present",
+          "details": {
+            "column": "vital_category",
+            "found_values": 10,
+            "expected_values": 11,
+            "coverage_percent": 90.91,
+            "atomic_count": 10
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "coverage_by_column": {
+          "vital_category": {
+            "expected_values": 11,
+            "found_values": 10,
+            "missing_values": [
+              "pulse_pressure_variation"
+            ],
+            "coverage_percent": 90.91
+          }
+        }
+      },
+      "atomic_total": 11,
+      "atomic_passed": 10
+    },
+    "hospitalization_id": {
+      "check_type": "relational_integrity",
+      "table_name": "vitals<->hospitalization",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "7/2174 hospitalization_id values in hospitalization not found in vitals (99.7% coverage)",
+          "details": {
+            "orphan_count": 7,
+            "coverage_percent": 99.68,
+            "atomic_count": 0
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "forward_coverage_percent": 99.68,
+        "forward_orphan_ids": 7,
+        "forward_reference_unique_ids": 2174,
+        "reverse_coverage_percent": 100.0,
+        "reverse_orphan_ids": 0,
+        "reverse_target_unique_ids": 2167
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "relational": {},
+  "plausibility": {
+    "chronological_order": {
+      "check_type": "chronological_order",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No chronological order rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "numeric_range_plausibility": {
+      "check_type": "numeric_range_plausibility",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'vital_value' (temp_c): 3205/112820 values (2.8%) outside range [32, 44]",
+          "details": {
+            "column": "vital_value",
+            "category": "temp_c",
+            "percent": 2.84
+          }
+        },
+        {
+          "message": "Column 'vital_value' (sbp): 47/226475 values (0.0%) outside range [0, 300]",
+          "details": {
+            "column": "vital_value",
+            "category": "sbp",
+            "percent": 0.02
+          }
+        },
+        {
+          "message": "Column 'vital_value' (dbp): 223/226471 values (0.1%) outside range [0, 200]",
+          "details": {
+            "column": "vital_value",
+            "category": "dbp",
+            "percent": 0.1
+          }
+        },
+        {
+          "message": "Column 'vital_value' (spo2): 1985/1441700 values (0.1%) outside range [50, 100]",
+          "details": {
+            "column": "vital_value",
+            "category": "spo2",
+            "percent": 0.14
+          }
+        },
+        {
+          "message": "Column 'vital_value' (respiratory_rate): 1515/1381351 values (0.1%) outside range [0, 60]",
+          "details": {
+            "column": "vital_value",
+            "category": "respiratory_rate",
+            "percent": 0.11
+          }
+        },
+        {
+          "message": "Column 'vital_value' (map): 509/228400 values (0.2%) outside range [0, 250]",
+          "details": {
+            "column": "vital_value",
+            "category": "map",
+            "percent": 0.22
+          }
+        },
+        {
+          "message": "Column 'vital_value' (height_cm): 11/2451 values (0.4%) outside range [76, 255]",
+          "details": {
+            "column": "vital_value",
+            "category": "height_cm",
+            "percent": 0.45
+          }
+        },
+        {
+          "message": "Column 'vital_value' (weight_kg): 1/2322 values (0.0%) outside range [30, 1100]",
+          "details": {
+            "column": "vital_value",
+            "category": "weight_kg",
+            "percent": 0.04
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "columns_checked": 1,
+        "out_of_range_summary": {
+          "vital_value": {
+            "total_non_null": 5249884,
+            "out_of_range": 7496,
+            "out_of_range_percent": 0.14
+          }
+        }
+      },
+      "atomic_total": 9,
+      "atomic_passed": 9
+    },
+    "field_plausibility": {
+      "check_type": "field_plausibility",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "info": [
+        {
+          "message": "No field plausibility rules defined for this table",
+          "details": {}
+        }
+      ],
+      "metrics": {},
+      "atomic_total": 0,
+      "atomic_passed": 0
+    },
+    "category_temporal_consistency": {
+      "check_type": "category_temporal_consistency",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "vital_category: dbp absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "dbp",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 219,
+              "2015": 179
+            }
+          }
+        },
+        {
+          "message": "vital_category: intracranial_pressure absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "intracranial_pressure",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 3,
+              "2015": 5
+            }
+          }
+        },
+        {
+          "message": "vital_category: map absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "map",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 220,
+              "2015": 182
+            }
+          }
+        },
+        {
+          "message": "vital_category: sbp absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "sbp",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 220,
+              "2015": 179
+            }
+          }
+        },
+        {
+          "message": "vital_category: temp_c absent in 1/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "temp_c",
+            "absent_years": [
+              2013
+            ],
+            "total_years": 3,
+            "yearly_counts": {
+              "2013": 0,
+              "2014": 74,
+              "2015": 89
+            }
+          }
+        }
+      ],
+      "info": [
+        {
+          "message": "vital_category: heart_rate present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "heart_rate",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 1014,
+              "2015": 1079
+            }
+          }
+        },
+        {
+          "message": "vital_category: height_cm present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "height_cm",
+            "yearly_counts": {
+              "2013": 4,
+              "2014": 1014,
+              "2015": 1095
+            }
+          }
+        },
+        {
+          "message": "vital_category: respiratory_rate present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "respiratory_rate",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 957,
+              "2015": 974
+            }
+          }
+        },
+        {
+          "message": "vital_category: spo2 present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "spo2",
+            "yearly_counts": {
+              "2013": 3,
+              "2014": 1009,
+              "2015": 1073
+            }
+          }
+        },
+        {
+          "message": "vital_category: weight_kg present in 3/3 years (2013-2015)",
+          "details": {
+            "column": "vital_category",
+            "value": "weight_kg",
+            "yearly_counts": {
+              "2013": 4,
+              "2014": 1004,
+              "2015": 1099
+            }
+          }
+        }
+      ],
+      "metrics": {
+        "category_columns_checked": 1,
+        "yearly_distributions": {
+          "vital_category": {
+            "2013": {
+              "heart_rate": 3,
+              "height_cm": 4,
+              "respiratory_rate": 3,
+              "spo2": 3,
+              "weight_kg": 4
+            },
+            "2014": {
+              "dbp": 219,
+              "heart_rate": 1014,
+              "height_cm": 1014,
+              "intracranial_pressure": 3,
+              "map": 220,
+              "respiratory_rate": 957,
+              "sbp": 220,
+              "spo2": 1009,
+              "temp_c": 74,
+              "weight_kg": 1004
+            },
+            "2015": {
+              "dbp": 179,
+              "heart_rate": 1079,
+              "height_cm": 1095,
+              "intracranial_pressure": 5,
+              "map": 182,
+              "respiratory_rate": 974,
+              "sbp": 179,
+              "spo2": 1073,
+              "temp_c": 89,
+              "weight_kg": 1099
+            }
+          }
+        },
+        "missing_in_years": {
+          "vital_category": {
+            "sbp": [
+              2013
+            ],
+            "map": [
+              2013
+            ],
+            "dbp": [
+              2013
+            ],
+            "intracranial_pressure": [
+              2013
+            ],
+            "temp_c": [
+              2013
+            ]
+          }
+        },
+        "monthly_trends": {
+          "vital_category": [
+            {
+              "month_year": "2013-12",
+              "vital_category": "heart_rate",
+              "n": 3,
+              "avg": 86.31332655137335,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2013-12",
+              "vital_category": "height_cm",
+              "n": 4,
+              "avg": 174.575,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2013-12",
+              "vital_category": "respiratory_rate",
+              "n": 3,
+              "avg": 23.033078880407125,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2013-12",
+              "vital_category": "spo2",
+              "n": 3,
+              "avg": 95.60602910602911,
+              "unit": "%"
+            },
+            {
+              "month_year": "2013-12",
+              "vital_category": "weight_kg",
+              "n": 4,
+              "avg": 97.25,
+              "unit": "Kg"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "dbp",
+              "n": 218,
+              "avg": 58.25683739605838,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "heart_rate",
+              "n": 1010,
+              "avg": 85.128173678856,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "height_cm",
+              "n": 1011,
+              "avg": 169.87945017182136,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "intracranial_pressure",
+              "n": 3,
+              "avg": 9.807583873696082,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "map",
+              "n": 219,
+              "avg": 80.16631982248929,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "respiratory_rate",
+              "n": 953,
+              "avg": 20.03772474765914,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "sbp",
+              "n": 219,
+              "avg": 124.86604655686232,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "spo2",
+              "n": 1005,
+              "avg": 96.45724620567067,
+              "unit": "%"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "temp_c",
+              "n": 74,
+              "avg": 40.141428671844515,
+              "unit": "Celsius"
+            },
+            {
+              "month_year": "2014-01",
+              "vital_category": "weight_kg",
+              "n": 1001,
+              "avg": 83.75046660567247,
+              "unit": "Kg"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "dbp",
+              "n": 3,
+              "avg": 56.95050904977376,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "heart_rate",
+              "n": 11,
+              "avg": 86.27213192832053,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "height_cm",
+              "n": 3,
+              "avg": 170.0666666666667,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "map",
+              "n": 3,
+              "avg": 76.51705666760643,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "respiratory_rate",
+              "n": 10,
+              "avg": 22.090656627993088,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "sbp",
+              "n": 3,
+              "avg": 118.40526018099547,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "spo2",
+              "n": 11,
+              "avg": 97.76782153539382,
+              "unit": "%"
+            },
+            {
+              "month_year": "2014-02",
+              "vital_category": "weight_kg",
+              "n": 3,
+              "avg": 117.53333333333335,
+              "unit": "Kg"
+            },
+            {
+              "month_year": "2014-12",
+              "vital_category": "heart_rate",
+              "n": 3,
+              "avg": 83.67062818336163,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2014-12",
+              "vital_category": "height_cm",
+              "n": 2,
+              "avg": 167.66666666666666,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2014-12",
+              "vital_category": "respiratory_rate",
+              "n": 3,
+              "avg": 15.59709618874773,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2014-12",
+              "vital_category": "spo2",
+              "n": 3,
+              "avg": 97.45408163265306,
+              "unit": "%"
+            },
+            {
+              "month_year": "2014-12",
+              "vital_category": "weight_kg",
+              "n": 2,
+              "avg": 88.9,
+              "unit": "Kg"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "dbp",
+              "n": 178,
+              "avg": 61.27407073954984,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "heart_rate",
+              "n": 1077,
+              "avg": 85.69533570589682,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "height_cm",
+              "n": 1093,
+              "avg": 169.58911163522026,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "intracranial_pressure",
+              "n": 5,
+              "avg": 4.636169863912117,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "map",
+              "n": 181,
+              "avg": 82.59176783826133,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "respiratory_rate",
+              "n": 972,
+              "avg": 20.139511968394142,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "sbp",
+              "n": 178,
+              "avg": 123.34347669513325,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "spo2",
+              "n": 1071,
+              "avg": 96.40976815651399,
+              "unit": "%"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "temp_c",
+              "n": 89,
+              "avg": 37.331542329816116,
+              "unit": "Celsius"
+            },
+            {
+              "month_year": "2015-01",
+              "vital_category": "weight_kg",
+              "n": 1097,
+              "avg": 82.33289473684214,
+              "unit": "Kg"
+            },
+            {
+              "month_year": "2015-02",
+              "vital_category": "heart_rate",
+              "n": 6,
+              "avg": 90.31049713372803,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2015-02",
+              "vital_category": "height_cm",
+              "n": 4,
+              "avg": 171.225,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2015-02",
+              "vital_category": "respiratory_rate",
+              "n": 3,
+              "avg": 23.521617852161786,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2015-02",
+              "vital_category": "spo2",
+              "n": 6,
+              "avg": 97.25204111036403,
+              "unit": "%"
+            },
+            {
+              "month_year": "2015-02",
+              "vital_category": "weight_kg",
+              "n": 3,
+              "avg": 88.0,
+              "unit": "Kg"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "dbp",
+              "n": 1,
+              "avg": 70.46596434359806,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "heart_rate",
+              "n": 1,
+              "avg": 101.58883594281825,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "height_cm",
+              "n": 1,
+              "avg": 180.4,
+              "unit": "Centimeters"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "map",
+              "n": 1,
+              "avg": 88.61873990306947,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "respiratory_rate",
+              "n": 1,
+              "avg": 18.184426229508198,
+              "unit": "(no units)"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "sbp",
+              "n": 1,
+              "avg": 131.17666126418152,
+              "unit": "mmHg"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "spo2",
+              "n": 1,
+              "avg": 97.45756718528996,
+              "unit": "%"
+            },
+            {
+              "month_year": "2015-06",
+              "vital_category": "weight_kg",
+              "n": 1,
+              "avg": 90.4,
+              "unit": "Kg"
+            }
+          ]
+        }
+      },
+      "atomic_total": 10,
+      "atomic_passed": 10
+    },
+    "duplicate_composite_keys": {
+      "check_type": "duplicate_composite_keys",
+      "table_name": "vitals",
+      "clif_version": "3.0",
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "15 duplicate records (0.0%) on composite key (hospitalization_id, recorded_dttm, vital_category) in vitals",
+          "details": {
+            "duplicate_records": 15,
+            "percent": 0.0,
+            "keys": [
+              "hospitalization_id",
+              "recorded_dttm",
+              "vital_category"
+            ]
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "composite_keys": [
+          "hospitalization_id",
+          "recorded_dttm",
+          "vital_category"
+        ],
+        "total_records": 5263077,
+        "unique_records": 5263062,
+        "duplicate_records": 15,
+        "duplicate_percent": 0.0
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    },
+    "cross_table_temporal": {
+      "check_type": "cross_table_temporal",
+      "table_name": "vitals",
+      "clif_version": null,
+      "passed": true,
+      "errors": [],
+      "warnings": [
+        {
+          "message": "Column 'recorded_dttm': 335968/5263077 records (6.4%) outside admission-to-discharge window (11523 before admission, 324445 after discharge)",
+          "details": {
+            "column": "recorded_dttm",
+            "before_admission": 11523,
+            "after_discharge": 324445,
+            "percent": 6.38
+          }
+        }
+      ],
+      "info": [],
+      "metrics": {
+        "time_columns_checked": [
+          "recorded_dttm"
+        ],
+        "violations_by_column": {
+          "recorded_dttm": {
+            "total_joined": 5263077,
+            "before_admission": 11523,
+            "after_discharge": 324445,
+            "violation_count": 335968,
+            "violation_percent": 6.38
+          }
+        }
+      },
+      "atomic_total": 1,
+      "atomic_passed": 1
+    }
+  },
+  "table_stats": [
+    {
+      "column": "hospitalization_id",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 2167,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "recorded_dttm",
+      "dtype": "DATETIME",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 353783,
+      "min": "2013-12-26 14:32",
+      "max": "2015-06-29 17:05"
+    },
+    {
+      "column": "measured_dttm",
+      "dtype": "DATETIME",
+      "null_count": 5263077,
+      "null_pct": 100.0,
+      "unique": 0,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "vital_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 10,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "vital_category",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 10,
+      "min": null,
+      "max": null
+    },
+    {
+      "column": "vital_value",
+      "dtype": "FLOAT",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1760,
+      "min": "-76.0",
+      "max": "600.0"
+    },
+    {
+      "column": "meas_site_name",
+      "dtype": "VARCHAR",
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique": 1,
+      "min": null,
+      "max": null
+    }
+  ],
+  "total_rows": 5263077
+}

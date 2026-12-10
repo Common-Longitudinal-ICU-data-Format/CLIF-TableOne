@@ -1,0 +1,60 @@
+{
+  "data_info": {
+    "row_count": 157275,
+    "column_count": 9,
+    "unique_hospitalizations": 1780
+  },
+  "missingness": {
+    "total_rows": 157275,
+    "total_columns": 9,
+    "total_cells": 1415475,
+    "columns_with_missing": [
+      {
+        "column": "documenting_provider_id",
+        "missing_count": 157275,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "text_value",
+        "missing_count": 157275,
+        "missing_percent": 100.0,
+        "complete_count": 0,
+        "complete_percent": 0.0
+      },
+      {
+        "column": "categorical_value",
+        "missing_count": 137197,
+        "missing_percent": 87.23,
+        "complete_count": 20078,
+        "complete_percent": 12.769999999999996
+      },
+      {
+        "column": "numerical_value",
+        "missing_count": 22444,
+        "missing_percent": 14.27,
+        "complete_count": 134831,
+        "complete_percent": 85.73
+      }
+    ],
+    "complete_columns": [
+      "hospitalization_id",
+      "recorded_dttm",
+      "assessment_name",
+      "assessment_category",
+      "assessment_group"
+    ],
+    "complete_columns_count": 5,
+    "columns_with_missing_count": 4,
+    "missing_cells": 474191,
+    "complete_cells": 941284,
+    "overall_missing_percentage": 33.5,
+    "overall_complete_percentage": 66.5,
+    "complete_rows": 0,
+    "partial_rows": 157275,
+    "empty_rows": 0,
+    "complete_rows_percentage": 0.0
+  },
+  "distributions": {}
+}
